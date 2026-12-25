@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reviewora — Hotel Review & Admin Portal</title>
+  <title>Reviewora × GlobalLink — Hotel Review & Admin Portal</title>
   <style>
     :root {
       --bg: #f4f7fb;
-      --panel: rgba(255, 255, 255, 0.92);
-      --panel-2: rgba(248, 250, 252, 0.95);
+      --panel: rgba(255, 255, 255, 0.94);
+      --panel-2: rgba(248, 250, 252, 0.96);
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
@@ -30,15 +30,21 @@
       min-height: 100vh;
       position: relative;
     }
-    /* Subtle background logo across the page */
     body::before {
-      content: "";
+      content: "REVIEWORA × GLOBALLINK";
       position: fixed;
       inset: 0;
-      background: url("logo.png") center 42% / min(460px, 68vw) no-repeat;
-      opacity: 0.08;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(24px, 5vw, 64px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: rgba(11, 31, 58, 0.05);
       pointer-events: none;
       z-index: 0;
+      text-align: center;
+      padding: 24px;
     }
     .container {
       position: relative;
@@ -68,13 +74,13 @@
     .brand-logo {
       height: 54px;
       width: auto;
-      object-fit: contain;
       border-radius: 10px;
       background: #ffffff;
       padding: 4px 8px;
       border: 1px solid var(--border);
+      flex-shrink: 0;
     }
-    .brand h1 { margin: 0; font-size: 24px; letter-spacing: 0.2px; color: var(--accent); }
+    .brand h1 { margin: 0; font-size: 23px; letter-spacing: 0.2px; color: var(--accent); }
     .brand p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
     .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .badge {
@@ -127,11 +133,11 @@
     .login-logo {
       height: 76px;
       width: auto;
-      object-fit: contain;
       background: #ffffff;
       padding: 6px 10px;
       border-radius: 12px;
       border: 1px solid var(--border);
+      flex-shrink: 0;
     }
     .hotel-list { display: grid; gap: 12px; }
     .hotel-item {
@@ -189,23 +195,23 @@
     <!-- Top Header -->
     <div class="card header-card">
       <div class="brand">
-<svg width="48" height="48" viewBox="0 0 120 120" aria-label="Reviewora Logo" class="brand-logo">
-  <path d="M22 16 H68 C94 16 106 31 106 50 C106 66 95 77 79 81 L106 112 H76 L54 84 V112 H22 Z" fill="#0b1f3a"/>
-  <rect x="44" y="34" width="30" height="46" fill="#ffffff"/>
-  <rect x="50" y="42" width="6" height="8" fill="#c99b32"/>
-  <rect x="62" y="42" width="6" height="8" fill="#c99b32"/>
-  <rect x="50" y="55" width="6" height="8" fill="#c99b32"/>
-  <rect x="62" y="55" width="6" height="8" fill="#c99b32"/>
-  <polygon points="59,20 63,29 72,33 63,37 59,46 55,37 46,33 55,29" fill="#c99b32"/>
-  <polyline points="16,84 44,110 104,48" fill="none" stroke="#c99b32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+        <svg width="48" height="48" viewBox="0 0 120 120" aria-label="Reviewora GlobalLink Logo" class="brand-logo">
+          <path d="M22 16 H68 C94 16 106 31 106 50 C106 66 95 77 79 81 L106 112 H76 L54 84 V112 H22 Z" fill="#0b1f3a"/>
+          <rect x="44" y="34" width="30" height="46" fill="#ffffff"/>
+          <rect x="50" y="42" width="6" height="8" fill="#c99b32"/>
+          <rect x="62" y="42" width="6" height="8" fill="#c99b32"/>
+          <rect x="50" y="55" width="6" height="8" fill="#c99b32"/>
+          <rect x="62" y="55" width="6" height="8" fill="#c99b32"/>
+          <polygon points="59,20 63,29 72,33 63,37 59,46 55,37 46,33 55,29" fill="#c99b32"/>
+          <polyline points="16,84 44,110 104,48" fill="none" stroke="#c99b32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         <div>
-          <h1>Reviewora</h1>
+          <h1>Reviewora × GlobalLink</h1>
           <p>Hotel Review Workspace &amp; Admin Portal • Support: Customer Service Sara</p>
         </div>
       </div>
       <div class="controls">
-        <span id="roleBadge" class="badge">CUSTOMER • Customer Service Sara</span>
+        <span id="roleBadge" class="badge">CUSTOMER • Reviewora × GlobalLink</span>
         <select id="roleSwitch" aria-label="Switch Role">
           <option value="customer">Customer View</option>
           <option value="admin">Admin Portal</option>
@@ -214,23 +220,23 @@
       </div>
     </div>
 
-    <!-- First Page Login Card with Brand Logo -->
-    <div class="card">
+    <!-- First Page Login Card -->
+    <div id="loginCard" class="card">
       <div class="login-hero">
         <div>
-          <h2 style="margin:0;font-size:18px;color:var(--accent);">Account Login (Live Telemetry to Admin)</h2>
-          <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">Sign in to access your Reviewora hotel review tasks.</p>
+          <h2 style="margin:0;font-size:18px;color:var(--accent);">Account Login (Reviewora × GlobalLink)</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">Sign in to access your hotel review tasks and live telemetry.</p>
         </div>
-<svg width="76" height="76" viewBox="0 0 120 120" aria-label="Reviewora Brand Mark" class="login-logo">
-  <path d="M22 16 H68 C94 16 106 31 106 50 C106 66 95 77 79 81 L106 112 H76 L54 84 V112 H22 Z" fill="#0b1f3a"/>
-  <rect x="44" y="34" width="30" height="46" fill="#ffffff"/>
-  <rect x="50" y="42" width="6" height="8" fill="#c99b32"/>
-  <rect x="62" y="42" width="6" height="8" fill="#c99b32"/>
-  <rect x="50" y="55" width="6" height="8" fill="#c99b32"/>
-  <rect x="62" y="55" width="6" height="8" fill="#c99b32"/>
-  <polygon points="59,20 63,29 72,33 63,37 59,46 55,37 46,33 55,29" fill="#c99b32"/>
-  <polyline points="16,84 44,110 104,48" fill="none" stroke="#c99b32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+        <svg width="76" height="76" viewBox="0 0 120 120" aria-label="Reviewora GlobalLink Brand Mark" class="login-logo">
+          <path d="M22 16 H68 C94 16 106 31 106 50 C106 66 95 77 79 81 L106 112 H76 L54 84 V112 H22 Z" fill="#0b1f3a"/>
+          <rect x="44" y="34" width="30" height="46" fill="#ffffff"/>
+          <rect x="50" y="42" width="6" height="8" fill="#c99b32"/>
+          <rect x="62" y="42" width="6" height="8" fill="#c99b32"/>
+          <rect x="50" y="55" width="6" height="8" fill="#c99b32"/>
+          <rect x="62" y="55" width="6" height="8" fill="#c99b32"/>
+          <polygon points="59,20 63,29 72,33 63,37 59,46 55,37 46,33 55,29" fill="#c99b32"/>
+          <polyline points="16,84 44,110 104,48" fill="none" stroke="#c99b32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
       <div class="grid-3">
         <div>
@@ -391,7 +397,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "reviewora_globallink_state_v1";
+    const STORAGE_KEY = "reviewora_globallink_state_v2";
+    const BRAND_SLUG = "reviewora-globallink";
 
     const DEFAULT_HOTELS = [
       { id: "h-demo", name: "Demo Grand Hotel", city: "Demo Task", isDemo: true, defaultLocked: false },
@@ -404,7 +411,7 @@
     ];
 
     function defaultState() {
-      const demoEmail = "guest@reviewora.local";
+      const demoEmail = "guest@reviewora-globallink.local";
       return {
         role: "customer",
         activeCustomerEmail: demoEmail,
@@ -421,7 +428,7 @@
           }
         },
         submissions: [],
-        logs: [{ time: new Date().toLocaleTimeString(), text: "System initialized for Reviewora." }]
+        logs: [{ time: new Date().toLocaleTimeString(), text: `System initialized for ${BRAND_SLUG}.` }]
       };
     }
 
@@ -493,7 +500,9 @@
       const cust = getCustomer();
       const isAdmin = state.role === "admin";
       document.getElementById("roleSwitch").value = state.role;
-      document.getElementById("roleBadge").textContent = isAdmin ? "ADMIN • Customer Service Sara" : `CUSTOMER • ${cust.name}`;
+      document.getElementById("roleBadge").textContent = isAdmin
+        ? "ADMIN • Reviewora × GlobalLink"
+        : `CUSTOMER • ${cust.name}`;
       document.getElementById("customerView").classList.toggle("hidden", isAdmin);
       document.getElementById("adminView").classList.toggle("hidden", !isAdmin);
 
