@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviewora — Hotel Review & Admin Portal</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: rgba(255, 255, 255, 0.92);
+      --panel-2: rgba(248, 250, 252, 0.95);
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0b1f3a;
+      --accent-hover: #16345e;
+      --gold: #c99b32;
+      --green: #16a34a;
+      --green-hover: #15803d;
+      --red: #dc2626;
+      --star: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      position: relative;
+    }
+    /* Subtle background logo across the page */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("logo.png") center 42% / min(460px, 68vw) no-repeat;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+      display: grid;
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+    .header-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+    }
+    .brand h1 { margin: 0; font-size: 24px; letter-spacing: 0.2px; color: var(--accent); }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .badge {
+      background: rgba(11, 31, 58, 0.08);
+      border: 1px solid rgba(11, 31, 58, 0.22);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    button, select, input, textarea {
+      font: inherit;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    button { cursor: pointer; font-weight: 600; transition: 0.15s ease; }
+    button:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-green { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .btn-green:hover { background: var(--green-hover); }
+    .btn-danger { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+    .btn-ghost { background: #ffffff; color: var(--text); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat .label { font-size: 12px; color: var(--muted); }
+    .stat .val { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .login-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .login-logo {
+      height: 76px;
+      width: auto;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .hotel-list { display: grid; gap: 12px; }
+    .hotel-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+    }
+    .hotel-item.locked { opacity: 0.78; border-style: dashed; }
+    .stars { display: inline-flex; gap: 6px; margin: 8px 0; }
+    .star-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      font-size: 18px;
+      color: #94a3b8;
+    }
+    .star-btn.active { color: var(--star); border-color: var(--gold); background: #fffbeb; }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .pill-demo { background: #dbeafe; color: #1d4ed8; }
+    .pill-locked { background: #fee2e2; color: #b91c1c; }
+    .pill-unlocked { background: #dcfce7; color: #15803d; }
+    .msg {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+    .msg.ok { display: block; background: #dcfce7; border: 1px solid #86efac; color: #166534; }
+    .msg.err { display: block; background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 12px; }
+    .logs { max-height: 260px; overflow: auto; font-size: 12px; display: grid; gap: 8px; }
+    .log-row { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; }
+    .hidden { display: none !important; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <div class="card header-card">
+      <div class="brand">
+<svg width="48" height="48" viewBox="0 0 120 120" aria-label="Reviewora Logo" class="brand-logo">
+  <path d="M22 16 H68 C94 16 106 31 106 50 C106 66 95 77 79 81 L106 112 H76 L54 84 V112 H22 Z" fill="#0b1f3a"/>
+  <rect x="44" y="34" width="30" height="46" fill="#ffffff"/>
+  <rect x="50" y="42" width="6" height="8" fill="#c99b32"/>
+  <rect x="62" y="42" width="6" height="8" fill="#c99b32"/>
+  <rect x="50" y="55" width="6" height="8" fill="#c99b32"/>
+  <rect x="62" y="55" width="6" height="8" fill="#c99b32"/>
+  <polygon points="59,20 63,29 72,33 63,37 59,46 55,37 46,33 55,29" fill="#c99b32"/>
+  <polyline points="16,84 44,110 104,48" fill="none" stroke="#c99b32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+        <div>
+          <h1>Reviewora</h1>
+          <p>Hotel Review Workspace &amp; Admin Portal • Support: Customer Service Sara</p>
+        </div>
+      </div>
+      <div class="controls">
+        <span id="roleBadge" class="badge">CUSTOMER • Customer Service Sara</span>
+        <select id="roleSwitch" aria-label="Switch Role">
+          <option value="customer">Customer View</option>
+          <option value="admin">Admin Portal</option>
+        </select>
+        <button id="resetDemoBtn" class="btn-ghost" type="button">Reset Data</button>
+      </div>
+    </div>
+
+    <!-- First Page Login Card with Brand Logo -->
+    <div class="card">
+      <div class="login-hero">
+        <div>
+          <h2 style="margin:0;font-size:18px;color:var(--accent);">Account Login (Live Telemetry to Admin)</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">Sign in to access your Reviewora hotel review tasks.</p>
+        </div>
+<svg width="76" height="76" viewBox="0 0 120 120" aria-label="Reviewora Brand Mark" class="login-logo">
+  <path d="M22 16 H68 C94 16 106 31 106 50 C106 66 95 77 79 81 L106 112 H76 L54 84 V112 H22 Z" fill="#0b1f3a"/>
+  <rect x="44" y="34" width="30" height="46" fill="#ffffff"/>
+  <rect x="50" y="42" width="6" height="8" fill="#c99b32"/>
+  <rect x="62" y="42" width="6" height="8" fill="#c99b32"/>
+  <rect x="50" y="55" width="6" height="8" fill="#c99b32"/>
+  <rect x="62" y="55" width="6" height="8" fill="#c99b32"/>
+  <polygon points="59,20 63,29 72,33 63,37 59,46 55,37 46,33 55,29" fill="#c99b32"/>
+  <polyline points="16,84 44,110 104,48" fill="none" stroke="#c99b32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label for="loginName">Customer / Member Name</label>
+          <input id="loginName" type="text" placeholder="e.g. Ali Raza" />
+        </div>
+        <div>
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" placeholder="name@example.com" />
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button id="loginBtn" class="btn-primary" style="width:100%;" type="button">Login &amp; Notify Admin</button>
+        </div>
+      </div>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <!-- CUSTOMER VIEW -->
+    <div id="customerView" style="display:grid;gap:18px;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <h2 style="margin:0;font-size:16px;">Level 1 Progress &amp; Account Summary</h2>
+          <span id="levelStatus" class="badge">Level 1: 0 / 6 Completed</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="label">Completed Reviews</div><div id="statReviews" class="val">0 / 6</div></div>
+          <div class="stat"><div class="label">Withdraw Display</div><div id="statWithdraw" class="val">0</div></div>
+          <div class="stat"><div class="label">Negative Balance</div><div id="statNegative" class="val">0</div></div>
+          <div class="stat"><div class="label">Commission</div><div id="statCommission" class="val">0</div></div>
+          <div class="stat"><div class="label">Investment Bonus</div><div id="statBonus" class="val">0</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:16px;">Hotel Review Tasks (1–5 Stars)</h2>
+        <div id="hotelList" class="hotel-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:16px;">Bind Pakistani Bank / Mobile Wallet Account</h2>
+        <div class="grid-3">
+          <div>
+            <label for="methodSelect">Bank / Wallet Method</label>
+            <select id="methodSelect">
+              <optgroup label="Mobile Wallets">
+                <option value="EasyPaisa">EasyPaisa</option>
+                <option value="JazzCash">JazzCash</option>
+                <option value="SadaPay">SadaPay</option>
+                <option value="NayaPay">NayaPay</option>
+              </optgroup>
+              <optgroup label="Pakistani Banks (IBAN Supported)">
+                <option value="HBL">HBL (Habib Bank Limited)</option>
+                <option value="Bank Al Habib">Bank Al Habib</option>
+                <option value="Meezan Bank">Meezan Bank</option>
+                <option value="MCB Bank">MCB Bank</option>
+                <option value="UBL">UBL (United Bank Limited)</option>
+                <option value="Allied Bank">Allied Bank</option>
+                <option value="Bank Alfalah">Bank Alfalah</option>
+                <option value="Standard Chartered">Standard Chartered Pakistan</option>
+                <option value="Askari Bank">Askari Bank</option>
+                <option value="Faysal Bank">Faysal Bank</option>
+                <option value="JS Bank">JS Bank</option>
+                <option value="National Bank of Pakistan">National Bank of Pakistan (NBP)</option>
+              </optgroup>
+            </select>
+          </div>
+          <div>
+            <label for="holderName">Account Holder Name</label>
+            <input id="holderName" type="text" placeholder="Full Name as on Bank/Wallet" />
+          </div>
+          <div>
+            <label for="accountOrIban">Pakistan IBAN (PK...) or Wallet Number</label>
+            <input id="accountOrIban" type="text" placeholder="e.g. PK36SCBL0000001123456702 or 03001234567" />
+          </div>
+        </div>
+        <div class="row-actions" style="margin-top:12px;">
+          <button id="bindBtn" class="btn-primary" type="button">Validate &amp; Bind Account</button>
+          <span id="boundSummary" style="font-size:13px;color:var(--muted);">No account bound yet.</span>
+        </div>
+        <div id="bindMsg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:16px;">Withdraw Confirmation</h2>
+        <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">
+          Complete all 6 reviews in Level 1 and click Done to submit your confirmation to Admin.
+        </p>
+        <div class="row-actions">
+          <button id="doneLevelBtn" class="btn-green" type="button" disabled>Done (Submit Level 1 to Admin)</button>
+          <span id="withdrawGateText" style="font-size:13px;color:var(--muted);">Locked until 6/6 reviews are completed.</span>
+        </div>
+        <div id="withdrawMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <!-- ADMIN PORTAL -->
+    <div id="adminView" class="hidden" style="display:grid;gap:18px;">
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:16px;">Admin — Add Hotel Review Task</h2>
+        <div class="grid-3">
+          <div>
+            <label for="newHotelName">Hotel Name</label>
+            <input id="newHotelName" type="text" placeholder="e.g. Serena Hotel Islamabad" />
+          </div>
+          <div>
+            <label for="newHotelCity">City / Location</label>
+            <input id="newHotelCity" type="text" placeholder="e.g. Lahore" />
+          </div>
+          <div>
+            <label for="newHotelInitialLock">Initial Lock State</label>
+            <select id="newHotelInitialLock">
+              <option value="true">Locked by default (Admin unlocks per customer)</option>
+              <option value="false">Unlocked</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-actions" style="margin-top:12px;">
+          <button id="addHotelBtn" class="btn-primary" type="button">Add Hotel Task</button>
+        </div>
+        <div id="adminHotelMsg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:16px;">Admin — Per-Customer Hotel Locks &amp; Financial Amounts</h2>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div>
+            <label for="adminCustomerSelect">Select Customer</label>
+            <select id="adminCustomerSelect"></select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button id="saveCustomerFinBtn" class="btn-green" style="width:100%;" type="button">Save Customer Amounts</button>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div><label for="finWithdraw">Withdraw Display Amount</label><input id="finWithdraw" type="text" /></div>
+          <div><label for="finNegative">Negative Amount</label><input id="finNegative" type="text" /></div>
+          <div><label for="finCommission">Commission Amount</label><input id="finCommission" type="text" /></div>
+          <div><label for="finBonus">Investment Bonus</label><input id="finBonus" type="text" /></div>
+        </div>
+        <div id="adminLockMatrix"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:16px;">Admin — Withdraw / Level 1 Submissions</h2>
+        <table>
+          <thead>
+            <tr><th>Customer</th><th>Reviews</th><th>Bound Account</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="submissionsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:16px;">Admin — Live Activity &amp; Telemetry Logs</h2>
+        <div id="activityLogs" class="logs"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "reviewora_globallink_state_v1";
+
+    const DEFAULT_HOTELS = [
+      { id: "h-demo", name: "Demo Grand Hotel", city: "Demo Task", isDemo: true, defaultLocked: false },
+      { id: "h-1", name: "Pearl Continental Hotel", city: "Lahore", isDemo: false, defaultLocked: true },
+      { id: "h-2", name: "Serena Hotel", city: "Islamabad", isDemo: false, defaultLocked: true },
+      { id: "h-3", name: "Movenpick Hotel", city: "Karachi", isDemo: false, defaultLocked: true },
+      { id: "h-4", name: "Ramada by Wyndham", city: "Multan", isDemo: false, defaultLocked: true },
+      { id: "h-5", name: "Avari Hotel", city: "Lahore", isDemo: false, defaultLocked: true },
+      { id: "h-6", name: "Marriott Hotel", city: "Islamabad", isDemo: false, defaultLocked: true }
+    ];
+
+    function defaultState() {
+      const demoEmail = "guest@reviewora.local";
+      return {
+        role: "customer",
+        activeCustomerEmail: demoEmail,
+        hotels: DEFAULT_HOTELS,
+        customers: {
+          [demoEmail]: {
+            name: "Guest Customer",
+            email: demoEmail,
+            unlockedHotels: ["h-demo"],
+            reviews: {},
+            boundAccount: null,
+            finance: { withdraw: "0", negative: "0", commission: "0", bonus: "0" },
+            level1DoneSubmitted: false
+          }
+        },
+        submissions: [],
+        logs: [{ time: new Date().toLocaleTimeString(), text: "System initialized for Reviewora." }]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function addLog(text) {
+      state.logs.unshift({ time: new Date().toLocaleTimeString(), text });
+      state.logs = state.logs.slice(0, 120);
+      saveState();
+    }
+
+    function getCustomer() {
+      const email = state.activeCustomerEmail;
+      if (!state.customers[email]) {
+        state.customers[email] = {
+          name: email.split("@")[0],
+          email,
+          unlockedHotels: ["h-demo"],
+          reviews: {},
+          boundAccount: null,
+          finance: { withdraw: "0", negative: "0", commission: "0", bonus: "0" },
+          level1DoneSubmitted: false
+        };
+      }
+      return state.customers[email];
+    }
+
+    function isValidPakistanIBAN(iban) {
+      const clean = iban.replace(/\s+/g, "").toUpperCase();
+      if (!/^PK\d{2}[A-Z]{4}[A-Z0-9]{16}$/.test(clean)) return false;
+      const rearranged = clean.slice(4) + clean.slice(0, 4);
+      const expanded = rearranged.replace(/[A-Z]/g, ch => (ch.charCodeAt(0) - 55).toString());
+      let remainder = 0;
+      for (let i = 0; i < expanded.length; i += 7) {
+        remainder = Number(remainder.toString() + expanded.slice(i, i + 7)) % 97;
+      }
+      return remainder === 1;
+    }
+
+    function validateAccount(method, value) {
+      const trimmed = value.trim();
+      if (["EasyPaisa", "JazzCash", "SadaPay", "NayaPay"].includes(method)) {
+        return /^03\d{9}$/.test(trimmed) || /^923\d{9}$/.test(trimmed)
+          ? { ok: true, normalized: trimmed }
+          : { ok: false, error: "Enter a valid Pakistani mobile wallet number (e.g. 03001234567)." };
+      }
+      return isValidPakistanIBAN(trimmed)
+        ? { ok: true, normalized: trimmed.replace(/\s+/g, "").toUpperCase() }
+        : { ok: false, error: "Invalid Pakistan IBAN (MOD-97 check failed)." };
+    }
+
+    function showMsg(el, text, isOk) {
+      el.textContent = text;
+      el.className = "msg " + (isOk ? "ok" : "err");
+    }
+
+    function render() {
+      const cust = getCustomer();
+      const isAdmin = state.role === "admin";
+      document.getElementById("roleSwitch").value = state.role;
+      document.getElementById("roleBadge").textContent = isAdmin ? "ADMIN • Customer Service Sara" : `CUSTOMER • ${cust.name}`;
+      document.getElementById("customerView").classList.toggle("hidden", isAdmin);
+      document.getElementById("adminView").classList.toggle("hidden", !isAdmin);
+
+      const reviewCount = Object.keys(cust.reviews).length;
+      document.getElementById("levelStatus").textContent = `Level 1: ${Math.min(reviewCount, 6)} / 6 Completed`;
+      document.getElementById("statReviews").textContent = `${reviewCount} / 6`;
+      document.getElementById("statWithdraw").textContent = cust.finance.withdraw;
+      document.getElementById("statNegative").textContent = cust.finance.negative;
+      document.getElementById("statCommission").textContent = cust.finance.commission;
+      document.getElementById("statBonus").textContent = cust.finance.bonus;
+
+      document.getElementById("boundSummary").textContent = cust.boundAccount
+        ? `Bound: ${cust.boundAccount.method} (${cust.boundAccount.holder}) — ${cust.boundAccount.account}`
+        : "No account bound yet.";
+
+      const doneBtn = document.getElementById("doneLevelBtn");
+      doneBtn.disabled = reviewCount < 6;
+      document.getElementById("withdrawGateText").textContent = cust.level1DoneSubmitted
+        ? "Submitted to Admin for review."
+        : reviewCount >= 6
+          ? "Ready! Click Done to submit to Admin."
+          : `Locked until 6/6 reviews are completed (${reviewCount}/6).`;
+
+      const hotelList = document.getElementById("hotelList");
+      hotelList.innerHTML = "";
+      state.hotels.forEach(hotel => {
+        const unlocked = hotel.isDemo || !hotel.defaultLocked || cust.unlockedHotels.includes(hotel.id);
+        const existing = cust.reviews[hotel.id];
+        const item = document.createElement("div");
+        item.className = "hotel-item" + (unlocked ? "" : " locked");
+        const starsHtml = [1,2,3,4,5].map(s => `<button type="button" class="star-btn ${existing && existing.stars >= s ? "active" : ""}" data-hotel="${hotel.id}" data-star="${s}" ${unlocked ? "" : "disabled"}>★</button>`).join("");
+        item.innerHTML = `
+          <div style="flex:1;min-width:240px;">
+            <div><strong>${hotel.name}</strong> <span style="color:var(--muted);font-size:12px;">• ${hotel.city}</span>
+              ${hotel.isDemo ? `<span class="pill pill-demo">DEMO TASK</span>` : ""}
+              ${unlocked ? `<span class="pill pill-unlocked">UNLOCKED</span>` : `<span class="pill pill-locked">LOCKED</span>`}
+            </div>
+            <div class="stars">${starsHtml}</div>
+            <div class="row-actions">
+              <input type="text" data-comment-for="${hotel.id}" value="${existing ? existing.comment.replace(/"/g, "&quot;") : ""}" placeholder="Write short review note..." ${unlocked ? "" : "disabled"} style="flex:1;min-width:180px;" />
+              <button type="button" class="btn-primary" data-submit-review="${hotel.id}" ${unlocked ? "" : "disabled"}>${existing ? "Update Review" : "Submit Review"}</button>
+            </div>
+          </div>`;
+        hotelList.appendChild(item);
+      });
+
+      hotelList.querySelectorAll(".star-btn").forEach(btn => btn.addEventListener("click", () => {
+        const hid = btn.dataset.hotel, star = Number(btn.dataset.star);
+        const prev = cust.reviews[hid] || { comment: "" };
+        cust.reviews[hid] = { ...prev, stars: star, updatedAt: new Date().toISOString() };
+        addLog(`STAR CLICK: ${cust.name} (${cust.email}) clicked ${star}★ on ${hid}.`);
+        render();
+      }));
+
+      hotelList.querySelectorAll("[data-submit-review]").forEach(btn => btn.addEventListener("click", () => {
+        const hid = btn.dataset.submitReview;
+        const input = hotelList.querySelector(`[data-comment-for="${hid}"]`);
+        cust.reviews[hid] = { stars: cust.reviews[hid]?.stars || 5, comment: input.value.trim(), updatedAt: new Date().toISOString() };
+        addLog(`REVIEW SUBMITTED: ${cust.name} (${cust.email}) submitted ${hid}.`);
+        render();
+      }));
+
+      const sel = document.getElementById("adminCustomerSelect");
+      sel.innerHTML = Object.values(state.customers).map(c => `<option value="${c.email}" ${c.email === state.activeCustomerEmail ? "selected" : ""}>${c.name} (${c.email})</option>`).join("");
+      document.getElementById("finWithdraw").value = cust.finance.withdraw;
+      document.getElementById("finNegative").value = cust.finance.negative;
+      document.getElementById("finCommission").value = cust.finance.commission;
+      document.getElementById("finBonus").value = cust.finance.bonus;
+
+      const matrix = document.getElementById("adminLockMatrix");
+      matrix.innerHTML = state.hotels.map(h => {
+        const isUnlocked = h.isDemo || !h.defaultLocked || cust.unlockedHotels.includes(h.id);
+        return `<div class="row-actions" style="margin-bottom:8px;">
+          <span style="min-width:240px;">${h.name} (${h.city})</span>
+          <button type="button" class="${isUnlocked ? "btn-danger" : "btn-green"}" data-toggle-lock="${h.id}">${isUnlocked ? "Lock for Customer" : "Unlock for Customer"}</button>
+        </div>`;
+      }).join("");
+
+      matrix.querySelectorAll("[data-toggle-lock]").forEach(btn => btn.addEventListener("click", () => {
+        const hid = btn.dataset.toggleLock, idx = cust.unlockedHotels.indexOf(hid);
+        if (idx >= 0) cust.unlockedHotels.splice(idx, 1); else cust.unlockedHotels.push(hid);
+        addLog(`ADMIN LOCK: Toggled ${hid} for ${cust.email}.`);
+        render();
+      }));
+
+      const subBody = document.getElementById("submissionsBody");
+      subBody.innerHTML = state.submissions.length
+        ? state.submissions.map((sub, i) => `<tr>
+            <td>${sub.name}<br><span style="color:var(--muted);font-size:12px;">${sub.email}</span></td>
+            <td>${sub.reviewCount} / 6</td>
+            <td>${sub.account ? `${sub.account.method}: ${sub.account.account}` : "Not bound"}</td>
+            <td>${sub.status}</td>
+            <td><button type="button" class="btn-green" data-approve="${i}">Approve</button> <button type="button" class="btn-danger" data-reject="${i}">Reject</button></td>
+          </tr>`).join("")
+        : `<tr><td colspan="5" style="color:var(--muted);">No submissions yet.</td></tr>`;
+
+      subBody.querySelectorAll("[data-approve]").forEach(b => b.addEventListener("click", () => { state.submissions[Number(b.dataset.approve)].status = "Approved"; saveState(); render(); }));
+      subBody.querySelectorAll("[data-reject]").forEach(b => b.addEventListener("click", () => { state.submissions[Number(b.dataset.reject)].status = "Rejected"; saveState(); render(); }));
+
+      document.getElementById("activityLogs").innerHTML = state.logs.map(l => `<div class="log-row"><strong>[${l.time}]</strong> ${l.text}</div>`).join("");
+    }
+
+    document.getElementById("roleSwitch").addEventListener("change", e => { state.role = e.target.value; saveState(); render(); });
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const name = document.getElementById("loginName").value.trim() || "Customer";
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const msg = document.getElementById("loginMsg");
+      if (!email || !email.includes("@")) return showMsg(msg, "Please enter a valid email address.", false);
+      state.activeCustomerEmail = email;
+      getCustomer().name = name;
+      addLog(`LOGIN: ${name} (${email})`);
+      showMsg(msg, `Logged in as ${name} (${email}).`, true);
+      render();
+    });
+    document.getElementById("bindBtn").addEventListener("click", () => {
+      const method = document.getElementById("methodSelect").value, holder = document.getElementById("holderName").value.trim();
+      const check = validateAccount(method, document.getElementById("accountOrIban").value);
+      const msg = document.getElementById("bindMsg");
+      if (!holder) return showMsg(msg, "Account holder name is required.", false);
+      if (!check.ok) return showMsg(msg, check.error, false);
+      getCustomer().boundAccount = { method, holder, account: check.normalized };
+      addLog(`BIND: ${getCustomer().email} -> ${method}`);
+      showMsg(msg, `Bound ${method}.`, true);
+      render();
+    });
+    document.getElementById("doneLevelBtn").addEventListener("click", () => {
+      const cust = getCustomer(), count = Object.keys(cust.reviews).length;
+      if (count < 6) return;
+      cust.level1DoneSubmitted = true;
+      state.submissions.unshift({ name: cust.name, email: cust.email, reviewCount: count, account: cust.boundAccount, status: "Pending Admin Review" });
+      addLog(`LEVEL 1 DONE: ${cust.email}`);
+      showMsg(document.getElementById("withdrawMsg"), "Sent to Admin.", true);
+      render();
+    });
+    document.getElementById("addHotelBtn").addEventListener("click", () => {
+      const name = document.getElementById("newHotelName").value.trim();
+      if (!name) return;
+      state.hotels.push({ id: "h-" + Date.now(), name, city: document.getElementById("newHotelCity").value.trim() || "Pakistan", isDemo: false, defaultLocked: document.getElementById("newHotelInitialLock").value === "true" });
+      document.getElementById("newHotelName").value = ""; document.getElementById("newHotelCity").value = "";
+      addLog(`ADMIN: Added hotel ${name}`);
+      render();
+    });
+    document.getElementById("adminCustomerSelect").addEventListener("change", e => { state.activeCustomerEmail = e.target.value; saveState(); render(); });
+    document.getElementById("saveCustomerFinBtn").addEventListener("click", () => {
+      getCustomer().finance = {
+        withdraw: document.getElementById("finWithdraw").value.trim() || "0",
+        negative: document.getElementById("finNegative").value.trim() || "0",
+        commission: document.getElementById("finCommission").value.trim() || "0",
+        bonus: document.getElementById("finBonus").value.trim() || "0"
+      };
+      addLog(`ADMIN FINANCE: ${getCustomer().email}`);
+      render();
+    });
+    document.getElementById("resetDemoBtn").addEventListener("click", () => { localStorage.removeItem(STORAGE_KEY); state = defaultState(); saveState(); render(); });
+    render();
+  </script>
+</body>
+</html>
