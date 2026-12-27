@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reviewora × GlobalLink — German Hotel Review Portal</title>
+  <title>Reviewora × GlobalLink — German Hotel Review Portal (Levels 1–20)</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -38,6 +38,7 @@
       box-shadow: 0 2px 8px rgba(15,23,42,.04);
     }
     .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
     .brand-title { font-size: 20px; font-weight: 800; color: var(--teal); }
     .muted { color: var(--muted); font-size: 13px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -89,29 +90,34 @@
 
     .chart-wrap {
       margin: 12px 0 14px;
-      border: 1px solid #9cc3cc;
-      border-radius: 14px;
+      border: 1.5px solid #0b5d6b;
+      border-radius: 16px;
       overflow: hidden;
-      background: linear-gradient(180deg, #f4f9fb 0%, #e7f1f5 100%);
+      background: linear-gradient(180deg, #f3f9fb 0%, #dcebf0 100%);
+      box-shadow: 0 8px 20px rgba(11,93,107,.12);
     }
     .chart-banner {
       background: linear-gradient(90deg, var(--teal), var(--teal2));
       color: #fff;
       text-align: center;
-      padding: 10px 14px;
+      padding: 11px 14px;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
     .chart-table { width: 100%; border-collapse: collapse; text-align: center; }
     .chart-table th {
       background: #0c5f6d;
       color: #fff;
-      padding: 10px 8px;
+      padding: 11px 8px;
       font-size: 13px;
       border-right: 1px solid rgba(255,255,255,.22);
     }
     .chart-table td {
-      padding: 9px 8px;
+      padding: 10px 8px;
       font-weight: 700;
       font-size: 15px;
       border-top: 1px solid #c7dce2;
@@ -123,10 +129,13 @@
       color: #1f1604;
     }
     .chart-foot {
-      text-align: center;
-      padding: 8px;
-      font-size: 12px;
-      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 800;
       color: var(--teal);
       background: #f8fbfc;
       border-top: 1px solid #c7dce2;
@@ -168,9 +177,15 @@
 <div class="wrap">
 
   <div class="card topbar">
-    <div>
-      <div class="brand-title">Reviewora × GlobalLink</div>
-      <div class="muted">German Hotel Review Portal • Levels 1–50</div>
+    <div class="brand-lockup">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="10" fill="#0b5d6b"/>
+        <path d="M11 30V10h10.5c4 0 6.5 2.1 6.5 5.6 0 2.7-1.5 4.5-3.9 5.2L29 30h-5.3l-4.2-8.4h-3.4V30H11zm5.1-12.1h5c1.6 0 2.5-.8 2.5-2.1 0-1.3-.9-2.1-2.5-2.1h-5v4.2z" fill="#f4d27a"/>
+      </svg>
+      <div>
+        <div class="brand-title">Reviewora × GlobalLink</div>
+        <div class="muted">German Hotel Review Portal • Levels 1–20</div>
+      </div>
     </div>
     <div class="btn-row">
       <span id="badgeSession" class="badge b-lock">Logged Out</span>
@@ -216,10 +231,7 @@
   <!-- Customer App -->
   <div id="pageUser" class="hidden">
     <section id="secAccount" class="card">
-      <h3 class="sec-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        1. Account Details
-      </h3>
+      <h3 class="sec-title">1. Account Details</h3>
       <div id="userInfo" class="muted" style="margin-bottom:10px;"></div>
       <div class="grid-3">
         <div class="stat"><span class="muted">Account Balance</span><strong id="sBal">€0</strong></div>
@@ -227,25 +239,19 @@
         <div class="stat"><span class="muted">Negative Amount</span><strong id="sNeg">€0</strong></div>
         <div class="stat"><span class="muted">Demo Task Order</span><strong id="sDemo">0 / 6</strong></div>
         <div class="stat"><span class="muted">Demo Task Balance</span><strong id="sDemoAmt">€0</strong></div>
-        <div class="stat"><span class="muted">Profit Percentage</span><strong id="sPct">20%</strong></div>
+        <div class="stat"><span class="muted">Base Profit %</span><strong id="sPct">20%</strong></div>
       </div>
     </section>
 
     <section id="secTasks" class="card hidden">
-      <h3 class="sec-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 10h2M13 10h2M9 14h2M13 14h2"/></svg>
-        2. Task Details (Demo + Levels 1–50, 6 German Hotels/Level)
-      </h3>
+      <h3 class="sec-title">2. Task Details (Demo + Levels 1–20, 6 German Hotels/Level)</h3>
       <div id="levelBar" class="level-bar"></div>
       <div id="levelLockOrChart"></div>
       <div id="hotelsBox"></div>
     </section>
 
     <section id="secHistory" class="card hidden">
-      <h3 class="sec-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
-        3. History Transaction
-      </h3>
+      <h3 class="sec-title">3. History Transaction</h3>
       <div class="grid-2" style="margin-bottom:10px;">
         <input id="txAmt" type="number" placeholder="Amount (EUR)" />
         <select id="txType">
@@ -261,10 +267,7 @@
     </section>
 
     <section id="secSupport" class="card hidden">
-      <h3 class="sec-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/></svg>
-        4. Customer Service
-      </h3>
+      <h3 class="sec-title">4. Customer Service</h3>
       <div class="btn-row" style="margin-bottom:10px;">
         <button class="btn-soft btn-sm" onclick="autoMsg('About us')">About us</button>
         <button class="btn-soft btn-sm" onclick="autoMsg('Recharge problem')">Recharge problem</button>
@@ -281,10 +284,7 @@
     </section>
 
     <section id="secBind" class="card hidden">
-      <h3 class="sec-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-        5. Bind Account (Authentic IBAN / Bank Verification)
-      </h3>
+      <h3 class="sec-title">5. Bind Account (Authentic IBAN / Bank Verification)</h3>
       <div class="grid-2">
         <input id="bName" placeholder="Account Holder Name" />
         <select id="bMethod" onchange="onMethodChange()">
@@ -320,10 +320,7 @@
     </section>
 
     <section id="secWithdraw" class="card hidden">
-      <h3 class="sec-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 21h16"/></svg>
-        6. Withdraw Amount (Min €50)
-      </h3>
+      <h3 class="sec-title">6. Withdraw Amount (Min €50)</h3>
       <div class="grid-2">
         <input id="wdAmt" type="number" placeholder="Withdraw Amount" />
         <button class="btn-ok" onclick="withdrawReq()">Withdraw Request</button>
@@ -331,30 +328,12 @@
     </section>
 
     <nav class="bottom-nav">
-      <button class="active" data-target="secAccount" onclick="showSec('secAccount',this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        Account Details
-      </button>
-      <button data-target="secTasks" onclick="showSec('secTasks',this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
-        Task Details
-      </button>
-      <button data-target="secHistory" onclick="showSec('secHistory',this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
-        History TX
-      </button>
-      <button data-target="secSupport" onclick="showSec('secSupport',this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/></svg>
-        Support
-      </button>
-      <button data-target="secBind" onclick="showSec('secBind',this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-        Bind Account
-      </button>
-      <button data-target="secWithdraw" onclick="showSec('secWithdraw',this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 21h16"/></svg>
-        Withdraw
-      </button>
+      <button class="active" data-target="secAccount" onclick="showSec('secAccount',this)">Account Details</button>
+      <button data-target="secTasks" onclick="showSec('secTasks',this)">Task Details</button>
+      <button data-target="secHistory" onclick="showSec('secHistory',this)">History TX</button>
+      <button data-target="secSupport" onclick="showSec('secSupport',this)">Support</button>
+      <button data-target="secBind" onclick="showSec('secBind',this)">Bind Account</button>
+      <button data-target="secWithdraw" onclick="showSec('secWithdraw',this)">Withdraw</button>
     </nav>
   </div>
 
@@ -383,9 +362,62 @@
 </div>
 
 <script>
-const STORAGE_KEY = "reviewora_de_v3";
+const STORAGE_KEY = "reviewora_de_1_20_v1";
 const ADMIN_CODE = "ApnaStrongPass@2026";
-const LEVELS = ["demo", ...Array.from({ length: 50 }, (_, i) => String(i + 1))];
+const NUM_LEVELS = Array.from({ length: 20 }, (_, i) => String(i + 1));
+const LEVELS = ["demo", ...NUM_LEVELS];
+
+const PORTFOLIO_DATA = {
+  demo: [
+    ["A.", 503, 20],
+    ["B.", 1603, 25],
+    ["C.", 2196, 30],
+    ["D.", 3529, 40]
+  ],
+  "1": [
+    ["A.", 503, 20],
+    ["B.", 1603, 25],
+    ["C.", 2196, 30],
+    ["D.", 3529, 40]
+  ],
+  "2": [
+    ["A.", 1100, 22],
+    ["B.", 1910, 28],
+    ["C.", 2730, 33],
+    ["D.", 4100, 41]
+  ],
+  "3": [
+    ["A.", 1700, 19],
+    ["B.", 3650, 26],
+    ["C.", 7100, 38],
+    ["D.", 13500, 43]
+  ],
+  "4": [
+    ["A.", 7100, 24],
+    ["B.", 11690, 30],
+    ["C.", 16470, 37],
+    ["D.", 22300, 40]
+  ],
+  "5": [
+    ["A.", 14800, 30],
+    ["B.", 23450, 33],
+    ["C.", 44000, 41],
+    ["D.", 49911, 47]
+  ]
+};
+
+(function seedLevels6To20() {
+  const factors = [1.18, 1.16, 1.15, 1.14];
+  const labels = ["A.", "B.", "C.", "D."];
+  for (let lvl = 6; lvl <= 20; lvl++) {
+    const prev = PORTFOLIO_DATA[String(lvl - 1)];
+    PORTFOLIO_DATA[String(lvl)] = prev.map((row, idx) => [
+      labels[idx],
+      Math.round(row[1] * factors[idx]),
+      row[2]
+    ]);
+  }
+})();
 
 const GERMAN_HOTELS_6 = [
   { name: "Hotel Adlon Kempinski Berlin", city: "Berlin, Germany" },
@@ -415,7 +447,7 @@ function buildHotels() {
 
 function defaultUnlocked() {
   const u = { demo: true };
-  for (let i = 1; i <= 50; i++) u[String(i)] = false;
+  NUM_LEVELS.forEach(l => { u[l] = false; });
   return u;
 }
 
@@ -522,27 +554,28 @@ function showSec(id, btn) {
   saveDB();
 }
 
-function portfolioChartHtml(level, pctOverride) {
+function portfolioChartHtml(level) {
   const title = level === "demo" ? "Demo: Investment Portfolio" : `Level ${level}: Investment Portfolio`;
-  const lvlNum = level === "demo" ? 0 : Number(level);
-  const baseInv = [503, 1603, 2196, 3529];
-  const pcts = [pctOverride || 20, 25, 30, 40];
-  const labels = ["A.", "B.", "C.", "D."];
-  const rows = baseInv.map((val, i) => {
-    const inv = Math.round(val * (1 + lvlNum * 0.5));
-    const rate = i === 0 ? (pctOverride || 20) : pcts[i];
-    const profitAmt = (inv * (1 + rate / 100)).toFixed(2);
-    return `<tr><td>${labels[i]} ${inv}</td><td>${rate}%</td><td class="profit-col">${profitAmt}</td></tr>`;
+  const rows = PORTFOLIO_DATA[level] || PORTFOLIO_DATA["1"];
+  const bodyHtml = rows.map(([lbl, inv, pct]) => {
+    const profit = (inv * (pct / 100)).toFixed(2);
+    return `<tr><td>${lbl} ${inv.toLocaleString()}</td><td>${pct}%</td><td class="profit-col">${profit}</td></tr>`;
   }).join("");
 
   return `
     <div class="chart-wrap">
-      <div class="chart-banner">${title}</div>
+      <div class="chart-banner">📈 | ${title}</div>
       <table class="chart-table">
         <thead><tr><th>Investment</th><th>Profit Percentage</th><th>Profit Amount</th></tr></thead>
-        <tbody>${rows}</tbody>
+        <tbody>${bodyHtml}</tbody>
       </table>
-      <div class="chart-foot">Reviewora × Global Link</div>
+      <div class="chart-foot">
+        <svg width="18" height="18" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="8" fill="#0b5d6b"/>
+          <path d="M11 30V10h10.5c4 0 6.5 2.1 6.5 5.6 0 2.7-1.5 4.5-3.9 5.2L29 30h-5.3l-4.2-8.4h-3.4V30H11z" fill="#f4d27a"/>
+        </svg>
+        Reviewora × Global Link
+      </div>
     </div>
   `;
 }
@@ -596,19 +629,11 @@ function bindAcc() {
   if (!holder || !acc) return alert("Please enter account holder name and IBAN/number.");
 
   if (method.includes("IBAN")) {
-    if (!isValidIBAN(acc)) {
-      return alert("Invalid IBAN checksum. Please enter an authentic IBAN (e.g. PK... or DE...).");
-    }
-    if (method.includes("Pakistan") && !acc.startsWith("PK")) {
-      return alert("Pakistani Bank IBAN must start with PK.");
-    }
-    if (method.includes("SEPA") && !acc.startsWith("DE")) {
-      return alert("SEPA IBAN in this selector must start with DE.");
-    }
+    if (!isValidIBAN(acc)) return alert("Invalid IBAN checksum. Please enter an authentic IBAN.");
+    if (method.includes("Pakistan") && !acc.startsWith("PK")) return alert("Pakistani Bank IBAN must start with PK.");
+    if (method.includes("SEPA") && !acc.startsWith("DE")) return alert("SEPA IBAN must start with DE.");
   } else {
-    if (!/^03[0-9]{9}$/.test(acc)) {
-      return alert("Enter a valid 11-digit Pakistani mobile wallet number (03XXXXXXXXX).");
-    }
+    if (!/^03[0-9]{9}$/.test(acc)) return alert("Enter a valid 11-digit Pakistani wallet number (03XXXXXXXXX).");
   }
 
   u.bound = { name: holder, method, bank, acc, dist, verified: true };
@@ -689,6 +714,7 @@ function renderUser() {
 
 function renderTasks() {
   const u = curUser(); if (!u) return;
+  if (!LEVELS.includes(db.activeLevel)) db.activeLevel = "demo";
   levelBar.innerHTML = LEVELS.map(l => {
     const open = !!u.unlocked?.[l];
     const active = db.activeLevel === l;
@@ -701,7 +727,7 @@ function renderTasks() {
     hotelsBox.innerHTML = "";
     return;
   }
-  levelLockOrChart.innerHTML = portfolioChartHtml(lvl, u.profitPct || 20);
+  levelLockOrChart.innerHTML = portfolioChartHtml(lvl);
   const list = db.hotels.filter(h => h.level === lvl);
   hotelsBox.innerHTML = list.map(h => {
     const r = u.reviews[h.id] || { stars: 5, note: h.note, submitted: false };
@@ -766,7 +792,7 @@ function renderAdmin() {
     }).join("") || `<div class="muted">No data yet.</div>`
   );
 
-  admPageEdit.innerHTML = `<h3 style="margin-top:0;">Individual Customer Balances, Profit % & Lock Controls</h3>` + (
+  admPageEdit.innerHTML = `<h3 style="margin-top:0;">Individual Customer Balances, Profit % & Lock Controls (Levels 1–20)</h3>` + (
     users.map(u => `
       <div class="hotel">
         <div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Demo Bal: €${u.demoBalance} • Bal: €${u.balance} • Profit: €${u.profit} • Neg: €${u.negative}</span></div>
