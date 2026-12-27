@@ -143,7 +143,7 @@
     <section id="secHistory" class="card hidden">
       <h3 style="margin-top:0;">📜 3. Deposit Amount & History (No Bind Needed to Deposit)</h3>
       <div class="info-banner" style="margin-bottom:12px;">
-        🔒 Manual Deposit Proof: Attach TID/screenshot if available. Balance must cover the deposit; otherwise a Wrong message appears.
+        🔒 Manual Deposit Proof: Attach screenshot if available. Balance must cover the deposit; otherwise a Wrong message appears.
       </div>
       <div class="grid-2" style="margin-bottom:10px;">
         <input id="txAmt" type="number" placeholder="Deposit Amount (PKR)" />
@@ -151,14 +151,13 @@
           <option value="buy_in">Deposit Amount (PKR)</option>
           <option value="sale_out">Withdraw Request (PKR)</option>
         </select>
-        <input id="txTid" placeholder="Transaction ID / Reference (optional)" />
         <input id="txProof" type="file" accept="image/*" />
         <button class="btn-teal" onclick="addTx()">Submit Deposit / Transaction</button>
       </div>
       <div id="txError" class="notice-banner hidden" style="margin-bottom:10px;"></div>
       <div id="txFeedback" class="info-banner hidden" style="margin-bottom:10px;"></div>
       <table class="hist">
-        <thead><tr><th>Type</th><th>Amount (PKR)</th><th>TID / Proof</th><th>Status</th><th>Date / Time</th></tr></thead>
+        <thead><tr><th>Type</th><th>Amount (PKR)</th><th>Proof</th><th>Status</th><th>Date / Time</th></tr></thead>
         <tbody id="txRows"></tbody>
       </table>
     </section>
@@ -181,8 +180,8 @@
     </section>
 
     <section id="secBind" class="card hidden">
-      <h3 style="margin-top:0;">🏦 5. Bind Account (Manual Verification + Screenshot)</h3>
-      <div class="muted" style="margin-bottom:8px;">No free live wallet API exists; submit your account title, number/IBAN, TID, and screenshot for Admin verification.</div>
+      <h3 style="margin-top:0;">🏦 5. Bind Account (System Verification + Screenshot)</h3>
+      <div class="muted" style="margin-bottom:8px;">Submit your account title, bank/wallet, number/IBAN, city, and screenshot for verification.</div>
       <div class="grid-2">
         <input id="bName" placeholder="Account Holder Name (e.g. Saman Fatima)" />
         <select id="bBank">
@@ -194,10 +193,12 @@
           <option value="MCB Bank">MCB Bank</option>
         </select>
         <input id="bAcc" placeholder="11-Digit Number (03XXXXXXXXX) or IBAN" />
-        <input id="bTid" placeholder="Wallet/Bank Verification Ref or Note" />
         <input id="bDist" placeholder="City / District (e.g. Multan)" />
-        <input id="bProof" type="file" accept="image/*" />
-        <button class="btn-teal" onclick="bindAcc()">Submit for Manual Verification</button>
+        <div>
+          <input id="bProof" type="file" accept="image/*" style="width:100%;" />
+          <div class="muted" style="margin-top:6px;">Don't show your personal information, just show your bank app screenshot with number and name, don't show other information.</div>
+        </div>
+        <button class="btn-teal" onclick="bindAcc()">Submit for System Verification</button>
       </div>
       <div id="bError" class="notice-banner hidden"></div>
       <div id="bStatus" class="muted" style="margin-top:8px;">Not Bind</div>
@@ -259,7 +260,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = "reviewora_de_pkr_manual_v1";
+const STORAGE_KEY = "reviewora_de_pkr_sysver_v1";
 const ADMIN_CODE = "ApnaStrongPass@2026";
 const ADMIN_DEPOSIT_ACCOUNT = { provider: "Easypaisa", phone: "+92 322 8890297" };
 const NUM_LEVELS = Array.from({ length: 20 }, (_, i) => String(i + 1));
@@ -402,14 +403,14 @@ async function addTx() {
     u.lastTxError = `Wrong: Insufficient balance (Available: PKR ${Number(u.balance || 0).toLocaleString()}, Requested: PKR ${amt.toLocaleString()}).`;
     saveDB(); renderHistory(); return;
   }
-  const tid = txTid.value.trim() || "No TID", proof = await readFileAsDataUrl(txProof);
+  const proof = await readFileAsDataUrl(txProof);
   u.balance -= amt; const at = new Date().toLocaleString();
-  u.txs.unshift({ id: Date.now(), type: "deposit_paid", amt, tid, proof, status: "Completed", at });
+  u.txs.unshift({ id: Date.now(), type: "deposit_paid", amt, proof, status: "Completed", at });
   db.adminCollectedTotal = Number(db.adminCollectedTotal || 0) + amt;
-  db.adminDepositEntries.unshift({ user: u.name, phone: u.phone, amt, tid, proof, at });
+  db.adminDepositEntries.unshift({ user: u.name, phone: u.phone, amt, proof, at });
   u.lastTxMessage = `PKR ${amt.toLocaleString()} deducted and routed to protected settlement.`;
-  txAmt.value = ""; txTid.value = ""; txProof.value = "";
-  addLog(`Deposit PKR ${amt} from ${u.name} (TID: ${tid})`); saveDB(); renderUser();
+  txAmt.value = ""; txProof.value = "";
+  addLog(`Deposit PKR ${amt} from ${u.name}`); saveDB(); renderUser();
 }
 function autoMsg(t) { chatTxt.value = t; sendMsg(); }
 function sendMsg() {
@@ -420,24 +421,24 @@ function sendMsg() {
 function showBindError(msg) { bError.textContent = `❌ Not Bind — ${msg}`; bError.classList.remove("hidden"); }
 async function bindAcc() {
   const u = curUser(); if (!u) return;
-  const holder = bName.value.trim(), bank = bBank.value, acc = bAcc.value.trim().replace(/\s+/g, "").toUpperCase(), tid = bTid.value.trim(), dist = bDist.value.trim();
+  const holder = bName.value.trim(), bank = bBank.value, acc = bAcc.value.trim().replace(/\s+/g, "").toUpperCase(), dist = bDist.value.trim();
   const proof = await readFileAsDataUrl(bProof);
   const words = holder.split(/\s+/).filter(Boolean);
   const validPhone = /^03\d{9}$/.test(acc);
   const validIban = /^PK\d{2}[A-Z0-9]{18,22}$/.test(acc);
   if (words.length < 2 || (!validPhone && !validIban)) {
-    u.bound = { name: holder, bank, acc, tid, dist, proof, verified: false, status: "Not Bind" };
+    u.bound = { name: holder, bank, acc, dist, proof, verified: false, status: "Not Bind" };
     saveDB(); renderBind();
     return showBindError("Enter full name (2+ words) and valid 11-digit number or PK IBAN.");
   }
-  if (!proof && !tid) {
-    u.bound = { name: holder, bank, acc, tid, dist, proof: "", verified: false, status: "Not Bind" };
+  if (!proof) {
+    u.bound = { name: holder, bank, acc, dist, proof: "", verified: false, status: "Not Bind" };
     saveDB(); renderBind();
-    return showBindError("Attach a screenshot or enter a verification reference/TID for manual review.");
+    return showBindError("Attach your bank/wallet app screenshot with number and name.");
   }
   bError.classList.add("hidden");
-  u.bound = { name: holder, bank, acc, tid: tid || "Screenshot Attached", dist, proof, verified: false, status: "Pending Manual Verification", at: new Date().toLocaleString() };
-  addLog(`Manual bind proof submitted by ${u.name}: ${bank} ${acc}`); saveDB(); renderBind();
+  u.bound = { name: holder, bank, acc, dist, proof, verified: false, status: "Pending System Verification", at: new Date().toLocaleString() };
+  addLog(`Bind submitted by ${u.name}: ${bank} ${acc}`); saveDB(); renderBind();
 }
 function adminVerifyBind(phone, approve) {
   const u = db.users[phone]; if (!u || !u.bound) return;
@@ -447,13 +448,13 @@ function adminVerifyBind(phone, approve) {
 }
 function withdrawReq() {
   const u = curUser(), amt = Number(wdAmt.value || 0); if (!u) return;
-  if (!u.bound?.verified) return alert("Not Bind — Account must be manually verified by Admin before withdrawing.");
+  if (!u.bound?.verified) return alert("Not Bind — Account must be verified before withdrawing.");
   if (amt <= 0) return alert("Enter a valid PKR amount.");
   if (amt > u.balance) return alert("Insufficient PKR balance.");
   u.balance -= amt;
   const reqObj = { id: Date.now(), amt, bankInfo: `${u.bound.bank} (${u.bound.acc})`, status: "Pending Admin Approval", at: new Date().toLocaleString() };
   u.withdrawReqs = [reqObj, ...(u.withdrawReqs || [])];
-  u.txs.unshift({ id: reqObj.id, type: "withdraw_request", amt, tid: u.bound.tid || "-", proof: u.bound.proof || "", status: "Pending Admin Approval", at: reqObj.at });
+  u.txs.unshift({ id: reqObj.id, type: "withdraw_request", amt, proof: u.bound.proof || "", status: "Pending Admin Approval", at: reqObj.at });
   u.lastWdMessage = `Your request for PKR ${amt.toLocaleString()} withdrawal has been sent to Admin.`;
   wdAmt.value = ""; addLog(`Withdraw req: ${u.name} PKR ${amt}`); saveDB(); renderUser();
 }
@@ -518,13 +519,13 @@ function renderHistory() {
   const u = curUser(); if (!u) return;
   txError.textContent = u.lastTxError ? `❌ ${u.lastTxError}` : ""; txError.classList.toggle("hidden", !u.lastTxError);
   txFeedback.textContent = u.lastTxMessage ? `📩 ${u.lastTxMessage}` : ""; txFeedback.classList.toggle("hidden", !u.lastTxMessage);
-  txRows.innerHTML = u.txs.map(t => `<tr><td>${t.type}</td><td>PKR ${Number(t.amt).toLocaleString()}</td><td>${t.tid || "-"}${t.proof ? ` <a href="${t.proof}" target="_blank">View Proof</a>` : ""}</td><td>${t.status}</td><td>${t.at}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">No transactions yet.</td></tr>`;
+  txRows.innerHTML = u.txs.map(t => `<tr><td>${t.type}</td><td>PKR ${Number(t.amt).toLocaleString()}</td><td>${t.proof ? `<a href="${t.proof}" target="_blank">View Proof</a>` : "-"}</td><td>${t.status}</td><td>${t.at}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">No transactions yet.</td></tr>`;
 }
 function renderSupport() { const u = curUser(); if (!u) return; chatBox.innerHTML = u.chat.map(m => `<div class="msg"><strong>${m.from}:</strong> ${m.text}</div>`).join(""); supportUrlView.textContent = `Support Link: ${db.supportLink}`; }
 function renderBind() {
   const u = curUser(); if (!u) return;
   if (!u.bound) { bStatus.textContent = "Not Bind"; bProofPreview.innerHTML = ""; return; }
-  bStatus.textContent = `${u.bound.status}: ${u.bound.name} | ${u.bound.bank} | ${u.bound.acc} | Ref: ${u.bound.tid || "-"}`;
+  bStatus.textContent = `${u.bound.status}: ${u.bound.name} | ${u.bound.bank} | ${u.bound.acc}`;
   bProofPreview.innerHTML = u.bound.proof ? `<img class="proof-img" src="${u.bound.proof}" alt="Bind Proof" />` : "";
 }
 function renderAdmin() {
@@ -532,10 +533,10 @@ function renderAdmin() {
   admDepositSummary.innerHTML = `Settlement Channel: <strong>${ADMIN_DEPOSIT_ACCOUNT.provider}</strong> • <strong>${ADMIN_DEPOSIT_ACCOUNT.phone}</strong> • Total Collected: <strong>PKR ${Number(db.adminCollectedTotal || 0).toLocaleString()}</strong>`;
   setAdminTab(db.adminTab || "reg");
   const users = Object.values(db.users);
-  admPageReg.innerHTML = `<h3 style="margin-top:0;">Registered Customers & Manual Bind Proofs (${users.length})</h3>` + (users.length ? users.map(u => {
+  admPageReg.innerHTML = `<h3 style="margin-top:0;">Registered Customers & Bind Proofs (${users.length})</h3>` + (users.length ? users.map(u => {
     const b = u.bound;
-    const badgeCls = b?.verified ? "b-open" : b?.status === "Pending Manual Verification" ? "b-pend" : "b-lock";
-    return `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="badge ${badgeCls}">${b?.status || "Not Bind"}</span></div><div class="muted" style="margin-top:6px;">${b ? `${b.bank} • ${b.acc} • Ref: ${b.tid || "-"}` : "No bind request submitted."}</div>${b?.proof ? `<img class="proof-img" src="${b.proof}" alt="Proof" />` : ""}${b ? `<div class="btn-row" style="margin-top:8px;"><button class="btn-ok btn-sm" onclick="adminVerifyBind('${u.phone}',true)">Verify & Bind</button><button class="btn-warn btn-sm" onclick="adminVerifyBind('${u.phone}',false)">Reject (Not Bind)</button></div>` : ""}</div>`;
+    const badgeCls = b?.verified ? "b-open" : b?.status === "Pending System Verification" ? "b-pend" : "b-lock";
+    return `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="badge ${badgeCls}">${b?.status || "Not Bind"}</span></div><div class="muted" style="margin-top:6px;">${b ? `${b.bank} • ${b.acc} • ${b.dist || "-"}` : "No bind request submitted."}</div>${b?.proof ? `<img class="proof-img" src="${b.proof}" alt="Proof" />` : ""}${b ? `<div class="btn-row" style="margin-top:8px;"><button class="btn-ok btn-sm" onclick="adminVerifyBind('${u.phone}',true)">Verify & Bind</button><button class="btn-warn btn-sm" onclick="adminVerifyBind('${u.phone}',false)">Reject (Not Bind)</button></div>` : ""}</div>`;
   }).join("") : `<div class="muted">No customers registered yet.</div>`);
 
   const statusRows = users.map(u => {
@@ -548,7 +549,7 @@ function renderAdmin() {
   admPageRatings.innerHTML = `<h3 style="margin-top:0;">Customer Rating Status</h3>` + (users.length ? `<table class="hist" style="margin-bottom:14px;"><thead><tr><th>Customer</th><th>Status</th><th>Rated Hotels</th><th>Submitted Batches</th></tr></thead><tbody>${statusRows}</tbody></table>` : `<div class="muted">No customers yet.</div>`) + `<h4>Submitted Ratings & Reviews (${detailRows.length})</h4>` + (detailRows.length ? `<table class="hist"><thead><tr><th>Customer</th><th>German Hotel</th><th>Level</th><th>Rating</th><th>Review</th><th>Time</th></tr></thead><tbody>${detailRows.join("")}</tbody></table>` : `<div class="muted">No ratings submitted yet.</div>`);
 
   const depList = db.adminDepositEntries || [], msgCount = users.reduce((sum, u) => sum + (u.chat || []).filter(m => m.from === u.name).length, 0);
-  admPageSupport.innerHTML = `<h3 style="margin-top:0;">Customer Service Messages (${msgCount}) & Direct Deposits</h3>` + (depList.length ? `<div class="hotel"><strong>Collected Deposits (${depList.length})</strong>` + depList.map(d => `<div class="msg">${d.user} (${d.phone}) — <strong>PKR ${Number(d.amt).toLocaleString()}</strong> • TID: ${d.tid || "-"} (${d.at})${d.proof ? `<img class="proof-img" src="${d.proof}" alt="Deposit Proof" />` : ""}</div>`).join("") + `</div>` : "") + (users.map(u => `<div class="hotel"><strong>${u.name} (${u.phone})</strong><div style="margin-top:6px;">${(u.chat || []).filter(m => m.from === u.name).map(m => `<div class="msg"><strong>${u.name}:</strong> ${m.text}</div>`).join("") || '<span class="muted">No support messages.</span>'}</div></div>`).join("") || `<div class="muted">No data yet.</div>`);
+  admPageSupport.innerHTML = `<h3 style="margin-top:0;">Customer Service Messages (${msgCount}) & Direct Deposits</h3>` + (depList.length ? `<div class="hotel"><strong>Collected Deposits (${depList.length})</strong>` + depList.map(d => `<div class="msg">${d.user} (${d.phone}) — <strong>PKR ${Number(d.amt).toLocaleString()}</strong> (${d.at})${d.proof ? `<img class="proof-img" src="${d.proof}" alt="Deposit Proof" />` : ""}</div>`).join("") + `</div>` : "") + (users.map(u => `<div class="hotel"><strong>${u.name} (${u.phone})</strong><div style="margin-top:6px;">${(u.chat || []).filter(m => m.from === u.name).map(m => `<div class="msg"><strong>${u.name}:</strong> ${m.text}</div>`).join("") || '<span class="muted">No support messages.</span>'}</div></div>`).join("") || `<div class="muted">No data yet.</div>`);
   admPageEdit.innerHTML = `<h3 style="margin-top:0;">Individual Customer Balances (PKR) & Lock Controls</h3>` + (users.map(u => `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Demo: ${u.demoBalance} • Bal: PKR ${u.balance} • Profit: PKR ${u.profit} • Neg: PKR ${u.negative}</span></div><div class="grid-5" style="margin-top:8px;"><input id="eb_${u.phone}" type="number" value="${u.balance}" /><input id="ed_${u.phone}" type="number" value="${u.demoBalance}" /><input id="ep_${u.phone}" type="number" value="${u.profit}" /><input id="en_${u.phone}" type="number" value="${u.negative}" /><button class="btn-teal btn-sm" onclick="saveUserEdit('${u.phone}')">Save PKR</button></div><div class="level-bar" style="margin-top:8px;">${LEVELS.map(l => `<button class="btn-sm ${u.unlocked?.[l] ? "btn-ok" : "btn-soft"}" onclick="toggleLvl('${u.phone}','${l}')">L-${l}: ${u.unlocked?.[l] ? "Open" : "Lock"}</button>`).join("")}</div></div>`).join("") || `<div class="muted">No customers registered yet.</div>`);
   admPageWithdraws.innerHTML = `<h3 style="margin-top:0;">💸 Customer Withdrawal Requests & Issue Notices</h3>` + (users.map(u => `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Balance: PKR ${Number(u.balance).toLocaleString()}</span></div><div style="margin-top:8px;">${(u.withdrawReqs || []).map(r => `<div class="msg hotel-head"><span><strong>PKR ${Number(r.amt).toLocaleString()}</strong> • ${r.bankInfo} • <span class="badge ${r.status === "Approved" ? "b-open" : "b-lock"}">${r.status}</span> • ${r.at}</span><div class="btn-row">${r.status === "Pending Admin Approval" ? `<button class="btn-ok btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},'Approved')">Approve</button><button class="btn-warn btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},'Rejected')">Reject & Refund</button>` : ""}</div></div>`).join("") || '<span class="muted">No withdrawal requests.</span>'}</div><div class="btn-row" style="margin-top:8px;"><input id="wn_${u.phone}" style="flex:1;" value="${u.withdrawNotice || ""}" placeholder="Write withdrawal issue/message..." /><button class="btn-teal btn-sm" onclick="saveWithdrawNotice('${u.phone}')">Save Withdraw Notice</button></div></div>`).join("") || `<div class="muted">No customers registered yet.</div>`);
   admLogs.innerHTML = `<h3 style="margin-top:0;">Live Activity Logs</h3>` + (db.logs.map(l => `<div class="msg">${l}</div>`).join("") || `<div class="muted">No logs yet.</div>`);
