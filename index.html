@@ -36,7 +36,12 @@
     .hidden { display: none !important; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-items: end; }
+    .field-lbl { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+    .lbl-ok { color: var(--ok); }
+    .lbl-neg { color: var(--warn); }
+    .inp-ok { border-color: #16a34a; background: #f0fdf4; color: #14532d; font-weight: 700; }
+    .inp-neg { border-color: #dc2626; background: #fef2f2; color: #991b1b; font-weight: 700; }
     .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
     .stat strong { display: block; font-size: 18px; margin-top: 4px; color: var(--teal); }
     .lock-line, .notice-banner { border: 1.5px solid #dc2626; background: #fff1f2; color: #991b1b; border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-weight: 700; }
@@ -124,7 +129,7 @@
       <div class="grid-3">
         <div class="stat"><span class="muted">Account Balance</span><strong id="sBal">PKR 0</strong></div>
         <div class="stat"><span class="muted">Daily Profit</span><strong id="sProf">PKR 0</strong></div>
-        <div class="stat"><span class="muted">Negative Amount</span><strong id="sNeg">PKR 0</strong></div>
+        <div class="stat"><span class="muted">Negative Amount</span><strong id="sNeg" style="color:var(--warn);">PKR 0</strong></div>
         <div class="stat"><span class="muted">Free Demo Order</span><strong id="sDemo">0 / 6</strong></div>
         <div class="stat"><span class="muted">Free Demo Points</span><strong id="sDemoAmt">0</strong></div>
         <div class="stat"><span class="muted">Spin Bonus Total</span><strong id="sSpin">$0</strong></div>
@@ -307,6 +312,9 @@ function loadDB() {
   try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); const base = freshDB(); return { ...base, ...d, hotels: d.hotels?.length ? d.hotels : base.hotels }; } catch { return freshDB(); }
 }
 function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+window.addEventListener("storage", (e) => {
+  if (e.key === STORAGE_KEY) { db = loadDB(); render(); }
+});
 function addLog(t) { db.logs.unshift(`[${new Date().toLocaleString()}] ${t}`); db.logs = db.logs.slice(0, 250); saveDB(); }
 function readFileAsDataUrl(input) {
   return new Promise(resolve => {
@@ -469,8 +477,21 @@ function setAdminTab(tab) {
   admPageWithdraws.classList.toggle("hidden", tab !== "withdraws"); saveDB();
 }
 function saveSupport() { db.supportLink = admSupportLink.value.trim() || db.supportLink; addLog("Support link updated."); saveDB(); renderAdmin(); }
-function toggleLvl(phone, lvl) { const u = db.users[phone]; if (!u) return; u.unlocked = { ...defaultUnlocked(), ...(u.unlocked || {}) }; u.unlocked[lvl] = !u.unlocked[lvl]; addLog(`Admin ${u.unlocked[lvl] ? "unlocked" : "locked"} L-${lvl} for ${u.name}`); saveDB(); renderAdmin(); }
-function saveUserEdit(phone) { const u = db.users[phone]; if (!u) return; u.balance = Number(document.getElementById("eb_" + phone).value || 0); u.demoBalance = Number(document.getElementById("ed_" + phone).value || 0); u.profit = Number(document.getElementById("ep_" + phone).value || 0); u.negative = Number(document.getElementById("en_" + phone).value || 0); addLog(`Admin updated ${u.name}`); saveDB(); renderAdmin(); }
+function toggleLvl(phone, lvl) {
+  const u = db.users[phone]; if (!u) return;
+  u.unlocked = { ...defaultUnlocked(), ...(u.unlocked || {}) };
+  u.unlocked[lvl] = !u.unlocked[lvl];
+  addLog(`Admin ${u.unlocked[lvl] ? "unlocked" : "locked"} L-${lvl} for ${u.name}`);
+  saveDB(); renderAdmin();
+}
+function saveUserEdit(phone) {
+  const u = db.users[phone]; if (!u) return;
+  u.balance = Number(document.getElementById("eb_" + phone).value || 0);
+  u.demoBalance = Number(document.getElementById("ed_" + phone).value || 0);
+  u.profit = Number(document.getElementById("ep_" + phone).value || 0);
+  u.negative = Number(document.getElementById("en_" + phone).value || 0);
+  addLog(`Admin updated ${u.name}`); saveDB(); renderAdmin();
+}
 function saveWithdrawNotice(phone) { const u = db.users[phone]; if (!u) return; u.withdrawNotice = (document.getElementById("wn_" + phone)?.value || "").trim(); addLog(`Withdraw notice for ${u.name}`); saveDB(); renderAdmin(); }
 function resolveWithdraw(phone, reqId, decision) {
   const u = db.users[phone], req = u?.withdrawReqs?.find(r => r.id === reqId); if (!req) return;
@@ -488,6 +509,7 @@ function render() {
 }
 function renderUser() {
   const u = curUser(); if (!u) return;
+  u.unlocked = { ...defaultUnlocked(), ...(u.unlocked || {}) };
   userInfo.textContent = `${u.name} • ${u.phone} • ${u.city || "-"}`;
   sBal.textContent = `PKR ${Number(u.balance || 0).toLocaleString()}`; sProf.textContent = `PKR ${Number(u.profit || 0).toLocaleString()}`; sNeg.textContent = `PKR ${Number(u.negative || 0).toLocaleString()}`;
   const demoHotels = db.hotels.filter(h => h.level === "demo");
@@ -504,6 +526,7 @@ function renderWithdrawUser() {
 }
 function renderTasks() {
   const u = curUser(); if (!u) return;
+  u.unlocked = { ...defaultUnlocked(), ...(u.unlocked || {}) };
   if (!LEVELS.includes(db.activeLevel)) db.activeLevel = "demo";
   levelBar.innerHTML = LEVELS.map(l => `<button class="btn-sm ${db.activeLevel === l ? "btn-teal" : "btn-soft"}" onclick="db.activeLevel='${l}';renderTasks();">${l === "demo" ? "Free Demo" : "L-" + l}${SPIN_LEVELS.includes(l) ? " 🎡" : ""} (${u.unlocked?.[l] ? "Open" : "Lock"})</button>`).join("");
   const lvl = db.activeLevel, open = !!u.unlocked?.[lvl];
@@ -554,7 +577,12 @@ function renderAdmin() {
 
   const depList = db.adminDepositEntries || [], msgCount = users.reduce((sum, u) => sum + (u.chat || []).filter(m => m.from === u.name).length, 0);
   admPageSupport.innerHTML = `<h3 style="margin-top:0;">Customer Service Messages (${msgCount}) & Direct Deposits</h3>` + (depList.length ? `<div class="hotel"><strong>Collected Deposits (${depList.length})</strong>` + depList.map(d => `<div class="msg">${d.user} (${d.phone}) — <strong>PKR ${Number(d.amt).toLocaleString()}</strong> (${d.at})${d.proof ? `<img class="proof-img" src="${d.proof}" alt="Deposit Proof" />` : ""}</div>`).join("") + `</div>` : "") + (users.map(u => `<div class="hotel"><strong>${u.name} (${u.phone})</strong><div style="margin-top:6px;">${(u.chat || []).filter(m => m.from === u.name).map(m => `<div class="msg"><strong>${u.name}:</strong> ${m.text}</div>`).join("") || '<span class="muted">No support messages.</span>'}</div></div>`).join("") || `<div class="muted">No data yet.</div>`);
-  admPageEdit.innerHTML = `<h3 style="margin-top:0;">Individual Customer Balances (PKR) & Lock Controls</h3>` + (users.map(u => `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Demo: ${u.demoBalance} • Bal: PKR ${u.balance} • Profit: PKR ${u.profit} • Neg: PKR ${u.negative}</span></div><div class="grid-5" style="margin-top:8px;"><input id="eb_${u.phone}" type="number" value="${u.balance}" /><input id="ed_${u.phone}" type="number" value="${u.demoBalance}" /><input id="ep_${u.phone}" type="number" value="${u.profit}" /><input id="en_${u.phone}" type="number" value="${u.negative}" /><button class="btn-teal btn-sm" onclick="saveUserEdit('${u.phone}')">Save PKR</button></div><div class="level-bar" style="margin-top:8px;">${LEVELS.map(l => `<button class="btn-sm ${u.unlocked?.[l] ? "btn-ok" : "btn-soft"}" onclick="toggleLvl('${u.phone}','${l}')">L-${l}: ${u.unlocked?.[l] ? "Open" : "Lock"}</button>`).join("")}</div></div>`).join("") || `<div class="muted">No customers registered yet.</div>`);
+
+  admPageEdit.innerHTML = `<h3 style="margin-top:0;">Individual Customer Balances (PKR) & Lock Controls</h3>` + (users.map(u => {
+    const negVal = Number(u.negative || 0);
+    return `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Demo: ${u.demoBalance} • Bal: PKR ${u.balance} • Profit: PKR ${u.profit} • <span style="color:var(--warn);font-weight:700;">Neg: PKR ${negVal}</span></span></div><div class="grid-5" style="margin-top:8px;"><div><label class="field-lbl lbl-ok">Balance (PKR)</label><input class="inp-ok" id="eb_${u.phone}" type="number" value="${u.balance}" /></div><div><label class="field-lbl lbl-ok">Demo</label><input class="inp-ok" id="ed_${u.phone}" type="number" value="${u.demoBalance}" /></div><div><label class="field-lbl lbl-ok">Profit (PKR)</label><input class="inp-ok" id="ep_${u.phone}" type="number" value="${u.profit}" /></div><div><label class="field-lbl lbl-neg">Negative (PKR)</label><input class="inp-neg" id="en_${u.phone}" type="number" value="${negVal}" /></div><button class="btn-teal btn-sm" onclick="saveUserEdit('${u.phone}')">Save PKR</button></div><div class="level-bar" style="margin-top:8px;">${LEVELS.map(l => `<button class="btn-sm ${u.unlocked?.[l] ? "btn-ok" : "btn-soft"}" onclick="toggleLvl('${u.phone}','${l}')">L-${l}: ${u.unlocked?.[l] ? "Open" : "Lock"}</button>`).join("")}</div></div>`;
+  }).join("") || `<div class="muted">No customers registered yet.</div>`);
+
   admPageWithdraws.innerHTML = `<h3 style="margin-top:0;">💸 Customer Withdrawal Requests & Issue Notices</h3>` + (users.map(u => `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Balance: PKR ${Number(u.balance).toLocaleString()}</span></div><div style="margin-top:8px;">${(u.withdrawReqs || []).map(r => `<div class="msg hotel-head"><span><strong>PKR ${Number(r.amt).toLocaleString()}</strong> • ${r.bankInfo} • <span class="badge ${r.status === "Approved" ? "b-open" : "b-lock"}">${r.status}</span> • ${r.at}</span><div class="btn-row">${r.status === "Pending Admin Approval" ? `<button class="btn-ok btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},'Approved')">Approve</button><button class="btn-warn btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},'Rejected')">Reject & Refund</button>` : ""}</div></div>`).join("") || '<span class="muted">No withdrawal requests.</span>'}</div><div class="btn-row" style="margin-top:8px;"><input id="wn_${u.phone}" style="flex:1;" value="${u.withdrawNotice || ""}" placeholder="Write withdrawal issue/message..." /><button class="btn-teal btn-sm" onclick="saveWithdrawNotice('${u.phone}')">Save Withdraw Notice</button></div></div>`).join("") || `<div class="muted">No customers registered yet.</div>`);
 
   admLogs.innerHTML = `<h3 style="margin-top:0;">Customer Activity Boxes</h3>` + (users.length ? users.map(u => {
