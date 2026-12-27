@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reviewora × GlobalLink</title>
+  <title>Reviewora × GlobalLink — German Hotel Review Portal</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -28,7 +28,7 @@
       color: var(--ink);
       padding-bottom: 84px;
     }
-    .wrap { max-width: 1060px; margin: 16px auto; padding: 0 12px; }
+    .wrap { max-width: 1080px; margin: 16px auto; padding: 0 12px; }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -71,7 +71,6 @@
     .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
     .stat strong { display: block; font-size: 18px; margin-top: 4px; color: var(--teal); }
 
-    /* Portfolio Chart matching uploaded image */
     .chart-wrap {
       margin: 12px 0 14px;
       border: 1px solid #9cc3cc;
@@ -86,9 +85,8 @@
       padding: 10px 14px;
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: .3px;
     }
-    .chart-table { width: 100%; border-collapse: collapse; direction: ltr; text-align: center; }
+    .chart-table { width: 100%; border-collapse: collapse; text-align: center; }
     .chart-table th {
       background: #0c5f6d;
       color: #fff;
@@ -122,15 +120,14 @@
     .level-bar button { flex: 0 0 auto; }
     .hotel { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
     .hotel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .stars { direction: ltr; display: inline-flex; gap: 4px; }
+    .stars { display: inline-flex; gap: 4px; }
     .stars button { padding: 4px 8px; font-size: 14px; }
     .stars button.on { background: #fef3c7; border-color: #d97706; color: #92400e; }
 
     .msg { background: #f1f5f9; border-radius: 10px; padding: 9px 12px; margin-bottom: 7px; font-size: 13px; }
     table.hist { width: 100%; border-collapse: collapse; font-size: 13px; }
-    table.hist th, table.hist td { border-bottom: 1px solid var(--line); padding: 8px; text-align: right; }
+    table.hist th, table.hist td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
 
-    /* Mobile App Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -147,7 +144,7 @@
       background: transparent;
       padding: 8px 4px;
       font-size: 11px;
-      line-height: 1.2;
+      line-height: 1.25;
       color: var(--muted);
     }
     .bottom-nav button.active {
@@ -163,10 +160,10 @@
   <div class="card topbar">
     <div>
       <div class="brand-title">Reviewora × GlobalLink</div>
-      <div class="muted">جرمن ہوٹلز پورٹل • Level 1 تا Level 50</div>
+      <div class="muted">German Hotel Review Portal • Levels 1–50</div>
     </div>
     <div class="btn-row">
-      <span id="badgeSession" class="badge b-lock">لاگ آؤٹ</span>
+      <span id="badgeSession" class="badge b-lock">Logged Out</span>
       <button id="btnLogout" class="btn-soft btn-sm hidden" onclick="logout()">Logout</button>
       <button class="btn-soft btn-sm" onclick="resetLocal()">Reset Data</button>
     </div>
@@ -175,7 +172,7 @@
   <!-- 1st Page: Login / Register / Admin -->
   <div id="pageAuth" class="card">
     <div class="topbar" style="margin-bottom:12px;">
-      <h2 style="margin:0;">لاگ ان / رجسٹر</h2>
+      <h2 style="margin:0;">Login / Register</h2>
       <div class="btn-row">
         <button id="tabLogin" class="btn-teal btn-sm" onclick="setAuthTab('login')">Login</button>
         <button id="tabRegister" class="btn-soft btn-sm" onclick="setAuthTab('register')">Register</button>
@@ -184,19 +181,19 @@
     </div>
 
     <div id="formLogin" class="grid-2">
-      <input id="loginPhone" placeholder="موبائل نمبر (مثلاً 03001234567)" />
-      <input id="loginPass" type="password" placeholder="پاس ورڈ" />
+      <input id="loginPhone" placeholder="Mobile Number (e.g. 03001234567)" />
+      <input id="loginPass" type="password" placeholder="Password" />
       <button class="btn-teal" onclick="loginUser()">Login</button>
     </div>
 
     <div id="formRegister" class="grid-2 hidden">
-      <input id="regName" placeholder="پورا نام" />
-      <input id="regAge" type="number" placeholder="عمر" />
-      <input id="regCity" placeholder="شہر" />
-      <input id="regRef" placeholder="ریفرل کوڈ (اختیاری)" />
-      <input id="regPhone" placeholder="موبائل نمبر" />
-      <input id="regPass" type="password" placeholder="پاس ورڈ" />
-      <input id="regPass2" type="password" placeholder="پاس ورڈ کنفرم کریں" />
+      <input id="regName" placeholder="Full Name" />
+      <input id="regAge" type="number" placeholder="Age" />
+      <input id="regCity" placeholder="City" />
+      <input id="regRef" placeholder="Referral Code (optional)" />
+      <input id="regPhone" placeholder="Mobile Number" />
+      <input id="regPass" type="password" placeholder="Choose Password" />
+      <input id="regPass2" type="password" placeholder="Confirm Password" />
       <button class="btn-teal" onclick="registerUser()">Register & Open</button>
     </div>
 
@@ -225,7 +222,7 @@
 
     <!-- 2. Task Details -->
     <section id="secTasks" class="card hidden">
-      <h3 style="margin-top:0;">2. Task Details (Demo + Level 1–50)</h3>
+      <h3 style="margin-top:0;">2. Task Details (Demo + Levels 1–50)</h3>
       <div id="levelBar" class="level-bar"></div>
       <div id="levelChart"></div>
       <div id="hotelsBox"></div>
@@ -235,7 +232,7 @@
     <section id="secHistory" class="card hidden">
       <h3 style="margin-top:0;">3. History Transaction</h3>
       <div class="grid-2" style="margin-bottom:10px;">
-        <input id="txAmt" type="number" placeholder="رقم (EUR)" />
+        <input id="txAmt" type="number" placeholder="Amount (EUR)" />
         <select id="txType">
           <option value="buy_in">Buy In (Deposit)</option>
           <option value="sale_out">Sale Out (Withdraw)</option>
@@ -260,7 +257,7 @@
       </div>
       <div id="chatBox"></div>
       <div class="btn-row" style="margin-top:8px;">
-        <input id="chatTxt" style="flex:1;" placeholder="پیغام لکھیں..." />
+        <input id="chatTxt" style="flex:1;" placeholder="Write a message..." />
         <button class="btn-teal" onclick="sendMsg()">Send</button>
       </div>
       <div id="supportUrlView" class="muted" style="margin-top:8px;"></div>
@@ -317,7 +314,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = "reviewora_clean_v1";
+const STORAGE_KEY = "reviewora_clean_en_v1";
 const ADMIN_CODE = "ApnaStrongPass@2026";
 const LEVELS = ["demo", ...Array.from({ length: 50 }, (_, i) => String(i + 1))];
 
@@ -386,14 +383,14 @@ function setAuthTab(tab) {
 
 function registerUser() {
   const phone = regPhone.value.trim(), pass = regPass.value, name = regName.value.trim();
-  if (!name || !phone || !pass) return alert("نام، نمبر اور پاس ورڈ درج کریں۔");
-  if (pass !== regPass2.value) return alert("پاس ورڈ میل نہیں کھاتے۔");
-  if (db.users[phone]) return alert("یہ نمبر پہلے سے رجسٹر ہے، Login کریں۔");
+  if (!name || !phone || !pass) return alert("Name, mobile number, and password are required.");
+  if (pass !== regPass2.value) return alert("Passwords do not match.");
+  if (db.users[phone]) return alert("This number is already registered. Please log in.");
   db.users[phone] = {
     name, age: regAge.value.trim(), city: regCity.value.trim(), ref: regRef.value.trim(), phone, pass,
     balance: 0, profit: 0, negative: 0, demoAmount: 0, bonus: 0,
     unlocked: defaultUnlocked(), reviews: {}, txs: [],
-    chat: [{ from: "System", text: "خوش آمدید! پہلے 4 ہوٹلز والا Demo Task مکمل کریں۔" }],
+    chat: [{ from: "System", text: "Welcome! Complete the 4-hotel Demo Task first." }],
     bound: null
   };
   db.session = { role: "user", phone };
@@ -403,7 +400,7 @@ function registerUser() {
 
 function loginUser() {
   const u = db.users[loginPhone.value.trim()];
-  if (!u || u.pass !== loginPass.value) return alert("نمبر یا پاس ورڈ غلط ہے۔");
+  if (!u || u.pass !== loginPass.value) return alert("Invalid mobile number or password.");
   u.unlocked = { ...defaultUnlocked(), ...(u.unlocked || {}) };
   db.session = { role: "user", phone: u.phone };
   addLog(`Login: ${u.name} (${u.phone})`);
@@ -411,14 +408,14 @@ function loginUser() {
 }
 
 function loginAdmin() {
-  if (adminPass.value !== ADMIN_CODE) return alert("غلط ایڈمن پاس ورڈ۔");
+  if (adminPass.value !== ADMIN_CODE) return alert("Invalid admin passcode.");
   db.session = { role: "admin", phone: "admin" };
   addLog("Admin login.");
   saveDB(); render();
 }
 
 function logout() { db.session = { role: null, phone: null }; saveDB(); render(); }
-function resetLocal() { if (!confirm("لوکل ڈیٹا ری سیٹ کریں؟")) return; localStorage.removeItem(STORAGE_KEY); db = freshDB(); render(); }
+function resetLocal() { if (!confirm("Reset all local data?")) return; localStorage.removeItem(STORAGE_KEY); db = freshDB(); render(); }
 
 function curUser() { return db.session.role === "user" ? db.users[db.session.phone] : null; }
 
@@ -442,7 +439,7 @@ function portfolioChartHtml(level) {
   ];
   return `
     <div class="chart-wrap">
-      <div class="chart-banner">📈 | ${title}</div>
+      <div class="chart-banner">${title}</div>
       <table class="chart-table">
         <thead>
           <tr><th>Investment</th><th>Profit Percentage</th><th>Profit Amount</th></tr>
@@ -451,7 +448,7 @@ function portfolioChartHtml(level) {
           ${rows.map(r => `<tr><td>${r[0]} ${r[1]}</td><td>${r[2]}</td><td class="profit-col">${r[3]}</td></tr>`).join("")}
         </tbody>
       </table>
-      <div class="chart-foot">R | Reviewora × Global Link</div>
+      <div class="chart-foot">Reviewora × Global Link</div>
     </div>
   `;
 }
@@ -479,9 +476,9 @@ function submitRev(hid) {
   }
   if (h.level === "demo" && demoComplete(u)) {
     u.unlocked["1"] = true;
-    addLog(`Demo complete for ${u.name} → Level 1 unlocked.`);
+    addLog(`Demo complete for ${u.name} -> Level 1 unlocked.`);
   }
-  addLog(`Review by ${u.name}: ${h.name} (${stars}★)`);
+  addLog(`Review by ${u.name}: ${h.name} (${stars} stars)`);
   saveDB(); renderUser();
 }
 
@@ -489,7 +486,7 @@ function addTx() {
   const u = curUser(); const amt = Number(txAmt.value || 0);
   if (!u || amt <= 0) return;
   u.txs.unshift({ id: Date.now(), type: txType.value, amt, status: "Pending", at: new Date().toLocaleString() });
-  txAmt.value = ""; addLog(`TX ${txType.value} €${amt} (${u.name})`); saveDB(); renderHistory();
+  txAmt.value = ""; addLog(`TX ${txType.value} EUR ${amt} (${u.name})`); saveDB(); renderHistory();
 }
 
 function autoMsg(t) { chatTxt.value = t; sendMsg(); }
@@ -502,19 +499,19 @@ function sendMsg() {
 
 function bindAcc() {
   const u = curUser(); if (!u) return;
-  if (!bName.value.trim() || !bAcc.value.trim()) return alert("نام اور اکاؤنٹ نمبر درج کریں۔");
+  if (!bName.value.trim() || !bAcc.value.trim()) return alert("Please enter account holder name and account number.");
   u.bound = { name: bName.value.trim(), method: bMethod.value, bank: bBank.value.trim(), acc: bAcc.value.trim(), dist: bDist.value.trim() };
   addLog(`Bound account for ${u.name}`); saveDB(); renderBind();
 }
 
 function withdrawReq() {
   const u = curUser(); const amt = Number(wdAmt.value || 0);
-  if (!u || !u.bound) return alert("پہلے Bind Account مکمل کریں۔");
-  if (amt < 50) return alert("کم از کم €50 ودڈرا ممکن ہے۔");
-  if (amt > u.balance) return alert("بیلنس ناکافی ہے۔");
+  if (!u || !u.bound) return alert("Please bind an account first.");
+  if (amt < 50) return alert("Minimum withdrawal is EUR 50.");
+  if (amt > u.balance) return alert("Insufficient balance.");
   u.balance -= amt;
   u.txs.unshift({ id: Date.now(), type: "withdraw", amt, status: "Pending", at: new Date().toLocaleString() });
-  wdAmt.value = ""; addLog(`Withdraw €${amt} (${u.name})`); saveDB(); renderUser();
+  wdAmt.value = ""; addLog(`Withdraw EUR ${amt} (${u.name})`); saveDB(); renderUser();
 }
 
 function saveSupport() { db.supportLink = admSupportLink.value.trim() || db.supportLink; addLog("Support link updated."); saveDB(); renderAdmin(); }
@@ -540,7 +537,7 @@ function approveTx(phone, id) {
   const u = db.users[phone]; const tx = u?.txs.find(x => x.id === id); if (!tx) return;
   tx.status = "Approved";
   if (tx.type === "buy_in") u.balance += tx.amt;
-  addLog(`Approved ${tx.type} €${tx.amt} for ${u.name}`); saveDB(); renderAdmin();
+  addLog(`Approved ${tx.type} EUR ${tx.amt} for ${u.name}`); saveDB(); renderAdmin();
 }
 
 function render() {
@@ -549,7 +546,7 @@ function render() {
   pageUser.classList.toggle("hidden", r !== "user");
   pageAdmin.classList.toggle("hidden", r !== "admin");
   btnLogout.classList.toggle("hidden", !r);
-  badgeSession.textContent = r ? `${r.toUpperCase()}: ${db.session.phone}` : "لاگ آؤٹ";
+  badgeSession.textContent = r ? `${r.toUpperCase()}: ${db.session.phone}` : "Logged Out";
   badgeSession.className = "badge " + (r ? "b-open" : "b-lock");
   if (r === "user") renderUser();
   if (r === "admin") renderAdmin();
@@ -574,7 +571,7 @@ function renderTasks() {
   const lvl = db.activeLevel;
   levelChart.innerHTML = portfolioChartHtml(lvl);
   if (!u.unlocked?.[lvl]) {
-    hotelsBox.innerHTML = `<div class="msg" style="background:#fef2f2;color:#991b1b;">Level ${lvl} لاک ہے۔ ایڈمن سے ان لاک کروائیں۔</div>`;
+    hotelsBox.innerHTML = `<div class="msg" style="background:#fef2f2;color:#991b1b;">Level ${lvl} is locked. Ask Admin to unlock it.</div>`;
     return;
   }
   const list = db.hotels.filter(h => h.level === lvl);
@@ -593,7 +590,7 @@ function renderTasks() {
 
 function renderHistory() {
   const u = curUser(); if (!u) return;
-  txRows.innerHTML = u.txs.map(t => `<tr><td>${t.type}</td><td>€${t.amt}</td><td>${t.status}</td><td>${t.at}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">کوئی ٹرانزیکشن نہیں۔</td></tr>`;
+  txRows.innerHTML = u.txs.map(t => `<tr><td>${t.type}</td><td>€${t.amt}</td><td>${t.status}</td><td>${t.at}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">No transactions yet.</td></tr>`;
 }
 
 function renderSupport() {
@@ -604,7 +601,7 @@ function renderSupport() {
 
 function renderBind() {
   const u = curUser(); if (!u) return;
-  bStatus.textContent = u.bound ? `Bound: ${u.bound.name} | ${u.bound.method} | ${u.bound.acc}` : "کوئی اکاؤنٹ بائنڈ نہیں ہے۔";
+  bStatus.textContent = u.bound ? `Bound: ${u.bound.name} | ${u.bound.method} | ${u.bound.acc}` : "No account bound yet.";
 }
 
 function renderAdmin() {
@@ -625,8 +622,8 @@ function renderAdmin() {
       <button class="btn-teal btn-sm" onclick="saveAmt('${u.phone}')">Save Amounts</button>
       <div style="margin-top:8px;">${u.txs.map(t => `<div class="msg hotel-head"><span>${t.type} €${t.amt} (${t.status})</span>${t.status === "Pending" ? `<button class="btn-ok btn-sm" onclick="approveTx('${u.phone}',${t.id})">Approve</button>` : ""}</div>`).join("")}</div>
     </div>
-  `).join("") || `<div class="muted">ابھی کوئی کسٹمر رجسٹر نہیں ہوا۔</div>`;
-  admLogs.innerHTML = `<h3 style="margin-top:0;">Live Logs</h3>` + (db.logs.map(l => `<div class="msg">${l}</div>`).join("") || `<div class="muted">کوئی لاگ نہیں۔</div>`);
+  `).join("") || `<div class="muted">No customers registered yet.</div>`;
+  admLogs.innerHTML = `<h3 style="margin-top:0;">Live Logs</h3>` + (db.logs.map(l => `<div class="msg">${l}</div>`).join("") || `<div class="muted">No logs yet.</div>`);
 }
 
 render();
