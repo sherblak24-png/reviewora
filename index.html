@@ -38,7 +38,7 @@
       font: inherit; border-radius: 12px; border: 1px solid #cbd5e1;
       padding: 10px 12px; background: #fff; color: var(--ink); transition: .18s ease;
     }
-    textarea { width: 100%; min-height: 60px; resize: vertical; }
+    textarea { width: 100%; min-height: 64px; resize: vertical; }
     button { cursor: pointer; font-weight: 800; }
     button:disabled { opacity: .6; cursor: not-allowed; }
     .btn-teal { background: linear-gradient(135deg, #0b5d6b, #0f766e); color: #fff; border-color: #0b5d6b; }
@@ -62,18 +62,38 @@
     .level-bar { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 10px 0 12px; padding-bottom: 6px; }
     .lvl-btn { flex: 0 0 auto; padding: 7px 12px; font-size: 12px; border-radius: 999px; }
     .lvl-active { background: #0b5d6b; color: #fff; border-color: #0b5d6b; }
-    .hotel {
-      border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px;
-      background: #fff; display: grid; grid-template-columns: 150px 1fr; gap: 14px;
+
+    /* Portfolio chart matching the reference image */
+    .portfolio-wrap { margin: 12px 0 16px; }
+    .portfolio-pill {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(90deg, #0b5d6b, #0f766e); color: #fff;
+      border-radius: 999px; padding: 12px 18px; font-weight: 900; font-size: 18px;
+      box-shadow: 0 8px 18px rgba(11, 93, 107, 0.25); margin-bottom: 12px;
     }
-    @media (max-width: 640px) { .hotel { grid-template-columns: 1fr; } }
-    .hotel-img {
-      width: 100%; height: 112px; object-fit: cover; border-radius: 12px;
-      border: 1px solid var(--line); background: #0d4b5b;
+    .portfolio-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid #0b5d6b; border-radius: 16px; overflow: hidden; background: #fff; }
+    .portfolio-table th { background: #0b5d6b; color: #fff; padding: 12px; text-align: left; font-size: 14px; }
+    .portfolio-table td { padding: 11px 12px; border-bottom: 1px solid #cbd5e1; font-weight: 700; }
+    .portfolio-table tr:last-child td { border-bottom: none; }
+    .profit-col { background: linear-gradient(90deg, #b47b14, #eab308, #fde68a); color: #1f1604; text-align: right; font-weight: 900; }
+
+    /* Hotel card matching the reference screenshot */
+    .hotel-card {
+      border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 14px;
+      background: #fff; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
-    .hotel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .stars { display: flex; gap: 6px; margin: 8px 0; }
-    .star-btn { padding: 6px 10px; font-size: 15px; border-radius: 10px; }
+    .hotel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hotel-title { font-size: 17px; font-weight: 900; color: #0f172a; }
+    .rated-pill { background: #dcfce7; color: #15803d; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .hotel-mid { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+    .stars { display: flex; gap: 6px; }
+    .star-btn {
+      width: 38px; height: 38px; padding: 0; border-radius: 10px; font-size: 18px;
+      border: 1.5px solid #d97706; background: #fffbeb; color: #b45309;
+    }
+    .star-btn.on { background: #f59e0b; color: #fff; }
+    .hotel-thumb { width: 110px; height: 66px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+
     .msg { background: #f1f5f9; border-radius: 11px; padding: 9px 12px; margin-bottom: 7px; font-size: 13px; }
     .proof-img { max-width: 240px; max-height: 160px; border-radius: 12px; border: 1px solid var(--line); display: block; margin-top: 8px; }
     table.hist { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -155,9 +175,9 @@
     <section id="secTasks" class="card hidden">
       <h3 style="margin-top:0;">🏨 2. Task Details (Levels 1–20 • 6 German Hotels Per Level)</h3>
       <div id="levelBar" class="level-bar"></div>
-      <div id="levelBanner"></div>
+      <div id="portfolioChartBox"></div>
       <div id="hotelsBox"></div>
-      <div id="levelSubmitBox" style="margin-top:12px;"></div>
+      <div id="levelSubmitBox" style="margin-top:14px;"></div>
     </section>
 
     <section id="secHistory" class="card hidden">
@@ -241,63 +261,89 @@ const SUPABASE_URL = "https://ksarndlbznucdoyujuaw.supabase.co";
 const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 const ADMIN_SETTLEMENT = { accountHolderName: "Admin Settlement", method: "Easypaisa / IBAN", iban: "PK00XXXX0000000000000000" };
 const ALLOWED_WALLETS = ["Easypaisa", "JazzCash", "SadaPay"];
-const STORAGE_KEY = "reviewora_locked_hotels_v1";
+const STORAGE_KEY = "reviewora_portfolio_hotels_v2";
 const ADMIN_CODE = "ApnaStrongPass@2026";
 const sb = (SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith("PASTE_")) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 const GERMAN_HOTELS_POOL = [
-  ["Hotel Adlon Kempinski", "Berlin"], ["Hotel Bayerischer Hof", "Munich"],
-  ["Hotel Atlantic Hamburg", "Hamburg"], ["Excelsior Hotel Ernst", "Cologne"],
-  ["Steigenberger Frankfurter Hof", "Frankfurt"], ["Breidenbacher Hof", "Düsseldorf"],
-  ["Taschenbergpalais Kempinski", "Dresden"], ["Fürstenhof Leipzig", "Leipzig"],
-  ["Le Méridien Stuttgart", "Stuttgart"], ["Brenners Park-Hotel & Spa", "Baden-Baden"],
-  ["Schloss Elmau", "Krün"], ["Grand Hotel Heiligendamm", "Ostseebad"],
-  ["Colombi Hotel", "Freiburg"], ["Fairmont Hotel Vier Jahreszeiten", "Hamburg"],
-  ["Rocco Forte The Charles", "Munich"], ["Schloss Bensberg", "Bergisch Gladbach"],
-  ["Der Europäische Hof", "Heidelberg"], ["Severin's Resort & Spa", "Sylt"],
-  ["Rocco Forte Hotel de Rome", "Berlin"], ["Schlosshotel Kronberg", "Kronberg"]
+  ["Hotel Bayerischer Hof", "Munich, Germany"],
+  ["Steigenberger Frankfurter Hof", "Frankfurt, Germany"],
+  ["Hotel Atlantic Hamburg", "Hamburg, Germany"],
+  ["Excelsior Hotel Ernst", "Cologne, Germany"],
+  ["Brenners Park-Hotel & Spa", "Baden-Baden, Germany"],
+  ["Hotel Adlon Kempinski", "Berlin, Germany"]
 ];
 
-function hotelPhotoSvg(name, city) {
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='320' height='220'>
-    <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#071d27'/><stop offset='100%' stop-color='#0f766e'/></linearGradient></defs>
-    <rect width='320' height='220' fill='url(#g)'/>
-    <rect x='14' y='14' width='292' height='192' rx='14' fill='rgba(255,255,255,0.08)' stroke='#fde68a' stroke-opacity='0.65'/>
-    <text x='26' y='92' fill='#fde68a' font-size='19' font-family='sans-serif' font-weight='700'>${name.slice(0,22)}</text>
-    <text x='26' y='128' fill='#e2e8f0' font-size='14' font-family='sans-serif'>${city}, Germany</text>
+function makeHotelThumb(name, city) {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='220' height='130'>
+    <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#0b4b5b'/><stop offset='100%' stop-color='#0f766e'/></linearGradient></defs>
+    <rect width='220' height='130' rx='10' fill='url(#g)'/>
+    <text x='14' y='56' fill='#fde68a' font-size='15' font-family='sans-serif' font-weight='700'>${name.slice(0,22)}</text>
+    <text x='14' y='84' fill='#e2e8f0' font-size='12' font-family='sans-serif'>${city}</text>
   </svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
-// 20 Levels x 6 Hotels = 120 German Hotels
 const LEVEL_HOTELS = (() => {
   const map = {};
-  let idx = 0;
   for (let lvl = 1; lvl <= 20; lvl++) {
-    map[lvl] = [];
-    for (let h = 1; h <= 6; h++) {
-      const [name, city] = GERMAN_HOTELS_POOL[idx % GERMAN_HOTELS_POOL.length];
-      map[lvl].push({
-        id: `L${lvl}_H${h}`,
-        name: `${name}`,
-        city: `${city}, Germany`,
-        img: hotelPhotoSvg(name, city)
-      });
-      idx++;
-    }
+    map[lvl] = GERMAN_HOTELS_POOL.map(([name, city], i) => ({
+      id: `H${i + 1}`,
+      name,
+      city,
+      thumb: makeHotelThumb(name, city)
+    }));
   }
   return map;
 })();
 
+const PORTFOLIO_CHARTS = {
+  1: [
+    ["A. 503", "20%", "603.6"],
+    ["B. 1603", "25%", "2006.75"],
+    ["C. 2196", "30%", "2854.8"],
+    ["D. 3529", "40%", "4940.6"]
+  ],
+  2: [
+    ["A. 1100", "22%", "1342.00"],
+    ["B. 1910", "28%", "2444.80"],
+    ["C. 2730", "33%", "3630.90"],
+    ["D. 4100", "41%", "5781.00"]
+  ],
+  3: [
+    ["A. 1700", "19%", "2023.00"],
+    ["B. 3650", "26%", "4599.00"],
+    ["C. 7100", "38%", "9798.00"],
+    ["D. 13500", "43%", "19305.00"]
+  ],
+  4: [
+    ["A. 7100", "24%", "8804.00"],
+    ["B. 11690", "30%", "15197.00"],
+    ["C. 16470", "37%", "22563.90"],
+    ["D. 22300", "40%", "31220.00"]
+  ],
+  5: [
+    ["A. 14800", "30%", "19240.00"],
+    ["B. 23450", "33%", "31188.50"],
+    ["C. 44000", "41%", "62040.00"],
+    ["D. 49911", "47%", "73369.17"]
+  ]
+};
+
+function getPortfolioRows(lvl) {
+  if (PORTFOLIO_CHARTS[lvl]) return PORTFOLIO_CHARTS[lvl];
+  const base = 50000 + (lvl - 5) * 25000;
+  const pcts = [28, 34, 42, 49];
+  return ["A.", "B.", "C.", "D."].map((code, i) => {
+    const inv = base + i * 12000;
+    return [`${code} ${inv}`, `${pcts[i]}%`, (inv * (1 + pcts[i] / 100)).toFixed(2)];
+  });
+}
+
 function freshDB() {
   return {
-    session: { role: null, phone: null },
-    activeSec: "secAccount",
-    activeLevel: 1,
-    adminCollectedTotal: 0,
-    adminDepositEntries: [],
-    supportInbox: [],
-    users: {}
+    session: { role: null, phone: null }, activeSec: "secAccount", activeLevel: 1,
+    adminCollectedTotal: 0, adminDepositEntries: [], supportInbox: [], users: {}
   };
 }
 let db = loadDB();
@@ -331,9 +377,7 @@ async function syncCustomerToCloud(u) {
 
 async function syncSupportToCloud(msg) {
   if (!sb || !msg) return;
-  await sb.from("support_messages").insert({
-    phone: msg.phone, sender_name: msg.from, message_text: msg.text, created_at_label: msg.at
-  });
+  await sb.from("support_messages").insert({ phone: msg.phone, sender_name: msg.from, message_text: msg.text, created_at_label: msg.at });
 }
 
 async function syncAdminFromCloud() {
@@ -344,23 +388,13 @@ async function syncAdminFromCloud() {
   for (const row of (custs || [])) {
     const prev = db.users[row.phone] || {};
     db.users[row.phone] = {
-      ...prev,
-      name: row.full_name || prev.name || row.phone,
-      phone: row.phone,
-      city: row.city || prev.city || "",
-      passHash: row.password_hash || prev.passHash || null,
-      balance: Number(row.balance_pkr ?? prev.balance ?? 0),
-      profit: Number(row.profit_pkr ?? prev.profit ?? 0),
-      negative: Number(row.negative_pkr ?? prev.negative ?? 0),
-      demoBalance: Number(row.demo_balance ?? prev.demoBalance ?? 0),
-      hasLoggedIn: prev.hasLoggedIn ?? false,
-      lastLoginAt: prev.lastLoginAt || null,
-      validatedItems: prev.validatedItems || [],
-      unlockedLevels: prev.unlockedLevels || [1],
-      reviews: prev.reviews || {},
-      submittedLevels: prev.submittedLevels || [],
-      txs: prev.txs || [],
-      withdrawReqs: prev.withdrawReqs || [],
+      ...prev, name: row.full_name || prev.name || row.phone, phone: row.phone, city: row.city || prev.city || "",
+      passHash: row.password_hash || prev.passHash || null, balance: Number(row.balance_pkr ?? prev.balance ?? 0),
+      profit: Number(row.profit_pkr ?? prev.profit ?? 0), negative: Number(row.negative_pkr ?? prev.negative ?? 0),
+      demoBalance: Number(row.demo_balance ?? prev.demoBalance ?? 0), hasLoggedIn: prev.hasLoggedIn ?? false,
+      lastLoginAt: prev.lastLoginAt || null, validatedItems: prev.validatedItems || [],
+      unlockedLevels: prev.unlockedLevels || [1], reviews: prev.reviews || {}, submittedLevels: prev.submittedLevels || [],
+      txs: prev.txs || [], withdrawReqs: prev.withdrawReqs || [],
       chat: prev.chat?.length ? prev.chat : [{ from: "Saman Khan", text: "Hi", at: "Initial" }]
     };
   }
@@ -389,8 +423,7 @@ async function registerUser() {
   const newUser = {
     name, city: regCity.value.trim(), age: regAge.value.trim(), ref: regRef.value.trim(), phone, pass,
     passHash: await sha256(pass), balance: 0, profit: 0, negative: 0, demoBalance: 0,
-    hasLoggedIn: true, lastLoginAt: now, validatedItems: [],
-    unlockedLevels: [1], reviews: {}, submittedLevels: [], bound: null, txs: [], withdrawReqs: [],
+    hasLoggedIn: true, lastLoginAt: now, validatedItems: [], unlockedLevels: [1], reviews: {}, submittedLevels: [], bound: null, txs: [], withdrawReqs: [],
     chat: [{ from: "Saman Khan", text: "Hi", at: now }]
   };
   db.users[phone] = newUser; db.session = { role: "user", phone }; saveDB(); await syncCustomerToCloud(newUser); render();
@@ -415,10 +448,8 @@ async function loginUser() {
   const hash = await sha256(pass);
   const ok = u && ((u.pass && u.pass === pass) || (u.passHash && u.passHash === hash));
   if (!ok) return alert("Invalid credentials.");
-  u.hasLoggedIn = true;
-  u.lastLoginAt = new Date().toLocaleString();
+  u.hasLoggedIn = true; u.lastLoginAt = new Date().toLocaleString();
   u.unlockedLevels = Array.from(new Set([1, ...(u.unlockedLevels || [])]));
-  if (!u.chat?.length) u.chat = [{ from: "Saman Khan", text: "Hi", at: "Initial" }];
   db.session = { role: "user", phone: u.phone }; saveDB(); await syncCustomerToCloud(u); render();
 }
 
@@ -439,19 +470,16 @@ function showSec(id, btn) {
 function selectLevel(lvl) { db.activeLevel = lvl; saveDB(); renderTasks(); }
 
 function setDraftStar(key, stars) {
-  const u = curUser(); if (!u) return;
-  if (u.reviews?.[key]?.locked) return;
-  u.draftStars = u.draftStars || {};
-  u.draftStars[key] = stars;
+  const u = curUser(); if (!u || u.reviews?.[key]?.locked) return;
+  u.draftStars = u.draftStars || {}; u.draftStars[key] = stars;
   saveDB(); renderTasks();
 }
 
-// One-time rating per hotel (locked after submission, cannot undo)
-async function rateAndLockHotel(lvl, hotelId) {
+async function submitHotelReview(lvl, hotelId) {
   const u = curUser(); if (!u) return;
   if (!(u.unlockedLevels || [1]).includes(lvl)) return alert(`Level ${lvl} is locked. Ask Admin to unlock.`);
   const key = `L${lvl}_${hotelId}`;
-  if (u.reviews?.[key]?.locked) return alert("Rating already submitted and locked.");
+  if (u.reviews?.[key]?.locked) return alert("This hotel review is already submitted and locked.");
   const stars = Number(u.draftStars?.[key] || 5);
   const text = (document.getElementById(`rev_${key}`)?.value || "").trim();
   u.reviews = u.reviews || {};
@@ -465,10 +493,9 @@ async function rateAndLockHotel(lvl, hotelId) {
 async function submitLevelBatch(lvl) {
   const u = curUser(); if (!u) return;
   const hotels = LEVEL_HOTELS[lvl] || [];
-  const allRated = hotels.every(h => u.reviews?.[`L${lvl}_${h.id}`]?.locked);
-  if (!allRated) return alert("Please rate all 6 hotels in this level first.");
+  if (!hotels.every(h => u.reviews?.[`L${lvl}_${h.id}`]?.locked)) return alert("Rate all 6 hotels in this level first.");
   u.submittedLevels = Array.from(new Set([...(u.submittedLevels || []), lvl]));
-  u.validatedItems = Array.from(new Set([...(u.validatedItems || []), `Level ${lvl} Batch`]));
+  u.validatedItems = Array.from(new Set([...(u.validatedItems || []), `Level ${lvl} Submitted`]));
   saveDB(); await syncCustomerToCloud(u); renderUser();
 }
 
@@ -527,8 +554,7 @@ async function bindAcc() {
 
 function adminVerifyBind(phone, approve) {
   const u = db.users[phone]; if (!u?.bound) return;
-  u.bound.verified = !!approve;
-  u.bound.status = approve ? "Verified" : "Not Verified";
+  u.bound.verified = !!approve; u.bound.status = approve ? "Verified" : "Not Verified";
   if (approve) u.validatedItems = Array.from(new Set([...(u.validatedItems || []), `Wallet ${u.bound.bank}`]));
   saveDB(); renderAdmin();
 }
@@ -552,8 +578,7 @@ function resolveWithdraw(phone, reqId, approve) {
 
 async function sendMsg() {
   const u = curUser(), t = chatTxt.value.trim(); if (!u || !t) return;
-  const at = new Date().toLocaleString();
-  const item = { phone: u.phone, from: u.name, text: t, at };
+  const item = { phone: u.phone, from: u.name, text: t, at: new Date().toLocaleString() };
   u.chat = u.chat || []; u.chat.push(item);
   db.supportInbox = db.supportInbox || []; db.supportInbox.unshift(item);
   chatTxt.value = ""; saveDB(); await syncSupportToCloud(item); renderSupport();
@@ -604,9 +629,19 @@ function renderTasks() {
   }
   levelBar.innerHTML = barHtml;
 
+  const rows = getPortfolioRows(active);
+  portfolioChartBox.innerHTML = `
+    <div class="portfolio-wrap">
+      <div class="portfolio-pill">📈 Level ${active}: Investment Portfolio</div>
+      <table class="portfolio-table">
+        <thead><tr><th>Investment</th><th>Profit Percentage</th><th style="text-align:right;">Profit Amount</th></tr></thead>
+        <tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="profit-col">${r[2]}</td></tr>`).join("")}</tbody>
+      </table>
+    </div>
+  `;
+
   if (!unlockedSet.has(active)) {
-    levelBanner.innerHTML = `<div class="notice-banner">Level ${active} is locked. Ask Admin to unlock.</div>`;
-    hotelsBox.innerHTML = "";
+    hotelsBox.innerHTML = `<div class="notice-banner">Level ${active} is locked. Ask Admin to unlock.</div>`;
     levelSubmitBox.innerHTML = "";
     return;
   }
@@ -614,7 +649,6 @@ function renderTasks() {
   const hotels = LEVEL_HOTELS[active] || [];
   const ratedCount = hotels.filter(h => u.reviews?.[`L${active}_${h.id}`]?.locked).length;
   const isLevelSubmitted = (u.submittedLevels || []).includes(active);
-  levelBanner.innerHTML = `<div class="info-banner">Level ${active}: Rated ${ratedCount}/6 Hotels • Once rated, each hotel is permanently locked.</div>`;
 
   hotelsBox.innerHTML = hotels.map(h => {
     const key = `L${active}_${h.id}`;
@@ -622,19 +656,21 @@ function renderTasks() {
     const locked = !!rec.locked;
     const stars = locked ? Number(rec.stars || 5) : Number(u.draftStars?.[key] || 5);
     return `
-      <div class="hotel">
-        <img class="hotel-img" src="${h.img}" alt="${h.name}" />
-        <div>
-          <div class="hotel-head">
-            <div><strong>🏨 ${h.name}</strong> <span class="muted">(${h.city})</span></div>
-            <span class="badge ${locked ? "b-open" : "b-pend"}">${locked ? `Locked ${stars}★` : "Pending"}</span>
-          </div>
-          <div class="stars">
-            ${[1,2,3,4,5].map(s => `<button type="button" class="star-btn ${s <= stars ? "btn-gold" : "btn-soft"}" ${locked ? "disabled" : ""} onclick="setDraftStar('${key}',${s})">${s <= stars ? "★" : "☆"}</button>`).join("")}
-          </div>
-          <textarea id="rev_${key}" ${locked ? "disabled" : ""} placeholder="Write review for ${h.name}...">${rec.text || ""}</textarea>
-          <button class="btn-teal" ${locked ? "disabled" : ""} onclick="rateAndLockHotel(${active},'${h.id}')">${locked ? "Rating Locked" : "Rate & Lock Hotel"}</button>
+      <div class="hotel-card">
+        <div class="hotel-top">
+          <div class="hotel-title">🏨 ${h.name} <span class="muted">(${h.city})</span></div>
+          <span class="rated-pill">${locked ? `Rated ${stars}★ (Locked)` : `Rated ${stars}★`}</span>
         </div>
+        <div class="hotel-mid">
+          <div class="stars">
+            ${[1,2,3,4,5].map(s => `<button type="button" class="star-btn ${s <= stars ? "on" : ""}" ${locked ? "disabled" : ""} onclick="setDraftStar('${key}',${s})">★</button>`).join("")}
+          </div>
+          <div class="btn-row">
+            <img class="hotel-thumb" src="${h.thumb}" alt="${h.name}" />
+            <button class="btn-teal" ${locked ? "disabled" : ""} onclick="submitHotelReview(${active},'${h.id}')">${locked ? "Submitted" : "Submit Review"}</button>
+          </div>
+        </div>
+        <textarea id="rev_${key}" ${locked ? "disabled" : ""} placeholder="Write your review for ${h.name}...">${rec.text || ""}</textarea>
       </div>
     `;
   }).join("");
@@ -673,38 +709,21 @@ function renderAdmin() {
   admDepositSummary.innerHTML = `Holder: <strong>${ADMIN_SETTLEMENT.accountHolderName}</strong> • IBAN: <strong>${ADMIN_SETTLEMENT.iban}</strong> • Total Approved: <strong>PKR ${Number(db.adminCollectedTotal || 0).toLocaleString()}</strong>`;
 
   admPageActivity.innerHTML = `<h3 style="margin-top:0;">Customer Login Status &amp; Validated Items</h3>` +
-    (users.map(u => {
-      const valList = (u.validatedItems || []).join(", ") || "None yet";
-      return `<div class="msg hotel-head">
-        <div>
-          <strong>${u.name} (${u.phone})</strong> —
-          <span class="badge ${u.hasLoggedIn ? "b-open" : "b-lock"}">${u.hasLoggedIn ? "Logged In" : "Not Logged In"}</span>
-          <div class="muted">Last Login: ${u.lastLoginAt || "Never"} • Validated: ${valList}</div>
-        </div>
-      </div>`;
-    }).join("") || `<div class="muted">No customers yet.</div>`);
+    (users.map(u => `<div class="msg hotel-head"><div><strong>${u.name} (${u.phone})</strong> — <span class="badge ${u.hasLoggedIn ? "b-open" : "b-lock"}">${u.hasLoggedIn ? "Logged In" : "Not Logged In"}</span><div class="muted">Last Login: ${u.lastLoginAt || "Never"} • Validated: ${(u.validatedItems || []).join(", ") || "None yet"}</div></div></div>`).join("") || `<div class="muted">No customers yet.</div>`);
 
   admPageSupport.innerHTML = `<h3 style="margin-top:0;">Customer Service Messages</h3>` +
     ((db.supportInbox || []).map(m => `<div class="msg"><strong>${m.from} (${m.phone}):</strong> ${m.text} <span class="muted">(${m.at})</span></div>`).join("") || `<div class="muted">No support messages yet.</div>`);
 
-  admPageDeposits.innerHTML = `<h3 style="margin-top:0;">Manual Deposit Proofs</h3>` + (db.adminDepositEntries.map(d => `<div class="hotel" style="grid-template-columns:1fr;"><div class="hotel-head"><strong>${d.user} (${d.phone}) — PKR ${Number(d.amt).toLocaleString()}</strong><span class="badge ${d.status === "Approved" ? "b-open" : "b-pend"}">${d.status}</span></div><div class="muted">Ref: ${d.ref} • Wallet: ${d.wallet} (${d.account}) • ${d.at}</div>${d.proof ? `<img class="proof-img" src="${d.proof}" alt="Deposit Proof" />` : ""}<div class="btn-row" style="margin-top:8px;"><button class="btn-ok btn-sm" onclick="adminApproveDeposit('${d.id}',true)">Approve &amp; Credit</button><button class="btn-warn btn-sm" onclick="adminApproveDeposit('${d.id}',false)">Reject</button></div></div>`).join("") || `<div class="muted">No deposits yet.</div>`);
+  admPageDeposits.innerHTML = `<h3 style="margin-top:0;">Manual Deposit Proofs</h3>` + (db.adminDepositEntries.map(d => `<div class="hotel-card"><div class="hotel-top"><strong>${d.user} (${d.phone}) — PKR ${Number(d.amt).toLocaleString()}</strong><span class="badge ${d.status === "Approved" ? "b-open" : "b-pend"}">${d.status}</span></div><div class="muted">Ref: ${d.ref} • Wallet: ${d.wallet} (${d.account}) • ${d.at}</div>${d.proof ? `<img class="proof-img" src="${d.proof}" alt="Deposit Proof" />` : ""}<div class="btn-row" style="margin-top:8px;"><button class="btn-ok btn-sm" onclick="adminApproveDeposit('${d.id}',true)">Approve &amp; Credit</button><button class="btn-warn btn-sm" onclick="adminApproveDeposit('${d.id}',false)">Reject</button></div></div>`).join("") || `<div class="muted">No deposits yet.</div>`);
 
   admPageReg.innerHTML = `<h3 style="margin-top:0;">Registered Customers &amp; Level Unlock Controls (${users.length})</h3>` + (users.map(u => {
     const unlocked = new Set([1, ...(u.unlockedLevels || [])]);
-    return `<div class="hotel" style="grid-template-columns:1fr;">
-      <div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="badge ${u.bound?.verified ? "b-open" : "b-lock"}">${u.bound?.status || "Not Bind"}</span></div>
-      <div class="muted">${u.bound ? `${u.bound.bank} • ${u.bound.acc}` : "No bind"}</div>
-      ${u.bound?.proof ? `<img class="proof-img" src="${u.bound.proof}" alt="Bind Proof" />` : ""}
-      ${u.bound ? `<div class="btn-row" style="margin-top:8px;"><button class="btn-ok btn-sm" onclick="adminVerifyBind('${u.phone}',true)">Verify</button><button class="btn-warn btn-sm" onclick="adminVerifyBind('${u.phone}',false)">Reject</button></div>` : ""}
-      <div class="level-bar" style="margin-top:10px;">
-        ${Array.from({ length: 20 }, (_, i) => i + 1).map(l => `<button class="btn-sm ${unlocked.has(l) ? "btn-ok" : "btn-soft"}" onclick="adminToggleLevel('${u.phone}',${l})">L-${l} ${unlocked.has(l) ? "✓" : "🔒"}</button>`).join("")}
-      </div>
-    </div>`;
+    return `<div class="hotel-card"><div class="hotel-top"><strong>${u.name} (${u.phone})</strong><span class="badge ${u.bound?.verified ? "b-open" : "b-lock"}">${u.bound?.status || "Not Bind"}</span></div><div class="muted">${u.bound ? `${u.bound.bank} • ${u.bound.acc}` : "No bind"}</div>${u.bound?.proof ? `<img class="proof-img" src="${u.bound.proof}" alt="Bind Proof" />` : ""}${u.bound ? `<div class="btn-row" style="margin-top:8px;"><button class="btn-ok btn-sm" onclick="adminVerifyBind('${u.phone}',true)">Verify</button><button class="btn-warn btn-sm" onclick="adminVerifyBind('${u.phone}',false)">Reject</button></div>` : ""}<div class="level-bar" style="margin-top:10px;">${Array.from({ length: 20 }, (_, i) => i + 1).map(l => `<button class="btn-sm ${unlocked.has(l) ? "btn-ok" : "btn-soft"}" onclick="adminToggleLevel('${u.phone}',${l})">L-${l} ${unlocked.has(l) ? "✓" : "🔒"}</button>`).join("")}</div></div>`;
   }).join("") || `<div class="muted">No customers yet.</div>`);
 
-  admPageEdit.innerHTML = `<h3 style="margin-top:0;">Balances</h3>` + (users.map(u => `<div class="hotel" style="grid-template-columns:1fr;"><strong>${u.name} (${u.phone})</strong><div class="grid-5" style="margin-top:8px;"><div><label>Balance</label><input id="eb_${u.phone}" type="number" value="${u.balance}" /></div><div><label>Demo</label><input id="ed_${u.phone}" type="number" value="${u.demoBalance}" /></div><div><label>Profit</label><input id="ep_${u.phone}" type="number" value="${u.profit}" /></div><div><label>Negative</label><input id="en_${u.phone}" type="number" value="${u.negative}" /></div><button class="btn-teal btn-sm" onclick="saveUserEdit('${u.phone}')">Save</button></div></div>`).join("") || `<div class="muted">No customers yet.</div>`);
+  admPageEdit.innerHTML = `<h3 style="margin-top:0;">Balances</h3>` + (users.map(u => `<div class="hotel-card"><strong>${u.name} (${u.phone})</strong><div class="grid-5" style="margin-top:8px;"><div><label>Balance</label><input id="eb_${u.phone}" type="number" value="${u.balance}" /></div><div><label>Demo</label><input id="ed_${u.phone}" type="number" value="${u.demoBalance}" /></div><div><label>Profit</label><input id="ep_${u.phone}" type="number" value="${u.profit}" /></div><div><label>Negative</label><input id="en_${u.phone}" type="number" value="${u.negative}" /></div><button class="btn-teal btn-sm" onclick="saveUserEdit('${u.phone}')">Save</button></div></div>`).join("") || `<div class="muted">No customers yet.</div>`);
 
-  admPageWithdraws.innerHTML = `<h3 style="margin-top:0;">Withdraw Requests</h3>` + (users.map(u => `<div class="hotel" style="grid-template-columns:1fr;"><strong>${u.name} (${u.phone})</strong>${u.withdrawReqs.map(r => `<div class="msg hotel-head"><span>PKR ${r.amt} • ${r.wallet} • ${r.status}</span><div class="btn-row"><button class="btn-ok btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},true)">Approve</button><button class="btn-warn btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},false)">Reject &amp; Refund</button></div></div>`).join("") || `<div class="muted">No requests.</div>`}</div>`).join("") || `<div class="muted">No customers yet.</div>`);
+  admPageWithdraws.innerHTML = `<h3 style="margin-top:0;">Withdraw Requests</h3>` + (users.map(u => `<div class="hotel-card"><strong>${u.name} (${u.phone})</strong>${u.withdrawReqs.map(r => `<div class="msg hotel-top"><span>PKR ${r.amt} • ${r.wallet} • ${r.status}</span><div class="btn-row"><button class="btn-ok btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},true)">Approve</button><button class="btn-warn btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},false)">Reject &amp; Refund</button></div></div>`).join("") || `<div class="muted">No requests.</div>`}</div>`).join("") || `<div class="muted">No customers yet.</div>`);
 }
 render();
 </script>
