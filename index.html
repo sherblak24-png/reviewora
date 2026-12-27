@@ -8,7 +8,7 @@
     :root {
       --bg: #eef2f7; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --line: #dbe3ee;
       --teal: #0b5d6b; --gold1: #a87414; --gold2: #f7dc88; --ok: #15803d; --ok-bg: #dcfce7;
-      --warn: #b91c1c; --warn-bg: #fee2e2;
+      --warn: #b91c1c; --warn-bg: #fee2e2; --pend: #b45309; --pend-bg: #fef3c7;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); padding-bottom: 124px; }
@@ -32,6 +32,7 @@
     .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .b-lock { background: var(--warn-bg); color: var(--warn); }
     .b-open { background: var(--ok-bg); color: var(--ok); }
+    .b-pend { background: var(--pend-bg); color: var(--pend); }
     .hidden { display: none !important; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
@@ -58,6 +59,7 @@
     .stars button { padding: 4px 8px; font-size: 15px; color: #111827; background: #f8fafc; border-color: #94a3b8; }
     .stars button.on { background: #fef3c7; border-color: #d97706; color: #b45309; }
     .msg { background: #f1f5f9; border-radius: 10px; padding: 9px 12px; margin-bottom: 7px; font-size: 13px; }
+    .proof-img { max-width: 240px; max-height: 160px; border-radius: 10px; border: 1px solid var(--line); display: block; margin-top: 8px; }
     table.hist { width: 100%; border-collapse: collapse; font-size: 13px; }
     table.hist th, table.hist td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(6, 1fr); z-index: 50; }
@@ -141,7 +143,7 @@
     <section id="secHistory" class="card hidden">
       <h3 style="margin-top:0;">📜 3. Deposit Amount & History (No Bind Needed to Deposit)</h3>
       <div class="info-banner" style="margin-bottom:12px;">
-        🔒 Direct Deposit: Amount must be available in your Account Balance. If balance is lower, a Wrong message is shown.
+        🔒 Manual Deposit Proof: Attach TID/screenshot if available. Balance must cover the deposit; otherwise a Wrong message appears.
       </div>
       <div class="grid-2" style="margin-bottom:10px;">
         <input id="txAmt" type="number" placeholder="Deposit Amount (PKR)" />
@@ -149,12 +151,14 @@
           <option value="buy_in">Deposit Amount (PKR)</option>
           <option value="sale_out">Withdraw Request (PKR)</option>
         </select>
+        <input id="txTid" placeholder="Transaction ID / Reference (optional)" />
+        <input id="txProof" type="file" accept="image/*" />
         <button class="btn-teal" onclick="addTx()">Submit Deposit / Transaction</button>
       </div>
       <div id="txError" class="notice-banner hidden" style="margin-bottom:10px;"></div>
       <div id="txFeedback" class="info-banner hidden" style="margin-bottom:10px;"></div>
       <table class="hist">
-        <thead><tr><th>Type</th><th>Amount (PKR)</th><th>Status</th><th>Date / Time</th></tr></thead>
+        <thead><tr><th>Type</th><th>Amount (PKR)</th><th>TID / Proof</th><th>Status</th><th>Date / Time</th></tr></thead>
         <tbody id="txRows"></tbody>
       </table>
     </section>
@@ -177,14 +181,10 @@
     </section>
 
     <section id="secBind" class="card hidden">
-      <h3 style="margin-top:0;">🏦 5. Bind Account (Required Only for Withdraw)</h3>
-      <div class="muted" style="margin-bottom:8px;">Note: Live JazzCash/Easypaisa owner-name API is not connected in browser-only code; invalid names or numbers are rejected as Not Bind.</div>
+      <h3 style="margin-top:0;">🏦 5. Bind Account (Manual Verification + Screenshot)</h3>
+      <div class="muted" style="margin-bottom:8px;">No free live wallet API exists; submit your account title, number/IBAN, TID, and screenshot for Admin verification.</div>
       <div class="grid-2">
-        <input id="bName" placeholder="Full Account Holder Name (e.g. Saman Fatima)" />
-        <select id="bMethod" onchange="onMethodChange()">
-          <option value="Mobile Wallet (Pakistan)">Mobile Wallet (JazzCash / Easypaisa)</option>
-          <option value="Bank IBAN (Pakistan)">Bank IBAN (Pakistan - MOD-97 Verified)</option>
-        </select>
+        <input id="bName" placeholder="Account Holder Name (e.g. Saman Fatima)" />
         <select id="bBank">
           <option value="JazzCash">JazzCash</option>
           <option value="Easypaisa">Easypaisa</option>
@@ -193,16 +193,19 @@
           <option value="United Bank Limited (UBL)">United Bank Limited (UBL)</option>
           <option value="MCB Bank">MCB Bank</option>
         </select>
-        <input id="bAcc" placeholder="11-Digit Number (e.g. 03001234567)" />
+        <input id="bAcc" placeholder="11-Digit Number (03XXXXXXXXX) or IBAN" />
+        <input id="bTid" placeholder="Wallet/Bank Verification Ref or Note" />
         <input id="bDist" placeholder="City / District (e.g. Multan)" />
-        <button class="btn-teal" onclick="bindAcc()">Verify & Bind Account</button>
+        <input id="bProof" type="file" accept="image/*" />
+        <button class="btn-teal" onclick="bindAcc()">Submit for Manual Verification</button>
       </div>
       <div id="bError" class="notice-banner hidden"></div>
       <div id="bStatus" class="muted" style="margin-top:8px;">Not Bind</div>
+      <div id="bProofPreview"></div>
     </section>
 
     <section id="secWithdraw" class="card hidden">
-      <h3 style="margin-top:0;">💸 6. Withdraw Request (Valid Bound Account Required)</h3>
+      <h3 style="margin-top:0;">💸 6. Withdraw Request (Verified Bound Account Required)</h3>
       <div id="wdAdminNotice" class="notice-banner hidden"></div>
       <div class="grid-2">
         <input id="wdAmt" type="number" placeholder="Enter Withdrawal Amount (e.g. 500)" />
@@ -231,7 +234,7 @@
   <div id="pageAdmin" class="hidden">
     <div class="card topbar">
       <div class="btn-row">
-        <button id="admTab1" class="btn-teal btn-sm" onclick="setAdminTab('reg')">1. Registered Customers</button>
+        <button id="admTab1" class="btn-teal btn-sm" onclick="setAdminTab('reg')">1. Customers & Bind Proofs</button>
         <button id="admTab2" class="btn-soft btn-sm" onclick="setAdminTab('ratings')">2. Ratings & Reviews</button>
         <button id="admTab3" class="btn-soft btn-sm" onclick="setAdminTab('support')">3. Support & Deposits</button>
         <button id="admTab4" class="btn-soft btn-sm" onclick="setAdminTab('edit')">4. Individual Edit & Locks</button>
@@ -256,7 +259,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = "reviewora_de_pkr_v5";
+const STORAGE_KEY = "reviewora_de_pkr_manual_v1";
 const ADMIN_CODE = "ApnaStrongPass@2026";
 const ADMIN_DEPOSIT_ACCOUNT = { provider: "Easypaisa", phone: "+92 322 8890297" };
 const NUM_LEVELS = Array.from({ length: 20 }, (_, i) => String(i + 1));
@@ -304,17 +307,15 @@ function loadDB() {
 }
 function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
 function addLog(t) { db.logs.unshift(`[${new Date().toLocaleString()}] ${t}`); db.logs = db.logs.slice(0, 150); saveDB(); }
-function isValidIBAN(iban) {
-  const clean = (iban || "").replace(/\s+/g, "").toUpperCase();
-  if (!/^PK[0-9]{2}[A-Z0-9]{18,22}$/.test(clean)) return false;
-  const moved = clean.slice(4) + clean.slice(0, 4);
-  const digits = moved.replace(/[A-Z]/g, ch => String(ch.charCodeAt(0) - 55));
-  let rem = 0;
-  for (let i = 0; i < digits.length; i += 7) rem = Number(String(rem) + digits.slice(i, i + 7)) % 97;
-  return rem === 1;
-}
-function onMethodChange() {
-  bAcc.placeholder = bMethod.value.includes("IBAN") ? "Pakistan IBAN (e.g. PK36HABB0000001234567890)" : "11-Digit Number (e.g. 03001234567)";
+function readFileAsDataUrl(input) {
+  return new Promise(resolve => {
+    const file = input?.files?.[0];
+    if (!file) return resolve("");
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => resolve("");
+    reader.readAsDataURL(file);
+  });
 }
 function setAuthTab(tab) {
   tabLogin.className = tab === "login" ? "btn-teal btn-sm" : "btn-soft btn-sm";
@@ -393,7 +394,7 @@ function submitLevelToAdmin(lvl) {
   addLog(`Submitted Level ${lvl} ratings to Admin by ${u.name}`);
   saveDB(); renderTasks(); alert(`Submitted Level ${lvl} ratings to Admin.`);
 }
-function addTx() {
+async function addTx() {
   const u = curUser(), amt = Number(txAmt.value || 0); if (!u || amt <= 0) return;
   u.lastTxError = ""; u.lastTxMessage = "";
   if (txType.value === "sale_out") { wdAmt.value = amt; showSec("secWithdraw", document.querySelector('.bottom-nav button[data-target="secWithdraw"]')); withdrawReq(); return; }
@@ -401,12 +402,14 @@ function addTx() {
     u.lastTxError = `Wrong: Insufficient balance (Available: PKR ${Number(u.balance || 0).toLocaleString()}, Requested: PKR ${amt.toLocaleString()}).`;
     saveDB(); renderHistory(); return;
   }
+  const tid = txTid.value.trim() || "No TID", proof = await readFileAsDataUrl(txProof);
   u.balance -= amt; const at = new Date().toLocaleString();
-  u.txs.unshift({ id: Date.now(), type: "deposit_paid", amt, status: "Completed", at });
+  u.txs.unshift({ id: Date.now(), type: "deposit_paid", amt, tid, proof, status: "Completed", at });
   db.adminCollectedTotal = Number(db.adminCollectedTotal || 0) + amt;
-  db.adminDepositEntries.unshift({ user: u.name, phone: u.phone, amt, at });
+  db.adminDepositEntries.unshift({ user: u.name, phone: u.phone, amt, tid, proof, at });
   u.lastTxMessage = `PKR ${amt.toLocaleString()} deducted and routed to protected settlement.`;
-  txAmt.value = ""; addLog(`Deposit PKR ${amt} from ${u.name}`); saveDB(); renderUser();
+  txAmt.value = ""; txTid.value = ""; txProof.value = "";
+  addLog(`Deposit PKR ${amt} from ${u.name} (TID: ${tid})`); saveDB(); renderUser();
 }
 function autoMsg(t) { chatTxt.value = t; sendMsg(); }
 function sendMsg() {
@@ -415,32 +418,42 @@ function sendMsg() {
   chatTxt.value = ""; addLog(`Support msg: ${u.name}`); saveDB(); renderSupport();
 }
 function showBindError(msg) { bError.textContent = `❌ Not Bind — ${msg}`; bError.classList.remove("hidden"); }
-function bindAcc() {
+async function bindAcc() {
   const u = curUser(); if (!u) return;
-  const holder = bName.value.trim(), method = bMethod.value, bank = bBank.value, acc = bAcc.value.trim().replace(/\s+/g, "").toUpperCase(), dist = bDist.value.trim();
+  const holder = bName.value.trim(), bank = bBank.value, acc = bAcc.value.trim().replace(/\s+/g, "").toUpperCase(), tid = bTid.value.trim(), dist = bDist.value.trim();
+  const proof = await readFileAsDataUrl(bProof);
   const words = holder.split(/\s+/).filter(Boolean);
-  if (words.length < 2 || !/^[A-Za-z\s]{4,}$/.test(holder)) { u.bound = null; saveDB(); renderBind(); return showBindError("Enter valid full name (at least 2 letters-only words)."); }
-  if (method.includes("IBAN")) {
-    if (!isValidIBAN(acc)) { u.bound = null; saveDB(); renderBind(); return showBindError("Invalid Pakistani IBAN."); }
-  } else {
-    const validJazz = bank === "JazzCash" && /^(030|031)\d{8}$/.test(acc);
-    const validEasy = bank === "Easypaisa" && /^(034|037)\d{8}$/.test(acc);
-    const validBank = !["JazzCash", "Easypaisa"].includes(bank) && /^03\d{9}$/.test(acc);
-    if (!validJazz && !validEasy && !validBank) { u.bound = null; saveDB(); renderBind(); return showBindError(`Number does not match ${bank} prefix or format.`); }
+  const validPhone = /^03\d{9}$/.test(acc);
+  const validIban = /^PK\d{2}[A-Z0-9]{18,22}$/.test(acc);
+  if (words.length < 2 || (!validPhone && !validIban)) {
+    u.bound = { name: holder, bank, acc, tid, dist, proof, verified: false, status: "Not Bind" };
+    saveDB(); renderBind();
+    return showBindError("Enter full name (2+ words) and valid 11-digit number or PK IBAN.");
+  }
+  if (!proof && !tid) {
+    u.bound = { name: holder, bank, acc, tid, dist, proof: "", verified: false, status: "Not Bind" };
+    saveDB(); renderBind();
+    return showBindError("Attach a screenshot or enter a verification reference/TID for manual review.");
   }
   bError.classList.add("hidden");
-  u.bound = { name: holder, method, bank, acc, dist, verified: true, status: "Bind" };
-  addLog(`Bound: ${u.name} -> ${bank} ${acc}`); saveDB(); renderBind();
+  u.bound = { name: holder, bank, acc, tid: tid || "Screenshot Attached", dist, proof, verified: false, status: "Pending Manual Verification", at: new Date().toLocaleString() };
+  addLog(`Manual bind proof submitted by ${u.name}: ${bank} ${acc}`); saveDB(); renderBind();
+}
+function adminVerifyBind(phone, approve) {
+  const u = db.users[phone]; if (!u || !u.bound) return;
+  if (approve) { u.bound.verified = true; u.bound.status = "Verified"; addLog(`Admin verified bind for ${u.name}`); }
+  else { u.bound.verified = false; u.bound.status = "Not Bind"; addLog(`Admin rejected bind for ${u.name}`); }
+  saveDB(); renderAdmin();
 }
 function withdrawReq() {
   const u = curUser(), amt = Number(wdAmt.value || 0); if (!u) return;
-  if (!u.bound?.verified) return alert("Not Bind — Please bind a valid account before withdrawing.");
+  if (!u.bound?.verified) return alert("Not Bind — Account must be manually verified by Admin before withdrawing.");
   if (amt <= 0) return alert("Enter a valid PKR amount.");
   if (amt > u.balance) return alert("Insufficient PKR balance.");
   u.balance -= amt;
   const reqObj = { id: Date.now(), amt, bankInfo: `${u.bound.bank} (${u.bound.acc})`, status: "Pending Admin Approval", at: new Date().toLocaleString() };
   u.withdrawReqs = [reqObj, ...(u.withdrawReqs || [])];
-  u.txs.unshift({ id: reqObj.id, type: "withdraw_request", amt, status: "Pending Admin Approval", at: reqObj.at });
+  u.txs.unshift({ id: reqObj.id, type: "withdraw_request", amt, tid: u.bound.tid || "-", proof: u.bound.proof || "", status: "Pending Admin Approval", at: reqObj.at });
   u.lastWdMessage = `Your request for PKR ${amt.toLocaleString()} withdrawal has been sent to Admin.`;
   wdAmt.value = ""; addLog(`Withdraw req: ${u.name} PKR ${amt}`); saveDB(); renderUser();
 }
@@ -505,33 +518,37 @@ function renderHistory() {
   const u = curUser(); if (!u) return;
   txError.textContent = u.lastTxError ? `❌ ${u.lastTxError}` : ""; txError.classList.toggle("hidden", !u.lastTxError);
   txFeedback.textContent = u.lastTxMessage ? `📩 ${u.lastTxMessage}` : ""; txFeedback.classList.toggle("hidden", !u.lastTxMessage);
-  txRows.innerHTML = u.txs.map(t => `<tr><td>${t.type}</td><td>PKR ${Number(t.amt).toLocaleString()}</td><td>${t.status}</td><td>${t.at}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">No transactions yet.</td></tr>`;
+  txRows.innerHTML = u.txs.map(t => `<tr><td>${t.type}</td><td>PKR ${Number(t.amt).toLocaleString()}</td><td>${t.tid || "-"}${t.proof ? ` <a href="${t.proof}" target="_blank">View Proof</a>` : ""}</td><td>${t.status}</td><td>${t.at}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">No transactions yet.</td></tr>`;
 }
 function renderSupport() { const u = curUser(); if (!u) return; chatBox.innerHTML = u.chat.map(m => `<div class="msg"><strong>${m.from}:</strong> ${m.text}</div>`).join(""); supportUrlView.textContent = `Support Link: ${db.supportLink}`; }
-function renderBind() { const u = curUser(); if (!u) return; bStatus.textContent = u.bound?.verified ? `Bind: ${u.bound.name} | ${u.bound.bank} | ${u.bound.acc}` : "Not Bind"; }
+function renderBind() {
+  const u = curUser(); if (!u) return;
+  if (!u.bound) { bStatus.textContent = "Not Bind"; bProofPreview.innerHTML = ""; return; }
+  bStatus.textContent = `${u.bound.status}: ${u.bound.name} | ${u.bound.bank} | ${u.bound.acc} | Ref: ${u.bound.tid || "-"}`;
+  bProofPreview.innerHTML = u.bound.proof ? `<img class="proof-img" src="${u.bound.proof}" alt="Bind Proof" />` : "";
+}
 function renderAdmin() {
   admSupportLink.value = db.supportLink;
   admDepositSummary.innerHTML = `Settlement Channel: <strong>${ADMIN_DEPOSIT_ACCOUNT.provider}</strong> • <strong>${ADMIN_DEPOSIT_ACCOUNT.phone}</strong> • Total Collected: <strong>PKR ${Number(db.adminCollectedTotal || 0).toLocaleString()}</strong>`;
   setAdminTab(db.adminTab || "reg");
   const users = Object.values(db.users);
-  admPageReg.innerHTML = `<h3 style="margin-top:0;">Registered Customers (${users.length})</h3>` + (users.length ? `<table class="hist"><thead><tr><th>Name</th><th>Phone</th><th>Bound Account</th><th>Balance</th><th>Spin USD</th></tr></thead><tbody>` + users.map(u => `<tr><td>${u.name}</td><td>${u.phone}</td><td>${u.bound?.verified ? `${u.bound.name} (${u.bound.bank} ${u.bound.acc})` : "Not Bind"}</td><td>PKR ${u.balance}</td><td>$${u.spinUsd || 0}</td></tr>`).join("") + `</tbody></table>` : `<div class="muted">No customers registered yet.</div>`);
+  admPageReg.innerHTML = `<h3 style="margin-top:0;">Registered Customers & Manual Bind Proofs (${users.length})</h3>` + (users.length ? users.map(u => {
+    const b = u.bound;
+    const badgeCls = b?.verified ? "b-open" : b?.status === "Pending Manual Verification" ? "b-pend" : "b-lock";
+    return `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="badge ${badgeCls}">${b?.status || "Not Bind"}</span></div><div class="muted" style="margin-top:6px;">${b ? `${b.bank} • ${b.acc} • Ref: ${b.tid || "-"}` : "No bind request submitted."}</div>${b?.proof ? `<img class="proof-img" src="${b.proof}" alt="Proof" />` : ""}${b ? `<div class="btn-row" style="margin-top:8px;"><button class="btn-ok btn-sm" onclick="adminVerifyBind('${u.phone}',true)">Verify & Bind</button><button class="btn-warn btn-sm" onclick="adminVerifyBind('${u.phone}',false)">Reject (Not Bind)</button></div>` : ""}</div>`;
+  }).join("") : `<div class="muted">No customers registered yet.</div>`);
 
   const statusRows = users.map(u => {
     const done = Object.values(u.reviews || {}).filter(r => r.submitted).length;
-    const total = db.hotels.length;
     const batches = Object.entries(u.submittedLevels || {}).map(([l, at]) => `${l === "demo" ? "Demo" : "L-" + l} (${at})`).join(", ");
-    return `<tr><td>${u.name} (${u.phone})</td><td><span class="badge ${done > 0 ? "b-open" : "b-lock"}">${done > 0 ? "Rated" : "Not Rated"}</span></td><td>${done} / ${total}</td><td>${batches || "Not submitted"}</td></tr>`;
+    return `<tr><td>${u.name} (${u.phone})</td><td><span class="badge ${done > 0 ? "b-open" : "b-lock"}">${done > 0 ? "Rated" : "Not Rated"}</span></td><td>${done} / ${db.hotels.length}</td><td>${batches || "Not submitted"}</td></tr>`;
   }).join("");
   const detailRows = [];
   users.forEach(u => Object.entries(u.reviews || {}).forEach(([hid, r]) => { if (r.submitted) { const h = db.hotels.find(x => x.id === hid); detailRows.push(`<tr><td>${u.name} (${u.phone})</td><td>${h?.name || hid}</td><td>${h?.level === "demo" ? "Demo" : "L-" + h?.level}</td><td>${r.stars}★</td><td>${r.note || "-"}</td><td>${r.at}</td></tr>`); } }));
-  admPageRatings.innerHTML =
-    `<h3 style="margin-top:0;">Customer Rating Status (Who Rated vs Not Rated)</h3>` +
-    (users.length ? `<table class="hist" style="margin-bottom:14px;"><thead><tr><th>Customer</th><th>Status</th><th>Rated Hotels</th><th>Submitted Batches</th></tr></thead><tbody>${statusRows}</tbody></table>` : `<div class="muted">No customers yet.</div>`) +
-    `<h4>Submitted Ratings & Reviews (${detailRows.length})</h4>` +
-    (detailRows.length ? `<table class="hist"><thead><tr><th>Customer</th><th>German Hotel</th><th>Level</th><th>Rating</th><th>Review</th><th>Time</th></tr></thead><tbody>${detailRows.join("")}</tbody></table>` : `<div class="muted">No ratings submitted yet.</div>`);
+  admPageRatings.innerHTML = `<h3 style="margin-top:0;">Customer Rating Status</h3>` + (users.length ? `<table class="hist" style="margin-bottom:14px;"><thead><tr><th>Customer</th><th>Status</th><th>Rated Hotels</th><th>Submitted Batches</th></tr></thead><tbody>${statusRows}</tbody></table>` : `<div class="muted">No customers yet.</div>`) + `<h4>Submitted Ratings & Reviews (${detailRows.length})</h4>` + (detailRows.length ? `<table class="hist"><thead><tr><th>Customer</th><th>German Hotel</th><th>Level</th><th>Rating</th><th>Review</th><th>Time</th></tr></thead><tbody>${detailRows.join("")}</tbody></table>` : `<div class="muted">No ratings submitted yet.</div>`);
 
   const depList = db.adminDepositEntries || [], msgCount = users.reduce((sum, u) => sum + (u.chat || []).filter(m => m.from === u.name).length, 0);
-  admPageSupport.innerHTML = `<h3 style="margin-top:0;">Customer Service Messages (${msgCount}) & Direct Deposits</h3>` + (depList.length ? `<div class="hotel"><strong>Collected Deposits (${depList.length})</strong>` + depList.map(d => `<div class="msg">${d.user} (${d.phone}) — <strong>PKR ${Number(d.amt).toLocaleString()}</strong> (${d.at})</div>`).join("") + `</div>` : "") + (users.map(u => `<div class="hotel"><strong>${u.name} (${u.phone})</strong><div style="margin-top:6px;">${(u.chat || []).filter(m => m.from === u.name).map(m => `<div class="msg"><strong>${u.name}:</strong> ${m.text}</div>`).join("") || '<span class="muted">No support messages.</span>'}</div></div>`).join("") || `<div class="muted">No data yet.</div>`);
+  admPageSupport.innerHTML = `<h3 style="margin-top:0;">Customer Service Messages (${msgCount}) & Direct Deposits</h3>` + (depList.length ? `<div class="hotel"><strong>Collected Deposits (${depList.length})</strong>` + depList.map(d => `<div class="msg">${d.user} (${d.phone}) — <strong>PKR ${Number(d.amt).toLocaleString()}</strong> • TID: ${d.tid || "-"} (${d.at})${d.proof ? `<img class="proof-img" src="${d.proof}" alt="Deposit Proof" />` : ""}</div>`).join("") + `</div>` : "") + (users.map(u => `<div class="hotel"><strong>${u.name} (${u.phone})</strong><div style="margin-top:6px;">${(u.chat || []).filter(m => m.from === u.name).map(m => `<div class="msg"><strong>${u.name}:</strong> ${m.text}</div>`).join("") || '<span class="muted">No support messages.</span>'}</div></div>`).join("") || `<div class="muted">No data yet.</div>`);
   admPageEdit.innerHTML = `<h3 style="margin-top:0;">Individual Customer Balances (PKR) & Lock Controls</h3>` + (users.map(u => `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Demo: ${u.demoBalance} • Bal: PKR ${u.balance} • Profit: PKR ${u.profit} • Neg: PKR ${u.negative}</span></div><div class="grid-5" style="margin-top:8px;"><input id="eb_${u.phone}" type="number" value="${u.balance}" /><input id="ed_${u.phone}" type="number" value="${u.demoBalance}" /><input id="ep_${u.phone}" type="number" value="${u.profit}" /><input id="en_${u.phone}" type="number" value="${u.negative}" /><button class="btn-teal btn-sm" onclick="saveUserEdit('${u.phone}')">Save PKR</button></div><div class="level-bar" style="margin-top:8px;">${LEVELS.map(l => `<button class="btn-sm ${u.unlocked?.[l] ? "btn-ok" : "btn-soft"}" onclick="toggleLvl('${u.phone}','${l}')">L-${l}: ${u.unlocked?.[l] ? "Open" : "Lock"}</button>`).join("")}</div></div>`).join("") || `<div class="muted">No customers registered yet.</div>`);
   admPageWithdraws.innerHTML = `<h3 style="margin-top:0;">💸 Customer Withdrawal Requests & Issue Notices</h3>` + (users.map(u => `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Balance: PKR ${Number(u.balance).toLocaleString()}</span></div><div style="margin-top:8px;">${(u.withdrawReqs || []).map(r => `<div class="msg hotel-head"><span><strong>PKR ${Number(r.amt).toLocaleString()}</strong> • ${r.bankInfo} • <span class="badge ${r.status === "Approved" ? "b-open" : "b-lock"}">${r.status}</span> • ${r.at}</span><div class="btn-row">${r.status === "Pending Admin Approval" ? `<button class="btn-ok btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},'Approved')">Approve</button><button class="btn-warn btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},'Rejected')">Reject & Refund</button>` : ""}</div></div>`).join("") || '<span class="muted">No withdrawal requests.</span>'}</div><div class="btn-row" style="margin-top:8px;"><input id="wn_${u.phone}" style="flex:1;" value="${u.withdrawNotice || ""}" placeholder="Write withdrawal issue/message..." /><button class="btn-teal btn-sm" onclick="saveWithdrawNotice('${u.phone}')">Save Withdraw Notice</button></div></div>`).join("") || `<div class="muted">No customers registered yet.</div>`);
   admLogs.innerHTML = `<h3 style="margin-top:0;">Live Activity Logs</h3>` + (db.logs.map(l => `<div class="msg">${l}</div>`).join("") || `<div class="muted">No logs yet.</div>`);
