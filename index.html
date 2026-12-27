@@ -6,68 +6,47 @@
   <title>🏨 Reviewora × GlobalLink — German Hotel Review Portal (PKR)</title>
   <style>
     :root {
-      --bg1: #0b1f2a;
-      --bg2: #123c4a;
-      --accent: #0ea5a4;
-      --accent2: #f59e0b;
-      --gold1: #b47b14;
-      --gold2: #fde68a;
-      --card: rgba(255, 255, 255, 0.96);
-      --ink: #0f172a;
-      --muted: #52637a;
-      --line: #dbe6f0;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --warn: #b91c1c;
-      --warn-bg: #fee2e2;
-      --pend: #b45309;
-      --pend-bg: #fef3c7;
+      --bg1: #0b1f2a; --bg2: #123c4a; --accent: #0ea5a4; --gold1: #b47b14; --gold2: #fde68a;
+      --card: rgba(255, 255, 255, 0.97); --ink: #0f172a; --muted: #52637a; --line: #dbe6f0;
+      --ok: #15803d; --ok-bg: #dcfce7; --warn: #b91c1c; --warn-bg: #fee2e2; --pend: #b45309; --pend-bg: #fef3c7;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--ink);
-      min-height: 100vh;
-      padding-bottom: 124px;
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+      min-height: 100vh; padding-bottom: 124px;
       background:
-        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.24), transparent 36%),
-        radial-gradient(circle at 88% 14%, rgba(14, 165, 164, 0.28), transparent 40%),
-        linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 48%, #e8eef5 48.2%, #f4f7fb 100%);
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.28), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(14, 165, 164, 0.32), transparent 40%),
+        linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 45%, #e6eef7 45.2%, #f4f7fb 100%);
     }
     .wrap { max-width: 1120px; margin: 16px auto; padding: 0 12px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 14px 34px rgba(11, 31, 42, 0.12);
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+      padding: 20px; margin-bottom: 14px; box-shadow: 0 16px 36px rgba(11, 31, 42, 0.14);
     }
     .hero-card {
-      background: linear-gradient(125deg, #08202b 0%, #0e4c5c 55%, #166a73 100%);
-      color: #fff;
-      border: 1px solid rgba(253, 230, 138, 0.35);
+      background: linear-gradient(125deg, #071d27 0%, #0d4b5b 55%, #197278 100%);
+      color: #fff; border: 2px solid rgba(253, 230, 138, 0.45);
     }
-    .hero-card .muted { color: #d5e8ee; }
+    .hero-card .muted { color: #d8ecf2; }
+    .hero-showcase {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px; align-items: center; margin-top: 14px;
+      background: linear-gradient(135deg, #0c2b38, #144d5d);
+      border-radius: 18px; padding: 16px; color: #fff; border: 1px solid rgba(253,230,138,.35);
+    }
+    .hero-art { width: 100%; max-height: 250px; border-radius: 14px; display: block; object-fit: cover; }
     .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand-lockup { display: flex; align-items: center; gap: 12px; }
-    .brand-title { font-size: 21px; font-weight: 900; letter-spacing: .2px; color: #fff; }
+    .brand-title { font-size: 22px; font-weight: 900; color: #fff; }
     .muted { color: var(--muted); font-size: 13px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     button, input, select, textarea {
-      font: inherit;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      padding: 11px 13px;
-      background: #fff;
-      color: var(--ink);
-      transition: .18s ease;
+      font: inherit; border-radius: 12px; border: 1px solid #cbd5e1;
+      padding: 12px 14px; background: #fff; color: var(--ink); transition: .18s ease;
     }
     input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.18);
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2);
     }
     textarea { width: 100%; min-height: 64px; resize: vertical; }
     button { cursor: pointer; font-weight: 800; }
@@ -89,39 +68,16 @@
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 11px; }
     .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-items: end; }
     .field-lbl { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
-    .lbl-ok { color: var(--ok); }
-    .lbl-neg { color: var(--warn); }
+    .lbl-ok { color: var(--ok); } .lbl-neg { color: var(--warn); }
     .inp-ok { border-color: #16a34a; background: #f0fdf4; color: #14532d; font-weight: 700; }
     .inp-neg { border-color: #dc2626; background: #fef2f2; color: #991b1b; font-weight: 700; }
-    .stat {
-      background: linear-gradient(180deg, #ffffff, #f3f8fc);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-    }
+    .stat { background: linear-gradient(180deg, #ffffff, #f3f8fc); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
     .stat strong { display: block; font-size: 19px; margin-top: 4px; color: #0b5d6b; }
     .notice-banner { border: 1.5px solid #dc2626; background: #fff1f2; color: #991b1b; border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-weight: 700; }
-    .info-banner {
-      border: 1.5px solid #0e7c8f;
-      background: linear-gradient(90deg, #ecfeff, #fefce8);
-      color: #134e4a;
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-top: 10px;
-      font-weight: 700;
-    }
-    .feature-strip {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px dashed #cbd5e1;
-    }
-    .feature-pill {
-      background: linear-gradient(145deg, #f8fafc, #eef6ff);
-      border: 1px solid #cfe0f5;
-      border-radius: 14px;
-      padding: 13px 14px;
-    }
-    .feature-pill .f-ico { font-size: 20px; display: block; margin-bottom: 4px; }
+    .info-banner { border: 1.5px solid #0e7c8f; background: linear-gradient(90deg, #ecfeff, #fefce8); color: #134e4a; border-radius: 14px; padding: 13px 15px; margin-top: 10px; font-weight: 700; }
+    .feature-strip { margin-top: 16px; padding-top: 16px; border-top: 1px dashed #cbd5e1; }
+    .feature-pill { background: linear-gradient(145deg, #f8fafc, #e6f4f7); border: 1px solid #bae0e8; border-radius: 14px; padding: 14px; }
+    .feature-pill .f-ico { font-size: 22px; display: block; margin-bottom: 4px; }
     .feature-pill strong { display: block; font-size: 14px; color: #0b5d6b; }
     .feature-pill span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
     .hotel { border: 1px solid var(--line); border-radius: 14px; padding: 13px; margin-bottom: 10px; background: #fff; }
@@ -131,10 +87,8 @@
     table.hist { width: 100%; border-collapse: collapse; font-size: 13px; }
     table.hist th, table.hist td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: left; }
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--line);
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px); border-top: 1px solid var(--line);
       display: grid; grid-template-columns: repeat(6, 1fr); z-index: 50;
     }
     .bottom-nav button { border: none; border-radius: 0; background: transparent; padding: 8px 4px 14px; font-size: 10.5px; color: var(--muted); }
@@ -145,7 +99,7 @@
 <div class="wrap">
   <div class="card hero-card topbar">
     <div class="brand-lockup">
-      <svg width="42" height="42" viewBox="0 0 40 40" fill="none">
+      <svg width="44" height="44" viewBox="0 0 40 40" fill="none">
         <rect width="40" height="40" rx="12" fill="#f59e0b"/>
         <path d="M11 30V10h10.5c4 0 6.5 2.1 6.5 5.6 0 2.7-1.5 4.5-3.9 5.2L29 30h-5.3l-4.2-8.4h-3.4V30H11zm5.1-12.1h5c1.6 0 2.5-.8 2.5-2.1 0-1.3-.9-2.1-2.5-2.1h-5v4.2z" fill="#08202b"/>
       </svg>
@@ -160,6 +114,50 @@
       <button id="btnLogout" class="btn-soft btn-sm hidden" onclick="logout()">Logout</button>
       <button class="btn-gold btn-sm" onclick="resetLocal()">Reset Local</button>
     </div>
+  </div>
+
+  <div class="hero-showcase">
+    <div>
+      <div class="badge b-open" style="display:inline-block; margin-bottom:8px;">✨ Verified Hospitality Community</div>
+      <h2 style="margin:0 0 8px; font-size:24px; line-height:1.2;">Upload Photos, Rate Stays, Write Reviews &amp; Earn Money</h2>
+      <p style="margin:0; color:#d8ecf2; font-size:14px;">
+        Join travelers sharing authentic hotel room snapshots, star ratings, and helpful reviews with PKR rewards via Easypaisa, JazzCash &amp; SadaPay.
+      </p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Traveler woman in modern hotel lobby">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0ea5a4"/>
+          <stop offset="55%" stop-color="#1d4ed8"/>
+          <stop offset="100%" stop-color="#f59e0b"/>
+        </linearGradient>
+        <linearGradient id="goldCard" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fde68a"/>
+          <stop offset="100%" stop-color="#f59e0b"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="340" rx="18" fill="url(#skyGrad)"/>
+      <circle cx="520" cy="82" r="52" fill="#fde68a" opacity="0.35"/>
+      <rect x="44" y="54" width="250" height="232" rx="18" fill="#0f172a" opacity="0.38"/>
+      <rect x="64" y="76" width="210" height="118" rx="12" fill="#e0f2fe"/>
+      <path d="M64 166 L132 118 L182 154 L224 128 L274 166 L274 194 L64 194 Z" fill="#0284c7"/>
+      <circle cx="222" cy="108" r="16" fill="#fde047"/>
+      <rect x="64" y="208" width="136" height="14" rx="7" fill="#fde68a"/>
+      <rect x="64" y="232" width="190" height="12" rx="6" fill="#cbd5e1" opacity="0.8"/>
+      <rect x="64" y="254" width="118" height="20" rx="10" fill="url(#goldCard)"/>
+      <!-- Smiling traveler woman -->
+      <ellipse cx="445" cy="308" rx="95" ry="16" fill="#08202b" opacity="0.45"/>
+      <path d="M368 330 C374 248, 405 215, 445 215 C485 215, 516 248, 522 330 Z" fill="#fef3c7"/>
+      <path d="M396 226 L445 318 L494 226 L478 216 L445 268 L412 216 Z" fill="#0b5d6b"/>
+      <rect x="428" y="182" width="34" height="44" rx="16" fill="#f3c6a5"/>
+      <circle cx="445" cy="146" r="46" fill="#f3c6a5"/>
+      <path d="M396 142 C398 92, 492 90, 496 148 C504 184, 496 212, 480 220 C482 182, 474 152, 445 148 C416 152, 408 182, 410 220 C394 210, 390 176, 396 142 Z" fill="#1e293b"/>
+      <circle cx="428" cy="148" r="4.5" fill="#0f172a"/>
+      <circle cx="462" cy="148" r="4.5" fill="#0f172a"/>
+      <path d="M428 168 Q445 182 462 168" stroke="#9f1239" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="336" y="232" width="84" height="58" rx="12" fill="#0f172a" stroke="#fde68a" stroke-width="2.5"/>
+      <circle cx="378" cy="261" r="14" fill="#38bdf8"/>
+    </svg>
   </div>
 
   <div id="pageAuth" class="card">
@@ -189,7 +187,7 @@
       <input id="regPhone" placeholder="Mobile Number" />
       <input id="regPass" type="password" placeholder="Choose Password" />
       <input id="regPass2" type="password" placeholder="Confirm Password" />
-      <button class="btn-gold" onclick="registerUser()">Register & Open</button>
+      <button class="btn-gold" onclick="registerUser()">Register &amp; Open</button>
     </div>
 
     <div id="formAdmin" class="grid-2 hidden">
@@ -199,26 +197,10 @@
 
     <div class="feature-strip">
       <div class="grid-4">
-        <div class="feature-pill">
-          <span class="f-ico">📸</span>
-          <strong>Upload Photos</strong>
-          <span>Upload hotel room, lobby &amp; view photos for verification.</span>
-        </div>
-        <div class="feature-pill">
-          <span class="f-ico">⭐</span>
-          <strong>Rate &amp; Score</strong>
-          <span>Rate cleanliness, comfort, service &amp; value with clarity.</span>
-        </div>
-        <div class="feature-pill">
-          <span class="f-ico">✍️</span>
-          <strong>Write Reviews</strong>
-          <span>Publish helpful German hospitality &amp; stay summaries.</span>
-        </div>
-        <div class="feature-pill">
-          <span class="f-ico">💰</span>
-          <strong>Earn Money</strong>
-          <span>Collect PKR rewards via Easypaisa, JazzCash &amp; SadaPay.</span>
-        </div>
+        <div class="feature-pill"><span class="f-ico">📸</span><strong>Upload Photos</strong><span>Share crisp hotel room, lobby &amp; view shots.</span></div>
+        <div class="feature-pill"><span class="f-ico">⭐</span><strong>Rate &amp; Score</strong><span>Rate cleanliness, comfort &amp; hospitality.</span></div>
+        <div class="feature-pill"><span class="f-ico">✍️</span><strong>Write Reviews</strong><span>Publish clear, honest stay feedback.</span></div>
+        <div class="feature-pill"><span class="f-ico">💰</span><strong>Earn Money</strong><span>Payouts in PKR via Easypaisa, JazzCash &amp; SadaPay.</span></div>
       </div>
     </div>
   </div>
@@ -333,39 +315,23 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://ksarndlbznucdoyujuaw.supabase.co";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE"; // Never put secret/service_role key here
-
-const ADMIN_SETTLEMENT = {
-  accountHolderName: "Admin Settlement",
-  method: "Easypaisa / IBAN",
-  iban: "PK00XXXX0000000000000000"
-};
+const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const ADMIN_SETTLEMENT = { accountHolderName: "Admin Settlement", method: "Easypaisa / IBAN", iban: "PK00XXXX0000000000000000" };
 const ALLOWED_WALLETS = ["Easypaisa", "JazzCash", "SadaPay"];
 const STORAGE_KEY = "reviewora_easypaisa_iban_v1";
 const ADMIN_CODE = "ApnaStrongPass@2026";
+const sb = (SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith("PASTE_")) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-const sb = (SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith("PASTE_"))
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-  : null;
-
-function freshDB() {
-  return { session: { role: null, phone: null }, activeSec: "secAccount", adminCollectedTotal: 0, adminDepositEntries: [], users: {} };
-}
+function freshDB() { return { session: { role: null, phone: null }, activeSec: "secAccount", adminCollectedTotal: 0, adminDepositEntries: [], users: {} }; }
 let db = loadDB();
-function loadDB() {
-  try { return { ...freshDB(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch { return freshDB(); }
-}
+function loadDB() { try { return { ...freshDB(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch { return freshDB(); } }
 function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
 window.addEventListener("storage", (e) => { if (e.key === STORAGE_KEY) { db = loadDB(); render(); } });
 
-function setCloudBadge(text, cls) {
-  badgeCloud.textContent = text;
-  badgeCloud.className = "badge " + cls;
-}
+function setCloudBadge(text, cls) { badgeCloud.textContent = text; badgeCloud.className = "badge " + cls; }
 function readFileAsDataUrl(input) {
   return new Promise(resolve => {
-    const file = input?.files?.[0];
-    if (!file) return resolve("");
+    const file = input?.files?.[0]; if (!file) return resolve("");
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result || ""));
     reader.onerror = () => resolve("");
@@ -379,15 +345,14 @@ async function sha256(str) {
 
 async function syncCustomerToCloud(u) {
   if (!sb || !u) return;
-  const passHash = u.passHash || (u.pass ? await sha256(u.pass) : null);
-  u.passHash = passHash;
+  const passHash = u.passHash || (u.pass ? await sha256(u.pass) : null); u.passHash = passHash;
   const { error } = await sb.from("customers").upsert({
     phone: u.phone, full_name: u.name, city: u.city || "", age: Number(u.age || 0) || null,
     referral_code: u.ref || null, password_hash: passHash, balance_pkr: Number(u.balance || 0),
     profit_pkr: Number(u.profit || 0), negative_pkr: Number(u.negative || 0),
     demo_balance: Number(u.demoBalance || 0), admin_collected_pkr: Number(db.adminCollectedTotal || 0)
   }, { onConflict: "phone" });
-  if (error) { setCloudBadge("Cloud: RLS/Error", "b-lock"); } else { setCloudBadge("Cloud: Connected", "b-open"); }
+  setCloudBadge(error ? "Cloud: RLS/Error" : "Cloud: Connected", error ? "b-lock" : "b-open");
 }
 
 async function syncDepositToCloud(entry) {
@@ -418,8 +383,7 @@ async function syncAdminFromCloud() {
   if (Array.isArray(deps) && deps.length) {
     const map = new Map(db.adminDepositEntries.map(d => [String(d.id), d]));
     for (const d of deps) {
-      const id = String(d.id);
-      const u = db.users[d.phone];
+      const id = String(d.id); const u = db.users[d.phone];
       map.set(id, {
         id: d.id, user: u?.name || d.phone, phone: d.phone, wallet: u?.bound?.bank || "Easypaisa",
         account: u?.bound?.acc || "-", amt: Number(d.amount_pkr || 0), ref: d.provider_reference || "",
@@ -429,8 +393,7 @@ async function syncAdminFromCloud() {
     }
     db.adminDepositEntries = Array.from(map.values()).sort((a, b) => Number(b.id) - Number(a.id));
   }
-  saveDB();
-  renderAdmin();
+  saveDB(); renderAdmin();
 }
 
 function setAuthTab(tab) {
@@ -521,16 +484,10 @@ async function adminApproveDeposit(entryId, approve) {
   const entry = db.adminDepositEntries.find(d => String(d.id) === String(entryId)); if (!entry) return;
   const u = db.users[entry.phone];
   if (approve && entry.status !== "Approved") {
-    entry.status = "Approved";
-    db.adminCollectedTotal = Number(db.adminCollectedTotal || 0) + Number(entry.amt || 0);
-    if (u) {
-      u.balance = Number(u.balance || 0) + Number(entry.amt || 0);
-      const tx = u.txs.find(t => String(t.id) === String(entryId)); if (tx) tx.status = "Approved";
-      await syncCustomerToCloud(u);
-    }
+    entry.status = "Approved"; db.adminCollectedTotal = Number(db.adminCollectedTotal || 0) + Number(entry.amt || 0);
+    if (u) { u.balance = Number(u.balance || 0) + Number(entry.amt || 0); const tx = u.txs.find(t => String(t.id) === String(entryId)); if (tx) tx.status = "Approved"; await syncCustomerToCloud(u); }
   } else if (!approve) {
-    entry.status = "Rejected";
-    if (u) { const tx = u.txs.find(t => String(t.id) === String(entryId)); if (tx) tx.status = "Rejected"; }
+    entry.status = "Rejected"; if (u) { const tx = u.txs.find(t => String(t.id) === String(entryId)); if (tx) tx.status = "Rejected"; }
   }
   saveDB(); await syncDepositToCloud(entry); renderAdmin();
 }
@@ -540,18 +497,14 @@ async function bindAcc() {
   const bank = ALLOWED_WALLETS.includes(bBank.value) ? bBank.value : "Easypaisa";
   const holder = bName.value.trim(), acc = bAcc.value.trim().replace(/\s+/g, ""), proof = await readFileAsDataUrl(bProof);
   if (holder.split(/\s+/).length < 2 || !/^03\d{9}$/.test(acc) || !proof) {
-    bError.textContent = "❌ Not Verified — Enter full name, 03XXXXXXXXX number, and screenshot.";
-    bError.classList.remove("hidden"); return;
+    bError.textContent = "❌ Not Verified — Enter full name, 03XXXXXXXXX number, and screenshot."; bError.classList.remove("hidden"); return;
   }
   bError.classList.add("hidden");
   u.bound = { name: holder, bank, acc, proof, verified: false, status: "Pending Manual Verification", at: new Date().toLocaleString() };
   saveDB(); renderBind();
 }
 
-function adminVerifyBind(phone, approve) {
-  const u = db.users[phone]; if (!u?.bound) return;
-  u.bound.verified = !!approve; u.bound.status = approve ? "Verified" : "Not Verified"; saveDB(); renderAdmin();
-}
+function adminVerifyBind(phone, approve) { const u = db.users[phone]; if (!u?.bound) return; u.bound.verified = !!approve; u.bound.status = approve ? "Verified" : "Not Verified"; saveDB(); renderAdmin(); }
 
 function withdrawReq() {
   const u = curUser(), amt = Number(wdAmt.value || 0); if (!u) return;
@@ -559,8 +512,7 @@ function withdrawReq() {
   if (amt <= 0 || amt > u.balance) return alert("Invalid or insufficient PKR balance.");
   u.balance -= amt;
   const reqObj = { id: Date.now(), amt, wallet: `${u.bound.bank} (${u.bound.acc})`, status: "System Hold — Wait", at: new Date().toLocaleString() };
-  u.withdrawReqs.unshift(reqObj);
-  u.lastWdMessage = `Withdrawal PKR ${amt.toLocaleString()} is in System Hold — Wait for admin approval.`;
+  u.withdrawReqs.unshift(reqObj); u.lastWdMessage = `Withdrawal PKR ${amt.toLocaleString()} is in System Hold — Wait for admin approval.`;
   wdAmt.value = ""; saveDB(); syncCustomerToCloud(u); renderUser();
 }
 
@@ -570,10 +522,7 @@ function resolveWithdraw(phone, reqId, approve) {
   saveDB(); syncCustomerToCloud(u); renderAdmin();
 }
 
-function sendMsg() {
-  const u = curUser(), t = chatTxt.value.trim(); if (!u || !t) return;
-  u.chat.push({ from: u.name, text: t, at: new Date().toLocaleString() }); chatTxt.value = ""; saveDB(); renderSupport();
-}
+function sendMsg() { const u = curUser(), t = chatTxt.value.trim(); if (!u || !t) return; u.chat.push({ from: u.name, text: t, at: new Date().toLocaleString() }); chatTxt.value = ""; saveDB(); renderSupport(); }
 
 async function saveUserEdit(phone) {
   const u = db.users[phone]; if (!u) return;
@@ -585,9 +534,7 @@ async function saveUserEdit(phone) {
 }
 
 function render() {
-  settleMethod.textContent = ADMIN_SETTLEMENT.method;
-  settleName.textContent = ADMIN_SETTLEMENT.accountHolderName;
-  settleIban.textContent = ADMIN_SETTLEMENT.iban;
+  settleMethod.textContent = ADMIN_SETTLEMENT.method; settleName.textContent = ADMIN_SETTLEMENT.accountHolderName; settleIban.textContent = ADMIN_SETTLEMENT.iban;
   setCloudBadge(sb ? "Cloud: Ready" : "Cloud: Local Only", sb ? "b-open" : "b-pend");
   const r = db.session.role;
   pageAuth.classList.toggle("hidden", !!r); pageUser.classList.toggle("hidden", r !== "user"); pageAdmin.classList.toggle("hidden", r !== "admin");
@@ -602,11 +549,8 @@ function render() {
 function renderUser() {
   const u = curUser(); if (!u) return;
   userInfo.textContent = `${u.name} • ${u.phone} • ${u.city || "-"}`;
-  sBal.textContent = `PKR ${Number(u.balance || 0).toLocaleString()}`;
-  sProf.textContent = `PKR ${Number(u.profit || 0).toLocaleString()}`;
-  sNeg.textContent = `PKR ${Number(u.negative || 0).toLocaleString()}`;
-  sDemoAmt.textContent = `${Number(u.demoBalance || 0)}`;
-  sSpin.textContent = `$${u.spinUsd || 0}`;
+  sBal.textContent = `PKR ${Number(u.balance || 0).toLocaleString()}`; sProf.textContent = `PKR ${Number(u.profit || 0).toLocaleString()}`;
+  sNeg.textContent = `PKR ${Number(u.negative || 0).toLocaleString()}`; sDemoAmt.textContent = `${Number(u.demoBalance || 0)}`; sSpin.textContent = `$${u.spinUsd || 0}`;
   renderHistory(); renderSupport(); renderBind(); renderWithdrawUser();
 }
 function renderHistory() {
