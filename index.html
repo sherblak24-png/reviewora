@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reviewora × GlobalLink — German Hotel Review Portal (Levels 1–20)</title>
+  <title>🏨 Reviewora × GlobalLink — German Hotel Review Portal (PKR)</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -13,8 +13,8 @@
       --line: #dbe3ee;
       --teal: #0b5d6b;
       --teal2: #0e7c8f;
-      --gold1: #b68422;
-      --gold2: #f4d27a;
+      --gold1: #a87414;
+      --gold2: #f7dc88;
       --ok: #15803d;
       --ok-bg: #dcfce7;
       --warn: #b91c1c;
@@ -35,7 +35,7 @@
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15,23,42,.04);
+      box-shadow: 0 4px 14px rgba(15,23,42,.05);
     }
     .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .brand-lockup { display: flex; align-items: center; gap: 10px; }
@@ -53,6 +53,7 @@
     textarea { width: 100%; min-height: 64px; resize: vertical; }
     button { cursor: pointer; font-weight: 700; }
     .btn-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-gold { background: linear-gradient(90deg, var(--gold1), var(--gold2), var(--gold1)); color: #1f1604; border-color: #b68422; }
     .btn-soft { background: #f8fafc; color: var(--ink); }
     .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
@@ -79,34 +80,22 @@
       align-items: center;
       gap: 8px;
     }
-    .lock-line::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: #dc2626;
-      flex: 0 0 auto;
-    }
 
     .chart-wrap {
       margin: 12px 0 14px;
-      border: 1.5px solid #0b5d6b;
+      border: 2px solid #c99b32;
       border-radius: 16px;
       overflow: hidden;
-      background: linear-gradient(180deg, #f3f9fb 0%, #dcebf0 100%);
-      box-shadow: 0 8px 20px rgba(11,93,107,.12);
+      background: linear-gradient(180deg, #fffdf7 0%, #f6edd2 100%);
+      box-shadow: 0 10px 24px rgba(168,116,20,.16);
     }
     .chart-banner {
-      background: linear-gradient(90deg, var(--teal), var(--teal2));
+      background: linear-gradient(90deg, #094a56, var(--teal), #8f6211, #d4af4a);
       color: #fff;
       text-align: center;
       padding: 11px 14px;
       font-weight: 800;
       font-size: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
     .chart-table { width: 100%; border-collapse: collapse; text-align: center; }
     .chart-table th {
@@ -120,8 +109,8 @@
       padding: 10px 8px;
       font-weight: 700;
       font-size: 15px;
-      border-top: 1px solid #c7dce2;
-      border-right: 1px solid #c7dce2;
+      border-top: 1px solid #e5d5a7;
+      border-right: 1px solid #e5d5a7;
       background: #fff;
     }
     .chart-table td.profit-col {
@@ -129,16 +118,35 @@
       color: #1f1604;
     }
     .chart-foot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      text-align: center;
       padding: 10px;
       font-size: 13px;
       font-weight: 800;
       color: var(--teal);
-      background: #f8fbfc;
-      border-top: 1px solid #c7dce2;
+      background: #fdf8ea;
+      border-top: 1px solid #e5d5a7;
+    }
+
+    .spin-box {
+      border: 2px solid #d4af4a;
+      background: linear-gradient(135deg, #fffaf0, #f5e6ba);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .wheel-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .wheel-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #0b5d6b;
+      color: #f7dc88;
+      font-weight: 800;
+      font-size: 13px;
     }
 
     .level-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
@@ -146,15 +154,12 @@
     .hotel { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
     .hotel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .stars { display: inline-flex; gap: 4px; }
-    .stars button { padding: 4px 8px; font-size: 14px; }
-    .stars button.on { background: #fef3c7; border-color: #d97706; color: #92400e; }
+    .stars button { padding: 4px 8px; font-size: 15px; color: #111827; background: #f8fafc; border-color: #94a3b8; }
+    .stars button.on { background: #fef3c7; border-color: #d97706; color: #b45309; }
 
     .msg { background: #f1f5f9; border-radius: 10px; padding: 9px 12px; margin-bottom: 7px; font-size: 13px; }
     table.hist { width: 100%; border-collapse: collapse; font-size: 13px; }
     table.hist th, table.hist td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
-
-    .sec-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
-    .sec-title svg { width: 20px; height: 20px; color: var(--teal); flex: 0 0 auto; }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
@@ -164,10 +169,8 @@
     }
     .bottom-nav button {
       border: none; border-radius: 0; background: transparent;
-      padding: 8px 4px 14px; font-size: 10.5px; line-height: 1.2; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 8px 4px 14px; font-size: 10.5px; line-height: 1.25; color: var(--muted);
     }
-    .bottom-nav button svg { width: 17px; height: 17px; }
     .bottom-nav button.active {
       color: var(--teal); background: #e6f4f7; border-top: 3px solid var(--teal);
     }
@@ -178,13 +181,13 @@
 
   <div class="card topbar">
     <div class="brand-lockup">
-      <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
         <rect width="40" height="40" rx="10" fill="#0b5d6b"/>
-        <path d="M11 30V10h10.5c4 0 6.5 2.1 6.5 5.6 0 2.7-1.5 4.5-3.9 5.2L29 30h-5.3l-4.2-8.4h-3.4V30H11zm5.1-12.1h5c1.6 0 2.5-.8 2.5-2.1 0-1.3-.9-2.1-2.5-2.1h-5v4.2z" fill="#f4d27a"/>
+        <path d="M11 30V10h10.5c4 0 6.5 2.1 6.5 5.6 0 2.7-1.5 4.5-3.9 5.2L29 30h-5.3l-4.2-8.4h-3.4V30H11zm5.1-12.1h5c1.6 0 2.5-.8 2.5-2.1 0-1.3-.9-2.1-2.5-2.1h-5v4.2z" fill="#f7dc88"/>
       </svg>
       <div>
-        <div class="brand-title">Reviewora × GlobalLink</div>
-        <div class="muted">German Hotel Review Portal • Levels 1–20</div>
+        <div class="brand-title">🏨 Reviewora × GlobalLink</div>
+        <div class="muted">German Hotel Review Portal • Levels 1–20 • PKR</div>
       </div>
     </div>
     <div class="btn-row">
@@ -194,10 +197,10 @@
     </div>
   </div>
 
-  <!-- 1st Page: Auth Gate -->
+  <!-- Auth -->
   <div id="pageAuth" class="card">
     <div class="topbar" style="margin-bottom:12px;">
-      <h2 style="margin:0;">Login / Register</h2>
+      <h2 style="margin:0;">🔐 Login / Register</h2>
       <div class="btn-row">
         <button id="tabLogin" class="btn-teal btn-sm" onclick="setAuthTab('login')">Login</button>
         <button id="tabRegister" class="btn-soft btn-sm" onclick="setAuthTab('register')">Register</button>
@@ -228,63 +231,64 @@
     </div>
   </div>
 
-  <!-- Customer App -->
+  <!-- User App -->
   <div id="pageUser" class="hidden">
     <section id="secAccount" class="card">
-      <h3 class="sec-title">1. Account Details</h3>
+      <h3 style="margin-top:0;">👤 1. Account Details</h3>
       <div id="userInfo" class="muted" style="margin-bottom:10px;"></div>
       <div class="grid-3">
-        <div class="stat"><span class="muted">Account Balance</span><strong id="sBal">€0</strong></div>
-        <div class="stat"><span class="muted">Daily Profit</span><strong id="sProf">€0</strong></div>
-        <div class="stat"><span class="muted">Negative Amount</span><strong id="sNeg">€0</strong></div>
+        <div class="stat"><span class="muted">Account Balance</span><strong id="sBal">PKR 0</strong></div>
+        <div class="stat"><span class="muted">Daily Profit</span><strong id="sProf">PKR 0</strong></div>
+        <div class="stat"><span class="muted">Negative Amount</span><strong id="sNeg">PKR 0</strong></div>
         <div class="stat"><span class="muted">Demo Task Order</span><strong id="sDemo">0 / 6</strong></div>
-        <div class="stat"><span class="muted">Demo Task Balance</span><strong id="sDemoAmt">€0</strong></div>
-        <div class="stat"><span class="muted">Base Profit %</span><strong id="sPct">20%</strong></div>
+        <div class="stat"><span class="muted">Demo Task Balance</span><strong id="sDemoAmt">PKR 0</strong></div>
+        <div class="stat"><span class="muted">Spin Bonus Total</span><strong id="sSpin">$0</strong></div>
       </div>
     </section>
 
     <section id="secTasks" class="card hidden">
-      <h3 class="sec-title">2. Task Details (Demo + Levels 1–20, 6 German Hotels/Level)</h3>
+      <h3 style="margin-top:0;">🏨 2. Task Details (Demo + Levels 1–20, 6 German Hotels/Level)</h3>
       <div id="levelBar" class="level-bar"></div>
       <div id="levelLockOrChart"></div>
+      <div id="spinSection"></div>
       <div id="hotelsBox"></div>
     </section>
 
     <section id="secHistory" class="card hidden">
-      <h3 class="sec-title">3. History Transaction</h3>
+      <h3 style="margin-top:0;">📜 3. History Transaction (PKR)</h3>
       <div class="grid-2" style="margin-bottom:10px;">
-        <input id="txAmt" type="number" placeholder="Amount (EUR)" />
+        <input id="txAmt" type="number" placeholder="Amount (PKR)" />
         <select id="txType">
-          <option value="buy_in">Buy In (Deposit)</option>
-          <option value="sale_out">Sale Out (Withdraw)</option>
+          <option value="buy_in">Buy In (Deposit - PKR)</option>
+          <option value="sale_out">Sale Out (Withdraw - PKR)</option>
         </select>
         <button class="btn-teal" onclick="addTx()">Submit Transaction</button>
       </div>
       <table class="hist">
-        <thead><tr><th>Type</th><th>Amount</th><th>Status</th><th>Date / Time</th></tr></thead>
+        <thead><tr><th>Type</th><th>Amount (PKR)</th><th>Status</th><th>Date / Time</th></tr></thead>
         <tbody id="txRows"></tbody>
       </table>
     </section>
 
     <section id="secSupport" class="card hidden">
-      <h3 class="sec-title">4. Customer Service</h3>
+      <h3 style="margin-top:0;">💬 4. Customer Service</h3>
       <div class="btn-row" style="margin-bottom:10px;">
-        <button class="btn-soft btn-sm" onclick="autoMsg('About us')">About us</button>
-        <button class="btn-soft btn-sm" onclick="autoMsg('Recharge problem')">Recharge problem</button>
-        <button class="btn-soft btn-sm" onclick="autoMsg('Withdraw problem')">Withdraw problem</button>
-        <button class="btn-soft btn-sm" onclick="autoMsg('Order problem')">Order problem</button>
-        <button class="btn-soft btn-sm" onclick="autoMsg('I want deposit')">I want deposit</button>
+        <button class="btn-soft btn-sm" onclick="autoMsg('Tell me more about Reviewora × Global Link and how hotel reviews work.')">About Reviewora × Global Link</button>
+        <button class="btn-soft btn-sm" onclick="autoMsg('I am facing a recharge problem with my PKR deposit.')">Recharge problem</button>
+        <button class="btn-soft btn-sm" onclick="autoMsg('I need help with my withdrawal request in PKR.')">Withdraw problem</button>
+        <button class="btn-soft btn-sm" onclick="autoMsg('I have an issue with my current hotel review order.')">Order problem</button>
+        <button class="btn-soft btn-sm" onclick="autoMsg('I want to deposit funds into my account to unlock the next level.')">I want to deposit</button>
       </div>
       <div id="chatBox"></div>
       <div class="btn-row" style="margin-top:8px;">
-        <input id="chatTxt" style="flex:1;" placeholder="Write a message..." />
+        <input id="chatTxt" style="flex:1;" placeholder="Write a full message..." />
         <button class="btn-teal" onclick="sendMsg()">Send</button>
       </div>
       <div id="supportUrlView" class="muted" style="margin-top:8px;"></div>
     </section>
 
     <section id="secBind" class="card hidden">
-      <h3 class="sec-title">5. Bind Account (Authentic IBAN / Bank Verification)</h3>
+      <h3 style="margin-top:0;">🏦 5. Bind Account (Authentic IBAN / Bank Verification)</h3>
       <div class="grid-2">
         <input id="bName" placeholder="Account Holder Name" />
         <select id="bMethod" onchange="onMethodChange()">
@@ -320,24 +324,24 @@
     </section>
 
     <section id="secWithdraw" class="card hidden">
-      <h3 class="sec-title">6. Withdraw Amount (Min €50)</h3>
+      <h3 style="margin-top:0;">💸 6. Withdraw Amount (Min PKR 5,000)</h3>
       <div class="grid-2">
-        <input id="wdAmt" type="number" placeholder="Withdraw Amount" />
+        <input id="wdAmt" type="number" placeholder="Withdraw Amount (PKR)" />
         <button class="btn-ok" onclick="withdrawReq()">Withdraw Request</button>
       </div>
     </section>
 
     <nav class="bottom-nav">
-      <button class="active" data-target="secAccount" onclick="showSec('secAccount',this)">Account Details</button>
-      <button data-target="secTasks" onclick="showSec('secTasks',this)">Task Details</button>
-      <button data-target="secHistory" onclick="showSec('secHistory',this)">History TX</button>
-      <button data-target="secSupport" onclick="showSec('secSupport',this)">Support</button>
-      <button data-target="secBind" onclick="showSec('secBind',this)">Bind Account</button>
-      <button data-target="secWithdraw" onclick="showSec('secWithdraw',this)">Withdraw</button>
+      <button class="active" data-target="secAccount" onclick="showSec('secAccount',this)">👤<br/>Account</button>
+      <button data-target="secTasks" onclick="showSec('secTasks',this)">🏨<br/>Tasks</button>
+      <button data-target="secHistory" onclick="showSec('secHistory',this)">📜<br/>History</button>
+      <button data-target="secSupport" onclick="showSec('secSupport',this)">💬<br/>Support</button>
+      <button data-target="secBind" onclick="showSec('secBind',this)">🏦<br/>Bind</button>
+      <button data-target="secWithdraw" onclick="showSec('secWithdraw',this)">💸<br/>Withdraw</button>
     </nav>
   </div>
 
-  <!-- Admin Portal -->
+  <!-- Admin -->
   <div id="pageAdmin" class="hidden">
     <div class="card topbar">
       <div class="btn-row">
@@ -362,48 +366,24 @@
 </div>
 
 <script>
-const STORAGE_KEY = "reviewora_de_1_20_v1";
+const STORAGE_KEY = "reviewora_de_pkr_spin_v1";
 const ADMIN_CODE = "ApnaStrongPass@2026";
 const NUM_LEVELS = Array.from({ length: 20 }, (_, i) => String(i + 1));
 const LEVELS = ["demo", ...NUM_LEVELS];
+const SPIN_LEVELS = ["2", "4", "6", "8", "10", "12", "14", "16", "18", "20"];
+
+const SPIN_POOLS = {
+  early: [2, 4, 6, 8, 25, 17, 3],
+  mid:   [5, 4, 6, 7, 17, 25, 3]
+};
 
 const PORTFOLIO_DATA = {
-  demo: [
-    ["A.", 503, 20],
-    ["B.", 1603, 25],
-    ["C.", 2196, 30],
-    ["D.", 3529, 40]
-  ],
-  "1": [
-    ["A.", 503, 20],
-    ["B.", 1603, 25],
-    ["C.", 2196, 30],
-    ["D.", 3529, 40]
-  ],
-  "2": [
-    ["A.", 1100, 22],
-    ["B.", 1910, 28],
-    ["C.", 2730, 33],
-    ["D.", 4100, 41]
-  ],
-  "3": [
-    ["A.", 1700, 19],
-    ["B.", 3650, 26],
-    ["C.", 7100, 38],
-    ["D.", 13500, 43]
-  ],
-  "4": [
-    ["A.", 7100, 24],
-    ["B.", 11690, 30],
-    ["C.", 16470, 37],
-    ["D.", 22300, 40]
-  ],
-  "5": [
-    ["A.", 14800, 30],
-    ["B.", 23450, 33],
-    ["C.", 44000, 41],
-    ["D.", 49911, 47]
-  ]
+  demo: [["A.", 503, 20], ["B.", 1603, 25], ["C.", 2196, 30], ["D.", 3529, 40]],
+  "1":    [["A.", 503, 20], ["B.", 1603, 25], ["C.", 2196, 30], ["D.", 3529, 40]],
+  "2":    [["A.", 1100, 22], ["B.", 1910, 28], ["C.", 2730, 33], ["D.", 4100, 41]],
+  "3":    [["A.", 1700, 19], ["B.", 3650, 26], ["C.", 7100, 38], ["D.", 13500, 43]],
+  "4":    [["A.", 7100, 24], ["B.", 11690, 30], ["C.", 16470, 37], ["D.", 22300, 40]],
+  "5":    [["A.", 14800, 30], ["B.", 23450, 33], ["C.", 44000, 41], ["D.", 49911, 47]]
 };
 
 (function seedLevels6To20() {
@@ -437,8 +417,8 @@ function buildHotels() {
         level: lvl,
         name: h.name,
         city: h.city,
-        reward: (lvl === "demo" ? 10 : 15) + lIdx * 2,
-        note: `5-star stay review for ${h.name} (${h.city}).`
+        reward: (lvl === "demo" ? 250 : 500) + lIdx * 100,
+        note: ""
       });
     });
   });
@@ -489,13 +469,9 @@ function isValidIBAN(iban) {
 
 function onMethodChange() {
   const m = bMethod.value;
-  if (m.includes("Pakistan") && m.includes("IBAN")) {
-    bAcc.placeholder = "Pakistan IBAN (e.g. PK36HABB0000001234567890)";
-  } else if (m.includes("SEPA")) {
-    bAcc.placeholder = "SEPA IBAN (e.g. DE89370400440532013000)";
-  } else {
-    bAcc.placeholder = "Wallet Number (e.g. 03001234567)";
-  }
+  if (m.includes("Pakistan") && m.includes("IBAN")) bAcc.placeholder = "Pakistan IBAN (e.g. PK36HABB0000001234567890)";
+  else if (m.includes("SEPA")) bAcc.placeholder = "SEPA IBAN (e.g. DE89370400440532013000)";
+  else bAcc.placeholder = "Wallet Number (e.g. 03001234567)";
 }
 
 function setAuthTab(tab) {
@@ -511,10 +487,10 @@ function registerUser() {
   const phone = regPhone.value.trim(), pass = regPass.value, name = regName.value.trim();
   if (!name || !phone || !pass) return alert("Name, mobile number, and password are required.");
   if (pass !== regPass2.value) return alert("Passwords do not match.");
-  if (db.users[phone]) return alert("This number is already registered. Please log in.");
+  if (db.users[phone]) return alert("This number is already registered.");
   db.users[phone] = {
     name, age: regAge.value.trim(), city: regCity.value.trim(), ref: regRef.value.trim(), phone, pass,
-    balance: 0, demoBalance: 0, profit: 0, negative: 0, profitPct: 20,
+    balance: 0, demoBalance: 0, profit: 0, negative: 0, spinUsd: 0, spinsUsed: {},
     unlocked: defaultUnlocked(), reviews: {}, txs: [],
     chat: [{ from: "System", text: "Welcome! Complete the 6-hotel Demo Task first." }],
     bound: null
@@ -528,6 +504,7 @@ function loginUser() {
   const u = db.users[loginPhone.value.trim()];
   if (!u || u.pass !== loginPass.value) return alert("Invalid mobile number or password.");
   u.unlocked = { ...defaultUnlocked(), ...(u.unlocked || {}) };
+  u.spinsUsed = u.spinsUsed || {};
   db.session = { role: "user", phone: u.phone };
   addLog(`Login: ${u.name} (${u.phone})`);
   saveDB(); render();
@@ -542,7 +519,6 @@ function loginAdmin() {
 
 function logout() { db.session = { role: null, phone: null }; saveDB(); render(); }
 function resetLocal() { if (!confirm("Reset all local data?")) return; localStorage.removeItem(STORAGE_KEY); db = freshDB(); render(); }
-
 function curUser() { return db.session.role === "user" ? db.users[db.session.phone] : null; }
 
 function showSec(id, btn) {
@@ -559,25 +535,53 @@ function portfolioChartHtml(level) {
   const rows = PORTFOLIO_DATA[level] || PORTFOLIO_DATA["1"];
   const bodyHtml = rows.map(([lbl, inv, pct]) => {
     const profit = (inv * (pct / 100)).toFixed(2);
-    return `<tr><td>${lbl} ${inv.toLocaleString()}</td><td>${pct}%</td><td class="profit-col">${profit}</td></tr>`;
+    return `<tr><td>${lbl} PKR ${inv.toLocaleString()}</td><td>${pct}%</td><td class="profit-col">PKR ${profit}</td></tr>`;
   }).join("");
 
   return `
     <div class="chart-wrap">
-      <div class="chart-banner">📈 | ${title}</div>
+      <div class="chart-banner">🏆 | ${title}</div>
       <table class="chart-table">
-        <thead><tr><th>Investment</th><th>Profit Percentage</th><th>Profit Amount</th></tr></thead>
+        <thead><tr><th>Investment (PKR)</th><th>Profit Percentage</th><th>Profit Amount (PKR)</th></tr></thead>
         <tbody>${bodyHtml}</tbody>
       </table>
-      <div class="chart-foot">
-        <svg width="18" height="18" viewBox="0 0 40 40" fill="none">
-          <rect width="40" height="40" rx="8" fill="#0b5d6b"/>
-          <path d="M11 30V10h10.5c4 0 6.5 2.1 6.5 5.6 0 2.7-1.5 4.5-3.9 5.2L29 30h-5.3l-4.2-8.4h-3.4V30H11z" fill="#f4d27a"/>
-        </svg>
-        Reviewora × Global Link
-      </div>
+      <div class="chart-foot">🏨 Reviewora × Global Link — Authentic Golden Portfolio</div>
     </div>
   `;
+}
+
+function spinSectionHtml(u, lvl) {
+  if (!SPIN_LEVELS.includes(lvl)) return "";
+  const pool = Number(lvl) <= 4 ? SPIN_POOLS.early : SPIN_POOLS.mid;
+  const used = u.spinsUsed?.[lvl];
+  const eligible = Number(u.balance || 0) >= 10000;
+
+  return `
+    <div class="spin-box">
+      <div class="hotel-head">
+        <strong>🎡 Level ${lvl} Spin Wheel Reward</strong>
+        <span class="badge ${used ? "b-open" : eligible ? "b-open" : "b-lock"}">${used ? `Won $${used}` : eligible ? "Ready to Spin" : "Min Balance: PKR 10,000"}</span>
+      </div>
+      <div class="muted" style="margin-top:4px;">Requirement: Your account balance must be at least <strong>PKR 10,000</strong>.</div>
+      <div class="wheel-strip">${pool.map(v => `<span class="wheel-chip">$${v}</span>`).join("")}</div>
+      <button class="btn-gold btn-sm" ${used || !eligible ? "disabled" : ""} onclick="spinReward('${lvl}')">
+        ${used ? `Spin Completed ($${used})` : "🎡 Spin Now"}
+      </button>
+    </div>
+  `;
+}
+
+function spinReward(lvl) {
+  const u = curUser(); if (!u) return;
+  if (Number(u.balance || 0) < 10000) return alert("Your account balance must be PKR 10,000 or more to spin.");
+  if (u.spinsUsed?.[lvl]) return alert("You already used the spin for this level.");
+  const pool = Number(lvl) <= 4 ? SPIN_POOLS.early : SPIN_POOLS.mid;
+  const won = pool[Math.floor(Math.random() * pool.length)];
+  u.spinsUsed = { ...(u.spinsUsed || {}), [lvl]: won };
+  u.spinUsd = (u.spinUsd || 0) + won;
+  addLog(`Spin win by ${u.name} at Level ${lvl}: $${won}`);
+  saveDB(); renderUser();
+  alert(`🎉 Congratulations! You won $${won} on Level ${lvl}!`);
 }
 
 function setStar(hid, n) {
@@ -590,9 +594,10 @@ function setStar(hid, n) {
 function submitRev(hid) {
   const u = curUser(); const h = db.hotels.find(x => x.id === hid);
   if (!u || !h || !u.unlocked[h.level]) return;
-  const note = (document.getElementById("note_" + hid)?.value || h.note).trim();
   const prev = u.reviews[hid] || {};
-  const stars = prev.stars || 5;
+  const stars = prev.stars || 0;
+  if (stars < 1) return alert("Please select 1 to 5 stars before submitting.");
+  const note = (document.getElementById("note_" + hid)?.value || "").trim();
   u.reviews[hid] = { stars, note, submitted: true, at: new Date().toLocaleString() };
   if (!prev.submitted) {
     u.profit += h.reward;
@@ -607,7 +612,7 @@ function addTx() {
   const u = curUser(); const amt = Number(txAmt.value || 0);
   if (!u || amt <= 0) return;
   u.txs.unshift({ id: Date.now(), type: txType.value, amt, status: "Pending", at: new Date().toLocaleString() });
-  txAmt.value = ""; addLog(`TX ${txType.value} €${amt} by ${u.name}`); saveDB(); renderHistory();
+  txAmt.value = ""; addLog(`TX ${txType.value} PKR ${amt} by ${u.name}`); saveDB(); renderHistory();
 }
 
 function autoMsg(t) { chatTxt.value = t; sendMsg(); }
@@ -627,7 +632,6 @@ function bindAcc() {
   const dist = bDist.value.trim();
 
   if (!holder || !acc) return alert("Please enter account holder name and IBAN/number.");
-
   if (method.includes("IBAN")) {
     if (!isValidIBAN(acc)) return alert("Invalid IBAN checksum. Please enter an authentic IBAN.");
     if (method.includes("Pakistan") && !acc.startsWith("PK")) return alert("Pakistani Bank IBAN must start with PK.");
@@ -644,11 +648,11 @@ function bindAcc() {
 function withdrawReq() {
   const u = curUser(); const amt = Number(wdAmt.value || 0);
   if (!u || !u.bound?.verified) return alert("Please bind a verified account first.");
-  if (amt < 50) return alert("Minimum withdrawal is €50.");
-  if (amt > u.balance) return alert("Insufficient balance.");
+  if (amt < 5000) return alert("Minimum withdrawal is PKR 5,000.");
+  if (amt > u.balance) return alert("Insufficient PKR balance.");
   u.balance -= amt;
   u.txs.unshift({ id: Date.now(), type: "withdraw", amt, status: "Pending", at: new Date().toLocaleString() });
-  wdAmt.value = ""; addLog(`Withdraw €${amt} by ${u.name}`); saveDB(); renderUser();
+  wdAmt.value = ""; addLog(`Withdraw PKR ${amt} by ${u.name}`); saveDB(); renderUser();
 }
 
 function setAdminTab(tab) {
@@ -679,15 +683,14 @@ function saveUserEdit(phone) {
   u.demoBalance = Number(document.getElementById("ed_" + phone).value || 0);
   u.profit = Number(document.getElementById("ep_" + phone).value || 0);
   u.negative = Number(document.getElementById("en_" + phone).value || 0);
-  u.profitPct = Number(document.getElementById("epct_" + phone).value || 20);
-  addLog(`Admin updated individual figures for ${u.name}`); saveDB(); renderAdmin();
+  addLog(`Admin updated individual PKR figures for ${u.name}`); saveDB(); renderAdmin();
 }
 
 function approveTx(phone, id) {
   const u = db.users[phone]; const tx = u?.txs.find(x => x.id === id); if (!tx) return;
   tx.status = "Approved";
   if (tx.type === "buy_in") u.balance += tx.amt;
-  addLog(`Approved ${tx.type} €${tx.amt} for ${u.name}`); saveDB(); renderAdmin();
+  addLog(`Approved ${tx.type} PKR ${tx.amt} for ${u.name}`); saveDB(); renderAdmin();
 }
 
 function render() {
@@ -705,10 +708,13 @@ function render() {
 function renderUser() {
   const u = curUser(); if (!u) return;
   userInfo.textContent = `${u.name} • ${u.phone} • ${u.city || "-"}`;
-  sBal.textContent = `€${u.balance}`; sProf.textContent = `€${u.profit}`; sNeg.textContent = `€${u.negative}`;
+  sBal.textContent = `PKR ${Number(u.balance || 0).toLocaleString()}`;
+  sProf.textContent = `PKR ${Number(u.profit || 0).toLocaleString()}`;
+  sNeg.textContent = `PKR ${Number(u.negative || 0).toLocaleString()}`;
   const demoHotels = db.hotels.filter(h => h.level === "demo");
   sDemo.textContent = `${demoHotels.filter(h => u.reviews[h.id]?.submitted).length} / ${demoHotels.length}`;
-  sDemoAmt.textContent = `€${u.demoBalance}`; sPct.textContent = `${u.profitPct || 20}%`;
+  sDemoAmt.textContent = `PKR ${Number(u.demoBalance || 0).toLocaleString()}`;
+  sSpin.textContent = `$${u.spinUsd || 0}`;
   renderTasks(); renderHistory(); renderSupport(); renderBind();
 }
 
@@ -718,33 +724,36 @@ function renderTasks() {
   levelBar.innerHTML = LEVELS.map(l => {
     const open = !!u.unlocked?.[l];
     const active = db.activeLevel === l;
-    return `<button class="btn-sm ${active ? "btn-teal" : "btn-soft"}" onclick="db.activeLevel='${l}';renderTasks();">${l === "demo" ? "Demo" : "L-" + l} (${open ? "Open" : "Lock"})</button>`;
+    const spinTag = SPIN_LEVELS.includes(l) ? " 🎡" : "";
+    return `<button class="btn-sm ${active ? "btn-teal" : "btn-soft"}" onclick="db.activeLevel='${l}';renderTasks();">${l === "demo" ? "Demo" : "L-" + l}${spinTag} (${open ? "Open" : "Lock"})</button>`;
   }).join("");
   const lvl = db.activeLevel;
   const open = !!u.unlocked?.[lvl];
   if (!open) {
     levelLockOrChart.innerHTML = `<div class="lock-line">Level ${lvl} is locked. Ask Admin to unlock.</div>`;
+    spinSection.innerHTML = "";
     hotelsBox.innerHTML = "";
     return;
   }
   levelLockOrChart.innerHTML = portfolioChartHtml(lvl);
+  spinSection.innerHTML = spinSectionHtml(u, lvl);
   const list = db.hotels.filter(h => h.level === lvl);
   hotelsBox.innerHTML = list.map(h => {
-    const r = u.reviews[h.id] || { stars: 5, note: h.note, submitted: false };
+    const r = u.reviews[h.id] || { stars: 0, note: "", submitted: false };
     return `<div class="hotel">
-      <div class="hotel-head"><strong>${h.name} <span class="muted">(${h.city})</span></strong><span class="badge ${r.submitted ? "b-open" : "b-lock"}">${r.submitted ? "Rated" : "Pending"}</span></div>
+      <div class="hotel-head"><strong>🏨 ${h.name} <span class="muted">(${h.city})</span></strong><span class="badge ${r.submitted ? "b-open" : "b-lock"}">${r.submitted ? `Rated ${r.stars}★` : "Unrated"}</span></div>
       <div class="hotel-head" style="margin-top:8px;">
         <div class="stars">${[1,2,3,4,5].map(n => `<button class="${n <= (r.stars||0) ? "on" : ""}" onclick="setStar('${h.id}',${n})">★</button>`).join("")}</div>
         <button class="btn-teal btn-sm" onclick="submitRev('${h.id}')">Submit Review</button>
       </div>
-      <textarea id="note_${h.id}" style="margin-top:8px;">${r.note || ""}</textarea>
+      <textarea id="note_${h.id}" style="margin-top:8px;" placeholder="Write your review for ${h.name}...">${r.note || ""}</textarea>
     </div>`;
   }).join("");
 }
 
 function renderHistory() {
   const u = curUser(); if (!u) return;
-  txRows.innerHTML = u.txs.map(t => `<tr><td>${t.type}</td><td>€${t.amt}</td><td>${t.status}</td><td>${t.at}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">No transactions yet.</td></tr>`;
+  txRows.innerHTML = u.txs.map(t => `<tr><td>${t.type}</td><td>PKR ${Number(t.amt).toLocaleString()}</td><td>${t.status}</td><td>${t.at}</td></tr>`).join("") || `<tr><td colspan="4" class="muted">No transactions yet.</td></tr>`;
 }
 
 function renderSupport() {
@@ -764,8 +773,8 @@ function renderAdmin() {
   const users = Object.values(db.users);
 
   admPageReg.innerHTML = `<h3 style="margin-top:0;">Registered Customers (${users.length})</h3>` + (
-    users.length ? `<table class="hist"><thead><tr><th>Name</th><th>Phone</th><th>Age</th><th>City</th><th>Ref</th><th>Balance</th><th>Profit</th><th>Negative</th></tr></thead><tbody>` +
-    users.map(u => `<tr><td>${u.name}</td><td>${u.phone}</td><td>${u.age||"-"}</td><td>${u.city||"-"}</td><td>${u.ref||"-"}</td><td>€${u.balance}</td><td>€${u.profit}</td><td>€${u.negative}</td></tr>`).join("") +
+    users.length ? `<table class="hist"><thead><tr><th>Name</th><th>Phone</th><th>Balance</th><th>Profit</th><th>Negative</th><th>Spin USD</th></tr></thead><tbody>` +
+    users.map(u => `<tr><td>${u.name}</td><td>${u.phone}</td><td>PKR ${u.balance}</td><td>PKR ${u.profit}</td><td>PKR ${u.negative}</td><td>$${u.spinUsd || 0}</td></tr>`).join("") +
     `</tbody></table>` : `<div class="muted">No customers registered yet.</div>`
   );
 
@@ -774,7 +783,7 @@ function renderAdmin() {
     Object.entries(u.reviews || {}).forEach(([hid, r]) => {
       if (r.submitted) {
         const h = db.hotels.find(x => x.id === hid);
-        rows.push(`<tr><td>${u.name} (${u.phone})</td><td>${h?.name || hid}</td><td>L-${h?.level || "-"}</td><td>${r.stars}★</td><td>${r.note}</td><td>${r.at}</td></tr>`);
+        rows.push(`<tr><td>${u.name} (${u.phone})</td><td>${h?.name || hid}</td><td>L-${h?.level || "-"}</td><td>${r.stars}★</td><td>${r.note || "-"}</td><td>${r.at}</td></tr>`);
       }
     });
   });
@@ -787,26 +796,25 @@ function renderAdmin() {
   admPageSupport.innerHTML = `<h3 style="margin-top:0;">Customer Service Messages (${msgCount}) & Deposits</h3>` + (
     users.map(u => {
       const msgs = (u.chat || []).filter(m => m.from === u.name).map(m => `<div class="msg"><strong>${u.name}:</strong> ${m.text}</div>`).join("");
-      const txs = (u.txs || []).map(t => `<div class="msg hotel-head"><span>${t.type} €${t.amt} (${t.status}) — ${t.at}</span>${t.status === "Pending" ? `<button class="btn-ok btn-sm" onclick="approveTx('${u.phone}',${t.id})">Approve</button>` : ""}</div>`).join("");
+      const txs = (u.txs || []).map(t => `<div class="msg hotel-head"><span>${t.type} PKR ${t.amt} (${t.status}) — ${t.at}</span>${t.status === "Pending" ? `<button class="btn-ok btn-sm" onclick="approveTx('${u.phone}',${t.id})">Approve</button>` : ""}</div>`).join("");
       return `<div class="hotel"><strong>${u.name} (${u.phone})</strong><div style="margin-top:6px;">${msgs || '<span class="muted">No support messages.</span>'}</div><div style="margin-top:6px;">${txs || '<span class="muted">No deposits/withdrawals.</span>'}</div></div>`;
     }).join("") || `<div class="muted">No data yet.</div>`
   );
 
-  admPageEdit.innerHTML = `<h3 style="margin-top:0;">Individual Customer Balances, Profit % & Lock Controls (Levels 1–20)</h3>` + (
+  admPageEdit.innerHTML = `<h3 style="margin-top:0;">Individual Customer Balances (PKR) & Lock Controls (Levels 1–20)</h3>` + (
     users.map(u => `
       <div class="hotel">
-        <div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Demo Bal: €${u.demoBalance} • Bal: €${u.balance} • Profit: €${u.profit} • Neg: €${u.negative}</span></div>
+        <div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Demo: PKR ${u.demoBalance} • Bal: PKR ${u.balance} • Profit: PKR ${u.profit} • Neg: PKR ${u.negative}</span></div>
         <div class="grid-5" style="margin-top:8px;">
-          <input id="eb_${u.phone}" type="number" value="${u.balance}" placeholder="Account Balance" />
-          <input id="ed_${u.phone}" type="number" value="${u.demoBalance}" placeholder="Demo Balance" />
-          <input id="ep_${u.phone}" type="number" value="${u.profit}" placeholder="Profit" />
-          <input id="en_${u.phone}" type="number" value="${u.negative}" placeholder="Negative" />
-          <input id="epct_${u.phone}" type="number" value="${u.profitPct || 20}" placeholder="Profit %" />
+          <input id="eb_${u.phone}" type="number" value="${u.balance}" placeholder="Account Balance (PKR)" />
+          <input id="ed_${u.phone}" type="number" value="${u.demoBalance}" placeholder="Demo Balance (PKR)" />
+          <input id="ep_${u.phone}" type="number" value="${u.profit}" placeholder="Profit (PKR)" />
+          <input id="en_${u.phone}" type="number" value="${u.negative}" placeholder="Negative (PKR)" />
+          <button class="btn-teal btn-sm" onclick="saveUserEdit('${u.phone}')">Save PKR</button>
         </div>
         <div class="level-bar" style="margin-top:8px;">
           ${LEVELS.map(l => `<button class="btn-sm ${u.unlocked?.[l] ? "btn-ok" : "btn-soft"}" onclick="toggleLvl('${u.phone}','${l}')">L-${l}: ${u.unlocked?.[l] ? "Open" : "Lock"}</button>`).join("")}
         </div>
-        <button class="btn-teal btn-sm" onclick="saveUserEdit('${u.phone}')">Save Customer Settings</button>
       </div>
     `).join("") || `<div class="muted">No customers registered yet.</div>`
   );
