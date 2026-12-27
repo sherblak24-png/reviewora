@@ -6,91 +6,181 @@
   <title>🏨 Reviewora × GlobalLink — German Hotel Review Portal (PKR)</title>
   <style>
     :root {
-      --bg: #eef2f7; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --line: #dbe3ee;
-      --teal: #0b5d6b; --gold1: #a87414; --gold2: #f7dc88; --ok: #15803d; --ok-bg: #dcfce7;
-      --warn: #b91c1c; --warn-bg: #fee2e2; --pend: #b45309; --pend-bg: #fef3c7;
+      --bg1: #0b1f2a;
+      --bg2: #123c4a;
+      --accent: #0ea5a4;
+      --accent2: #f59e0b;
+      --gold1: #b47b14;
+      --gold2: #fde68a;
+      --card: rgba(255, 255, 255, 0.96);
+      --ink: #0f172a;
+      --muted: #52637a;
+      --line: #dbe6f0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b91c1c;
+      --warn-bg: #fee2e2;
+      --pend: #b45309;
+      --pend-bg: #fef3c7;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); padding-bottom: 124px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 124px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.24), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(14, 165, 164, 0.28), transparent 40%),
+        linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 48%, #e8eef5 48.2%, #f4f7fb 100%);
+    }
     .wrap { max-width: 1120px; margin: 16px auto; padding: 0 12px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15,23,42,.05); }
-    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand-lockup { display: flex; align-items: center; gap: 10px; }
-    .brand-title { font-size: 20px; font-weight: 800; color: var(--teal); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 34px rgba(11, 31, 42, 0.12);
+    }
+    .hero-card {
+      background: linear-gradient(125deg, #08202b 0%, #0e4c5c 55%, #166a73 100%);
+      color: #fff;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+    .hero-card .muted { color: #d5e8ee; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 21px; font-weight: 900; letter-spacing: .2px; color: #fff; }
     .muted { color: var(--muted); font-size: 13px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button, input, select, textarea { font: inherit; border-radius: 10px; border: 1px solid #cbd5e1; padding: 10px 12px; background: #fff; color: var(--ink); }
+    button, input, select, textarea {
+      font: inherit;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      padding: 11px 13px;
+      background: #fff;
+      color: var(--ink);
+      transition: .18s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.18);
+    }
     textarea { width: 100%; min-height: 64px; resize: vertical; }
-    button { cursor: pointer; font-weight: 700; }
-    button:disabled { opacity: .6; cursor: not-allowed; }
-    .btn-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
-    .btn-soft { background: #f8fafc; color: var(--ink); }
-    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
-    .btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    button { cursor: pointer; font-weight: 800; }
+    button:hover { transform: translateY(-1px); }
+    button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .btn-teal { background: linear-gradient(135deg, #0b5d6b, #0f766e); color: #fff; border-color: #0b5d6b; }
+    .btn-gold { background: linear-gradient(90deg, var(--gold1), var(--gold2), var(--gold1)); color: #1f1604; border-color: #c6922a; }
+    .btn-soft { background: #f1f5f9; color: var(--ink); }
+    .btn-ok { background: linear-gradient(135deg, #15803d, #16a34a); color: #fff; border-color: #15803d; }
+    .btn-warn { background: linear-gradient(135deg, #b91c1c, #dc2626); color: #fff; border-color: #b91c1c; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; }
+    .badge { padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .b-lock { background: var(--warn-bg); color: var(--warn); }
     .b-open { background: var(--ok-bg); color: var(--ok); }
     .b-pend { background: var(--pend-bg); color: var(--pend); }
     .hidden { display: none !important; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 11px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 11px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 11px; }
     .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-items: end; }
     .field-lbl { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
     .lbl-ok { color: var(--ok); }
     .lbl-neg { color: var(--warn); }
     .inp-ok { border-color: #16a34a; background: #f0fdf4; color: #14532d; font-weight: 700; }
     .inp-neg { border-color: #dc2626; background: #fef2f2; color: #991b1b; font-weight: 700; }
-    .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
-    .stat strong { display: block; font-size: 18px; margin-top: 4px; color: var(--teal); }
+    .stat {
+      background: linear-gradient(180deg, #ffffff, #f3f8fc);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .stat strong { display: block; font-size: 19px; margin-top: 4px; color: #0b5d6b; }
     .notice-banner { border: 1.5px solid #dc2626; background: #fff1f2; color: #991b1b; border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-weight: 700; }
-    .info-banner { border: 1.5px solid #0e7c8f; background: #ecfeff; color: #155e75; border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-weight: 700; }
-    .hotel { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
+    .info-banner {
+      border: 1.5px solid #0e7c8f;
+      background: linear-gradient(90deg, #ecfeff, #fefce8);
+      color: #134e4a;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+    .feature-strip {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .feature-pill {
+      background: linear-gradient(145deg, #f8fafc, #eef6ff);
+      border: 1px solid #cfe0f5;
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .feature-pill .f-ico { font-size: 20px; display: block; margin-bottom: 4px; }
+    .feature-pill strong { display: block; font-size: 14px; color: #0b5d6b; }
+    .feature-pill span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .hotel { border: 1px solid var(--line); border-radius: 14px; padding: 13px; margin-bottom: 10px; background: #fff; }
     .hotel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .msg { background: #f1f5f9; border-radius: 10px; padding: 9px 12px; margin-bottom: 7px; font-size: 13px; }
-    .proof-img { max-width: 240px; max-height: 160px; border-radius: 10px; border: 1px solid var(--line); display: block; margin-top: 8px; }
+    .msg { background: #f1f5f9; border-radius: 11px; padding: 9px 12px; margin-bottom: 7px; font-size: 13px; }
+    .proof-img { max-width: 240px; max-height: 160px; border-radius: 12px; border: 1px solid var(--line); display: block; margin-top: 8px; }
     table.hist { width: 100%; border-collapse: collapse; font-size: 13px; }
-    table.hist th, table.hist td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(6, 1fr); z-index: 50; }
+    table.hist th, table.hist td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: left; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(6, 1fr); z-index: 50;
+    }
     .bottom-nav button { border: none; border-radius: 0; background: transparent; padding: 8px 4px 14px; font-size: 10.5px; color: var(--muted); }
-    .bottom-nav button.active { color: var(--teal); background: #e6f4f7; border-top: 3px solid var(--teal); }
+    .bottom-nav button.active { color: #0b5d6b; background: #e6f4f7; border-top: 3px solid #0b5d6b; }
   </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="card topbar">
+  <div class="card hero-card topbar">
     <div class="brand-lockup">
-      <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
-        <rect width="40" height="40" rx="10" fill="#0b5d6b"/>
-        <path d="M11 30V10h10.5c4 0 6.5 2.1 6.5 5.6 0 2.7-1.5 4.5-3.9 5.2L29 30h-5.3l-4.2-8.4h-3.4V30H11zm5.1-12.1h5c1.6 0 2.5-.8 2.5-2.1 0-1.3-.9-2.1-2.5-2.1h-5v4.2z" fill="#f7dc88"/>
+      <svg width="42" height="42" viewBox="0 0 40 40" fill="none">
+        <rect width="40" height="40" rx="12" fill="#f59e0b"/>
+        <path d="M11 30V10h10.5c4 0 6.5 2.1 6.5 5.6 0 2.7-1.5 4.5-3.9 5.2L29 30h-5.3l-4.2-8.4h-3.4V30H11zm5.1-12.1h5c1.6 0 2.5-.8 2.5-2.1 0-1.3-.9-2.1-2.5-2.1h-5v4.2z" fill="#08202b"/>
       </svg>
       <div>
         <div class="brand-title">🏨 Reviewora × GlobalLink</div>
-        <div class="muted">German Hotel Review Portal • Levels 1–20 • PKR</div>
+        <div class="muted">Authentic German Hotel Reviews • Verified PKR Payouts • Levels 1–20</div>
       </div>
     </div>
     <div class="btn-row">
       <span id="badgeSession" class="badge b-lock">Logged Out</span>
       <span id="badgeCloud" class="badge b-pend">Cloud: Checking</span>
       <button id="btnLogout" class="btn-soft btn-sm hidden" onclick="logout()">Logout</button>
-      <button class="btn-soft btn-sm" onclick="resetLocal()">Reset Local</button>
+      <button class="btn-gold btn-sm" onclick="resetLocal()">Reset Local</button>
     </div>
   </div>
 
   <div id="pageAuth" class="card">
-    <div class="topbar" style="margin-bottom:12px;">
-      <h2 id="authHeading" style="margin:0;">🔐 Login / Register</h2>
+    <div class="topbar" style="margin-bottom:14px;">
+      <div>
+        <h2 id="authHeading" style="margin:0; color:#0b5d6b;">🔐 Login / Register</h2>
+        <div class="muted">Sign in to start hotel review tasks and track PKR rewards.</div>
+      </div>
       <div class="btn-row">
         <button id="tabLogin" class="btn-teal btn-sm" onclick="setAuthTab('login')">Login</button>
         <button id="tabRegister" class="btn-soft btn-sm" onclick="setAuthTab('register')">Register</button>
         <button id="tabAdmin" class="btn-soft btn-sm" onclick="setAuthTab('admin')">Admin</button>
       </div>
     </div>
+
     <div id="formLogin" class="grid-2">
       <input id="loginPhone" placeholder="Mobile Number (e.g. 03001234567)" />
       <input id="loginPass" type="password" placeholder="Password" />
-      <button class="btn-teal" onclick="loginUser()">Login</button>
+      <button class="btn-teal" onclick="loginUser()">Login to Portal</button>
     </div>
+
     <div id="formRegister" class="grid-2 hidden">
       <input id="regName" placeholder="Full Name" />
       <input id="regAge" type="number" placeholder="Age" />
@@ -99,11 +189,37 @@
       <input id="regPhone" placeholder="Mobile Number" />
       <input id="regPass" type="password" placeholder="Choose Password" />
       <input id="regPass2" type="password" placeholder="Confirm Password" />
-      <button class="btn-teal" onclick="registerUser()">Register & Open</button>
+      <button class="btn-gold" onclick="registerUser()">Register & Open</button>
     </div>
+
     <div id="formAdmin" class="grid-2 hidden">
       <input id="adminPass" type="password" placeholder="Admin Password" />
       <button class="btn-teal" onclick="loginAdmin()">Admin Login</button>
+    </div>
+
+    <div class="feature-strip">
+      <div class="grid-4">
+        <div class="feature-pill">
+          <span class="f-ico">📸</span>
+          <strong>Upload Photos</strong>
+          <span>Upload hotel room, lobby &amp; view photos for verification.</span>
+        </div>
+        <div class="feature-pill">
+          <span class="f-ico">⭐</span>
+          <strong>Rate &amp; Score</strong>
+          <span>Rate cleanliness, comfort, service &amp; value with clarity.</span>
+        </div>
+        <div class="feature-pill">
+          <span class="f-ico">✍️</span>
+          <strong>Write Reviews</strong>
+          <span>Publish helpful German hospitality &amp; stay summaries.</span>
+        </div>
+        <div class="feature-pill">
+          <span class="f-ico">💰</span>
+          <strong>Earn Money</strong>
+          <span>Collect PKR rewards via Easypaisa, JazzCash &amp; SadaPay.</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -122,8 +238,8 @@
     </section>
 
     <section id="secTasks" class="card hidden">
-      <h3 style="margin-top:0;">🏨 2. Task Details (Free Demo + Levels 1–20)</h3>
-      <div class="muted">Task queue ready. Complete reviews and submit proof for verification.</div>
+      <h3 style="margin-top:0;">🏨 2. Task Details (Upload Photos • Rate • Review • Earn)</h3>
+      <div class="muted">Complete hotel review tasks with photos and ratings to earn verified PKR rewards.</div>
     </section>
 
     <section id="secHistory" class="card hidden">
@@ -132,7 +248,7 @@
         <strong>Method:</strong> <span id="settleMethod">Easypaisa / IBAN</span><br/>
         <strong>Account Holder Name:</strong> <span id="settleName">Admin Settlement</span><br/>
         <strong>IBAN:</strong> <span id="settleIban">PK00XXXX0000000000000000</span><br/>
-        <span class="muted">Personal phone number is hidden. Send transfer, then upload TID & screenshot for manual admin verification.</span>
+        <span class="muted">Personal phone number is hidden. Send transfer, then upload TID &amp; screenshot for manual admin verification.</span>
       </div>
       <div class="grid-2" style="margin-bottom:10px;">
         <input id="txAmt" type="number" placeholder="Deposit Amount (PKR, e.g. 1000 or 10000)" />
@@ -222,7 +338,7 @@ const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE"; // Never put secret
 const ADMIN_SETTLEMENT = {
   accountHolderName: "Admin Settlement",
   method: "Easypaisa / IBAN",
-  iban: "PK00XXXX0000000000000000" // Apna IBAN yahan dalein
+  iban: "PK00XXXX0000000000000000"
 };
 const ALLOWED_WALLETS = ["Easypaisa", "JazzCash", "SadaPay"];
 const STORAGE_KEY = "reviewora_easypaisa_iban_v1";
@@ -246,7 +362,6 @@ function setCloudBadge(text, cls) {
   badgeCloud.textContent = text;
   badgeCloud.className = "badge " + cls;
 }
-
 function readFileAsDataUrl(input) {
   return new Promise(resolve => {
     const file = input?.files?.[0];
@@ -267,62 +382,36 @@ async function syncCustomerToCloud(u) {
   const passHash = u.passHash || (u.pass ? await sha256(u.pass) : null);
   u.passHash = passHash;
   const { error } = await sb.from("customers").upsert({
-    phone: u.phone,
-    full_name: u.name,
-    city: u.city || "",
-    age: Number(u.age || 0) || null,
-    referral_code: u.ref || null,
-    password_hash: passHash,
-    balance_pkr: Number(u.balance || 0),
-    profit_pkr: Number(u.profit || 0),
-    negative_pkr: Number(u.negative || 0),
-    demo_balance: Number(u.demoBalance || 0),
-    admin_collected_pkr: Number(db.adminCollectedTotal || 0)
+    phone: u.phone, full_name: u.name, city: u.city || "", age: Number(u.age || 0) || null,
+    referral_code: u.ref || null, password_hash: passHash, balance_pkr: Number(u.balance || 0),
+    profit_pkr: Number(u.profit || 0), negative_pkr: Number(u.negative || 0),
+    demo_balance: Number(u.demoBalance || 0), admin_collected_pkr: Number(db.adminCollectedTotal || 0)
   }, { onConflict: "phone" });
-  if (error) { setCloudBadge("Cloud: RLS/Error", "b-lock"); console.warn(error.message); }
-  else setCloudBadge("Cloud: Connected", "b-open");
+  if (error) { setCloudBadge("Cloud: RLS/Error", "b-lock"); } else { setCloudBadge("Cloud: Connected", "b-open"); }
 }
 
 async function syncDepositToCloud(entry) {
   if (!sb || !entry) return;
-  const { error } = await sb.from("deposit_intents").upsert({
-    id: String(entry.id),
-    phone: entry.phone,
-    amount_pkr: Number(entry.amt || 0),
-    provider_reference: entry.ref,
-    proof_hash: entry.proofHash || null,
-    channel: entry.channel,
-    status: entry.status,
-    proof_data: entry.proof || null,
-    created_at_label: entry.at
+  await sb.from("deposit_intents").upsert({
+    id: String(entry.id), phone: entry.phone, amount_pkr: Number(entry.amt || 0),
+    provider_reference: entry.ref, proof_hash: entry.proofHash || null, channel: entry.channel,
+    status: entry.status, proof_data: entry.proof || null, created_at_label: entry.at
   }, { onConflict: "id" });
-  if (error) console.warn("Deposit sync:", error.message);
 }
 
 async function syncAdminFromCloud() {
   if (!sb) { setCloudBadge("Cloud: Local Only", "b-pend"); renderAdmin(); return; }
   const { data: custs, error: cErr } = await sb.from("customers").select("*").order("created_at", { ascending: false });
-  if (cErr) {
-    setCloudBadge("Cloud: Check RLS", "b-lock");
-    alert("Supabase read failed: " + cErr.message);
-    return;
-  }
+  if (cErr) { setCloudBadge("Cloud: Check RLS", "b-lock"); alert("Supabase read failed: " + cErr.message); return; }
   setCloudBadge("Cloud: Connected", "b-open");
   for (const row of (custs || [])) {
     const prev = db.users[row.phone] || {};
     db.users[row.phone] = {
-      ...prev,
-      name: row.full_name || prev.name || row.phone,
-      phone: row.phone,
-      city: row.city || prev.city || "",
-      passHash: row.password_hash || prev.passHash || null,
-      balance: Number(row.balance_pkr ?? prev.balance ?? 0),
-      profit: Number(row.profit_pkr ?? prev.profit ?? 0),
-      negative: Number(row.negative_pkr ?? prev.negative ?? 0),
-      demoBalance: Number(row.demo_balance ?? prev.demoBalance ?? 0),
-      txs: prev.txs || [],
-      withdrawReqs: prev.withdrawReqs || [],
-      chat: prev.chat || []
+      ...prev, name: row.full_name || prev.name || row.phone, phone: row.phone,
+      city: row.city || prev.city || "", passHash: row.password_hash || prev.passHash || null,
+      balance: Number(row.balance_pkr ?? prev.balance ?? 0), profit: Number(row.profit_pkr ?? prev.profit ?? 0),
+      negative: Number(row.negative_pkr ?? prev.negative ?? 0), demoBalance: Number(row.demo_balance ?? prev.demoBalance ?? 0),
+      txs: prev.txs || [], withdrawReqs: prev.withdrawReqs || [], chat: prev.chat || []
     };
   }
   const { data: deps } = await sb.from("deposit_intents").select("*").limit(200);
@@ -332,18 +421,10 @@ async function syncAdminFromCloud() {
       const id = String(d.id);
       const u = db.users[d.phone];
       map.set(id, {
-        id: d.id,
-        user: u?.name || d.phone,
-        phone: d.phone,
-        wallet: u?.bound?.bank || "Easypaisa",
-        account: u?.bound?.acc || "-",
-        amt: Number(d.amount_pkr || 0),
-        ref: d.provider_reference || "",
-        proofHash: d.proof_hash || "",
-        proof: d.proof_data || "",
-        channel: d.channel || `${ADMIN_SETTLEMENT.method}`,
-        status: d.status || "Pending Manual Verification",
-        at: d.created_at_label || new Date().toLocaleString()
+        id: d.id, user: u?.name || d.phone, phone: d.phone, wallet: u?.bound?.bank || "Easypaisa",
+        account: u?.bound?.acc || "-", amt: Number(d.amount_pkr || 0), ref: d.provider_reference || "",
+        proofHash: d.proof_hash || "", proof: d.proof_data || "", channel: d.channel || ADMIN_SETTLEMENT.method,
+        status: d.status || "Pending Manual Verification", at: d.created_at_label || new Date().toLocaleString()
       });
     }
     db.adminDepositEntries = Array.from(map.values()).sort((a, b) => Number(b.id) - Number(a.id));
@@ -371,15 +452,11 @@ async function registerUser() {
   if (db.users[phone]) return alert("Already registered.");
   const newUser = {
     name, city: regCity.value.trim(), age: regAge.value.trim(), ref: regRef.value.trim(),
-    phone, pass, passHash: await sha256(pass),
-    balance: 0, profit: 0, negative: 0, demoBalance: 0, spinUsd: 0,
+    phone, pass, passHash: await sha256(pass), balance: 0, profit: 0, negative: 0, demoBalance: 0, spinUsd: 0,
     bound: null, txs: [], withdrawReqs: [], lastTxError: "", lastTxMessage: "", lastWdMessage: "", chat: []
   };
-  db.users[phone] = newUser;
-  db.session = { role: "user", phone };
-  saveDB();
-  await syncCustomerToCloud(newUser);
-  render();
+  db.users[phone] = newUser; db.session = { role: "user", phone }; saveDB();
+  await syncCustomerToCloud(newUser); render();
 }
 
 async function loginUser() {
@@ -388,29 +465,23 @@ async function loginUser() {
   if (!u && sb) {
     const { data } = await sb.from("customers").select("*").eq("phone", phone).maybeSingle();
     if (data) {
-      u = {
-        name: data.full_name, phone: data.phone, city: data.city || "", passHash: data.password_hash,
+      u = { name: data.full_name, phone: data.phone, city: data.city || "", passHash: data.password_hash,
         balance: Number(data.balance_pkr || 0), profit: Number(data.profit_pkr || 0),
         negative: Number(data.negative_pkr || 0), demoBalance: Number(data.demo_balance || 0),
-        spinUsd: 0, bound: null, txs: [], withdrawReqs: [], chat: []
-      };
+        spinUsd: 0, bound: null, txs: [], withdrawReqs: [], chat: [] };
       db.users[phone] = u;
     }
   }
   const hash = await sha256(pass);
   const ok = u && ((u.pass && u.pass === pass) || (u.passHash && u.passHash === hash));
   if (!ok) return alert("Invalid credentials.");
-  db.session = { role: "user", phone: u.phone };
-  saveDB();
-  render();
+  db.session = { role: "user", phone: u.phone }; saveDB(); render();
 }
 
 async function loginAdmin() {
   if (adminPass.value !== ADMIN_CODE) return alert("Invalid admin password.");
-  db.session = { role: "admin", phone: "admin" };
-  saveDB();
-  await syncAdminFromCloud();
-  render();
+  db.session = { role: "admin", phone: "admin" }; saveDB();
+  await syncAdminFromCloud(); render();
 }
 
 function logout() { db.session = { role: null, phone: null }; setAuthTab("login"); saveDB(); render(); }
@@ -425,29 +496,25 @@ function showSec(id, btn) {
 
 async function addDepositManual() {
   const u = curUser(); if (!u) return;
-  const amt = Number(txAmt.value || 0);
-  const ref = txRef.value.trim().toUpperCase();
-  const proof = await readFileAsDataUrl(txProof);
+  const amt = Number(txAmt.value || 0), ref = txRef.value.trim().toUpperCase(), proof = await readFileAsDataUrl(txProof);
   u.lastTxError = ""; u.lastTxMessage = "";
   if (!u.bound?.verified) { u.lastTxError = "Not Verified: Bind and verify your wallet first."; saveDB(); renderHistory(); return; }
   if (amt <= 0 || !ref) { u.lastTxError = "Enter valid PKR amount and transaction reference."; saveDB(); renderHistory(); return; }
   const proofHash = proof ? await sha256(proof) : "";
-  const duplicate = db.adminDepositEntries.some(d => d.ref === ref || (proofHash && d.proofHash === proofHash));
-  if (duplicate) { u.lastTxError = "Duplicate deposit/reference blocked."; saveDB(); renderHistory(); return; }
+  if (db.adminDepositEntries.some(d => d.ref === ref || (proofHash && d.proofHash === proofHash))) {
+    u.lastTxError = "Duplicate deposit/reference blocked."; saveDB(); renderHistory(); return;
+  }
   const at = new Date().toLocaleString();
   const entry = {
     id: Date.now(), user: u.name, phone: u.phone, wallet: u.bound.bank, account: u.bound.acc,
-    amt, ref, proof, proofHash,
-    channel: `${ADMIN_SETTLEMENT.accountHolderName} (${ADMIN_SETTLEMENT.method})`,
+    amt, ref, proof, proofHash, channel: `${ADMIN_SETTLEMENT.accountHolderName} (${ADMIN_SETTLEMENT.method})`,
     status: "Pending Manual Verification", at
   };
   db.adminDepositEntries.unshift(entry);
   u.txs.unshift({ id: entry.id, channel: entry.channel, amt, ref, proof, status: entry.status, at });
   u.lastTxMessage = `Submitted PKR ${amt.toLocaleString()} to ${ADMIN_SETTLEMENT.accountHolderName} (${ADMIN_SETTLEMENT.iban}).`;
   txAmt.value = ""; txRef.value = ""; txProof.value = "";
-  saveDB();
-  await syncDepositToCloud(entry);
-  renderUser();
+  saveDB(); await syncDepositToCloud(entry); renderUser();
 }
 
 async function adminApproveDeposit(entryId, approve) {
@@ -458,27 +525,20 @@ async function adminApproveDeposit(entryId, approve) {
     db.adminCollectedTotal = Number(db.adminCollectedTotal || 0) + Number(entry.amt || 0);
     if (u) {
       u.balance = Number(u.balance || 0) + Number(entry.amt || 0);
-      const tx = u.txs.find(t => String(t.id) === String(entryId));
-      if (tx) tx.status = "Approved";
+      const tx = u.txs.find(t => String(t.id) === String(entryId)); if (tx) tx.status = "Approved";
       await syncCustomerToCloud(u);
     }
   } else if (!approve) {
     entry.status = "Rejected";
-    if (u) {
-      const tx = u.txs.find(t => String(t.id) === String(entryId));
-      if (tx) tx.status = "Rejected";
-    }
+    if (u) { const tx = u.txs.find(t => String(t.id) === String(entryId)); if (tx) tx.status = "Rejected"; }
   }
-  saveDB();
-  await syncDepositToCloud(entry);
-  renderAdmin();
+  saveDB(); await syncDepositToCloud(entry); renderAdmin();
 }
 
 async function bindAcc() {
   const u = curUser(); if (!u) return;
   const bank = ALLOWED_WALLETS.includes(bBank.value) ? bBank.value : "Easypaisa";
-  const holder = bName.value.trim(), acc = bAcc.value.trim().replace(/\s+/g, "");
-  const proof = await readFileAsDataUrl(bProof);
+  const holder = bName.value.trim(), acc = bAcc.value.trim().replace(/\s+/g, ""), proof = await readFileAsDataUrl(bProof);
   if (holder.split(/\s+/).length < 2 || !/^03\d{9}$/.test(acc) || !proof) {
     bError.textContent = "❌ Not Verified — Enter full name, 03XXXXXXXXX number, and screenshot.";
     bError.classList.remove("hidden"); return;
@@ -490,9 +550,7 @@ async function bindAcc() {
 
 function adminVerifyBind(phone, approve) {
   const u = db.users[phone]; if (!u?.bound) return;
-  u.bound.verified = !!approve;
-  u.bound.status = approve ? "Verified" : "Not Verified";
-  saveDB(); renderAdmin();
+  u.bound.verified = !!approve; u.bound.status = approve ? "Verified" : "Not Verified"; saveDB(); renderAdmin();
 }
 
 function withdrawReq() {
@@ -508,15 +566,13 @@ function withdrawReq() {
 
 function resolveWithdraw(phone, reqId, approve) {
   const u = db.users[phone], req = u?.withdrawReqs?.find(r => r.id === reqId); if (!req) return;
-  req.status = approve ? "Approved" : "Rejected";
-  if (!approve) u.balance += req.amt;
+  req.status = approve ? "Approved" : "Rejected"; if (!approve) u.balance += req.amt;
   saveDB(); syncCustomerToCloud(u); renderAdmin();
 }
 
 function sendMsg() {
   const u = curUser(), t = chatTxt.value.trim(); if (!u || !t) return;
-  u.chat.push({ from: u.name, text: t, at: new Date().toLocaleString() });
-  chatTxt.value = ""; saveDB(); renderSupport();
+  u.chat.push({ from: u.name, text: t, at: new Date().toLocaleString() }); chatTxt.value = ""; saveDB(); renderSupport();
 }
 
 async function saveUserEdit(phone) {
@@ -525,9 +581,7 @@ async function saveUserEdit(phone) {
   u.demoBalance = Number(document.getElementById("ed_" + phone).value || 0);
   u.profit = Number(document.getElementById("ep_" + phone).value || 0);
   u.negative = Number(document.getElementById("en_" + phone).value || 0);
-  saveDB();
-  await syncCustomerToCloud(u);
-  renderAdmin();
+  saveDB(); await syncCustomerToCloud(u); renderAdmin();
 }
 
 function render() {
@@ -535,7 +589,6 @@ function render() {
   settleName.textContent = ADMIN_SETTLEMENT.accountHolderName;
   settleIban.textContent = ADMIN_SETTLEMENT.iban;
   setCloudBadge(sb ? "Cloud: Ready" : "Cloud: Local Only", sb ? "b-open" : "b-pend");
-
   const r = db.session.role;
   pageAuth.classList.toggle("hidden", !!r); pageUser.classList.toggle("hidden", r !== "user"); pageAdmin.classList.toggle("hidden", r !== "admin");
   btnLogout.classList.toggle("hidden", !r);
