@@ -89,7 +89,7 @@
 
   <div id="pageAuth" class="card">
     <div class="topbar" style="margin-bottom:12px;">
-      <h2 style="margin:0;">🔐 Login / Register</h2>
+      <h2 id="authHeading" style="margin:0;">🔐 Login / Register</h2>
       <div class="btn-row">
         <button id="tabLogin" class="btn-teal btn-sm" onclick="setAuthTab('login')">Login</button>
         <button id="tabRegister" class="btn-soft btn-sm" onclick="setAuthTab('register')">Register</button>
@@ -112,7 +112,7 @@
       <button class="btn-teal" onclick="registerUser()">Register & Open</button>
     </div>
     <div id="formAdmin" class="grid-2 hidden">
-      <input id="adminPass" type="password" placeholder="Admin Passcode" />
+      <input id="adminPass" type="password" placeholder="Admin" />
       <button class="btn-teal" onclick="loginAdmin()">Admin Login</button>
     </div>
   </div>
@@ -260,7 +260,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = "reviewora_de_pkr_sysver_v1";
+const STORAGE_KEY = "reviewora_de_pkr_customer_boxes_v1";
 const ADMIN_CODE = "ApnaStrongPass@2026";
 const ADMIN_DEPOSIT_ACCOUNT = { provider: "Easypaisa", phone: "+92 322 8890297" };
 const NUM_LEVELS = Array.from({ length: 20 }, (_, i) => String(i + 1));
@@ -307,7 +307,7 @@ function loadDB() {
   try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); const base = freshDB(); return { ...base, ...d, hotels: d.hotels?.length ? d.hotels : base.hotels }; } catch { return freshDB(); }
 }
 function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
-function addLog(t) { db.logs.unshift(`[${new Date().toLocaleString()}] ${t}`); db.logs = db.logs.slice(0, 150); saveDB(); }
+function addLog(t) { db.logs.unshift(`[${new Date().toLocaleString()}] ${t}`); db.logs = db.logs.slice(0, 250); saveDB(); }
 function readFileAsDataUrl(input) {
   return new Promise(resolve => {
     const file = input?.files?.[0];
@@ -322,6 +322,9 @@ function setAuthTab(tab) {
   tabLogin.className = tab === "login" ? "btn-teal btn-sm" : "btn-soft btn-sm";
   tabRegister.className = tab === "register" ? "btn-teal btn-sm" : "btn-soft btn-sm";
   tabAdmin.className = tab === "admin" ? "btn-teal btn-sm" : "btn-soft btn-sm";
+  tabRegister.classList.toggle("hidden", tab === "admin");
+  tabLogin.classList.toggle("hidden", tab === "admin");
+  authHeading.textContent = tab === "admin" ? "🔐 Admin" : "🔐 Login / Register";
   formLogin.classList.toggle("hidden", tab !== "login");
   formRegister.classList.toggle("hidden", tab !== "register");
   formAdmin.classList.toggle("hidden", tab !== "admin");
@@ -340,8 +343,8 @@ function loginUser() {
   u.unlocked = { ...defaultUnlocked(), ...(u.unlocked || {}) }; u.withdrawReqs = u.withdrawReqs || []; u.submittedLevels = u.submittedLevels || {};
   db.session = { role: "user", phone: u.phone }; addLog(`Login: ${u.name} (${u.phone})`); saveDB(); render();
 }
-function loginAdmin() { if (adminPass.value !== ADMIN_CODE) return alert("Invalid admin passcode."); db.session = { role: "admin", phone: "admin" }; addLog("Admin login."); saveDB(); render(); }
-function logout() { db.session = { role: null, phone: null }; saveDB(); render(); }
+function loginAdmin() { if (adminPass.value !== ADMIN_CODE) return alert("Invalid code."); db.session = { role: "admin", phone: "admin" }; addLog("Admin login."); saveDB(); render(); }
+function logout() { db.session = { role: null, phone: null }; setAuthTab("login"); saveDB(); render(); }
 function resetLocal() { if (!confirm("Reset all local data?")) return; localStorage.removeItem(STORAGE_KEY); db = freshDB(); render(); }
 function curUser() { return db.session.role === "user" ? db.users[db.session.phone] : null; }
 function showSec(id, btn) {
@@ -416,7 +419,7 @@ function autoMsg(t) { chatTxt.value = t; sendMsg(); }
 function sendMsg() {
   const u = curUser(), t = chatTxt.value.trim(); if (!u || !t) return;
   u.chat.push({ from: u.name, text: t, at: new Date().toLocaleString() }, { from: "Support", text: `Auto reply: ${db.supportLink}`, at: new Date().toLocaleString() });
-  chatTxt.value = ""; addLog(`Support msg: ${u.name}`); saveDB(); renderSupport();
+  chatTxt.value = ""; addLog(`Support msg: ${u.name} — "${t}"`); saveDB(); renderSupport();
 }
 function showBindError(msg) { bError.textContent = `❌ Not Bind — ${msg}`; bError.classList.remove("hidden"); }
 async function bindAcc() {
@@ -480,6 +483,7 @@ function render() {
   pageAuth.classList.toggle("hidden", !!r); pageUser.classList.toggle("hidden", r !== "user"); pageAdmin.classList.toggle("hidden", r !== "admin");
   btnLogout.classList.toggle("hidden", !r); badgeSession.textContent = r ? `${r.toUpperCase()}: ${db.session.phone}` : "Logged Out";
   badgeSession.className = "badge " + (r ? "b-open" : "b-lock");
+  if (!r) setAuthTab(db.session.role === "admin" ? "admin" : "login");
   if (r === "user") renderUser(); if (r === "admin") renderAdmin();
 }
 function renderUser() {
@@ -552,7 +556,16 @@ function renderAdmin() {
   admPageSupport.innerHTML = `<h3 style="margin-top:0;">Customer Service Messages (${msgCount}) & Direct Deposits</h3>` + (depList.length ? `<div class="hotel"><strong>Collected Deposits (${depList.length})</strong>` + depList.map(d => `<div class="msg">${d.user} (${d.phone}) — <strong>PKR ${Number(d.amt).toLocaleString()}</strong> (${d.at})${d.proof ? `<img class="proof-img" src="${d.proof}" alt="Deposit Proof" />` : ""}</div>`).join("") + `</div>` : "") + (users.map(u => `<div class="hotel"><strong>${u.name} (${u.phone})</strong><div style="margin-top:6px;">${(u.chat || []).filter(m => m.from === u.name).map(m => `<div class="msg"><strong>${u.name}:</strong> ${m.text}</div>`).join("") || '<span class="muted">No support messages.</span>'}</div></div>`).join("") || `<div class="muted">No data yet.</div>`);
   admPageEdit.innerHTML = `<h3 style="margin-top:0;">Individual Customer Balances (PKR) & Lock Controls</h3>` + (users.map(u => `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Demo: ${u.demoBalance} • Bal: PKR ${u.balance} • Profit: PKR ${u.profit} • Neg: PKR ${u.negative}</span></div><div class="grid-5" style="margin-top:8px;"><input id="eb_${u.phone}" type="number" value="${u.balance}" /><input id="ed_${u.phone}" type="number" value="${u.demoBalance}" /><input id="ep_${u.phone}" type="number" value="${u.profit}" /><input id="en_${u.phone}" type="number" value="${u.negative}" /><button class="btn-teal btn-sm" onclick="saveUserEdit('${u.phone}')">Save PKR</button></div><div class="level-bar" style="margin-top:8px;">${LEVELS.map(l => `<button class="btn-sm ${u.unlocked?.[l] ? "btn-ok" : "btn-soft"}" onclick="toggleLvl('${u.phone}','${l}')">L-${l}: ${u.unlocked?.[l] ? "Open" : "Lock"}</button>`).join("")}</div></div>`).join("") || `<div class="muted">No customers registered yet.</div>`);
   admPageWithdraws.innerHTML = `<h3 style="margin-top:0;">💸 Customer Withdrawal Requests & Issue Notices</h3>` + (users.map(u => `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="muted">Balance: PKR ${Number(u.balance).toLocaleString()}</span></div><div style="margin-top:8px;">${(u.withdrawReqs || []).map(r => `<div class="msg hotel-head"><span><strong>PKR ${Number(r.amt).toLocaleString()}</strong> • ${r.bankInfo} • <span class="badge ${r.status === "Approved" ? "b-open" : "b-lock"}">${r.status}</span> • ${r.at}</span><div class="btn-row">${r.status === "Pending Admin Approval" ? `<button class="btn-ok btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},'Approved')">Approve</button><button class="btn-warn btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},'Rejected')">Reject & Refund</button>` : ""}</div></div>`).join("") || '<span class="muted">No withdrawal requests.</span>'}</div><div class="btn-row" style="margin-top:8px;"><input id="wn_${u.phone}" style="flex:1;" value="${u.withdrawNotice || ""}" placeholder="Write withdrawal issue/message..." /><button class="btn-teal btn-sm" onclick="saveWithdrawNotice('${u.phone}')">Save Withdraw Notice</button></div></div>`).join("") || `<div class="muted">No customers registered yet.</div>`);
-  admLogs.innerHTML = `<h3 style="margin-top:0;">Live Activity Logs</h3>` + (db.logs.map(l => `<div class="msg">${l}</div>`).join("") || `<div class="muted">No logs yet.</div>`);
+
+  admLogs.innerHTML = `<h3 style="margin-top:0;">Customer Activity Boxes</h3>` + (users.length ? users.map(u => {
+    const rated = Object.entries(u.reviews || {}).filter(([, r]) => r.submitted).map(([hid, r]) => {
+      const h = db.hotels.find(x => x.id === hid);
+      return `<div class="msg"><strong>${h?.name || hid}</strong> (${h?.level === "demo" ? "Demo" : "L-" + h?.level}) — <strong>${r.stars}★</strong>${r.note ? ` • "${r.note}"` : ""} <span class="muted">(${r.at || ""})</span></div>`;
+    });
+    const msgs = (u.chat || []).filter(m => m.from === u.name).map(m => `<div class="msg"><strong>Message:</strong> ${m.text} <span class="muted">(${m.at || ""})</span></div>`);
+    const batches = Object.entries(u.submittedLevels || {}).map(([l, at]) => `<span class="badge b-open">${l === "demo" ? "Demo" : "L-" + l} Sent (${at})</span>`).join(" ");
+    return `<div class="hotel"><div class="hotel-head"><strong>👤 ${u.name} (${u.phone})</strong><span class="badge b-open">Rated: ${rated.length} Hotels</span></div>${batches ? `<div class="btn-row" style="margin-top:6px;">${batches}</div>` : ""}<div style="margin-top:8px;"><strong>Ratings:</strong>${rated.join("") || '<div class="muted">No ratings yet.</div>'}</div><div style="margin-top:8px;"><strong>Messages:</strong>${msgs.join("") || '<div class="muted">No messages yet.</div>'}</div></div>`;
+  }).join("") : `<div class="muted">No customer activity yet.</div>`);
 }
 render();
 </script>
