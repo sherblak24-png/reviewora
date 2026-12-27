@@ -7,19 +7,19 @@
   <style>
     :root {
       --bg1: #0b1f2a; --bg2: #123c4a; --accent: #0ea5a4; --gold1: #b47b14; --gold2: #fde68a;
-      --card: rgba(255, 255, 255, 0.97); --ink: #0f172a; --muted: #52637a; --line: #dbe6f0;
+      --card: rgba(255, 255, 255, 0.98); --ink: #0f172a; --muted: #52637a; --line: #dbe6f0;
       --ok: #15803d; --ok-bg: #dcfce7; --warn: #b91c1c; --warn-bg: #fee2e2; --pend: #b45309; --pend-bg: #fef3c7;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
-      min-height: 100vh; padding-bottom: 136px;
+      min-height: 100vh; padding-bottom: 140px;
       background:
         radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.28), transparent 36%),
         radial-gradient(circle at 88% 14%, rgba(14, 165, 164, 0.32), transparent 40%),
         linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 45%, #e6eef7 45.2%, #f4f7fb 100%);
     }
-    .wrap { max-width: 1120px; margin: 16px auto; padding: 0 12px; }
+    .wrap { max-width: 1140px; margin: 16px auto; padding: 0 12px; }
     .card {
       background: var(--card); border: 1px solid var(--line); border-radius: 20px;
       padding: 20px; margin-bottom: 14px; box-shadow: 0 16px 36px rgba(11, 31, 42, 0.14);
@@ -29,13 +29,6 @@
       color: #fff; border: 2px solid rgba(253, 230, 138, 0.45);
     }
     .hero-card .muted { color: #d8ecf2; }
-    .hero-showcase {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px; align-items: center; margin-top: 14px;
-      background: linear-gradient(135deg, #0c2b38, #144d5d);
-      border-radius: 18px; padding: 16px; color: #fff; border: 1px solid rgba(253,230,138,.35);
-    }
-    .hero-art { width: 100%; max-height: 240px; border-radius: 14px; display: block; object-fit: cover; }
     .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand-lockup { display: flex; align-items: center; gap: 12px; }
     .brand-title { font-size: 22px; font-weight: 900; color: #fff; }
@@ -43,13 +36,10 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     button, input, select, textarea {
       font: inherit; border-radius: 12px; border: 1px solid #cbd5e1;
-      padding: 11px 13px; background: #fff; color: var(--ink); transition: .18s ease;
+      padding: 10px 12px; background: #fff; color: var(--ink); transition: .18s ease;
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.2); }
-    textarea { width: 100%; min-height: 60px; resize: vertical; }
     button { cursor: pointer; font-weight: 800; }
-    button:hover { transform: translateY(-1px); }
-    button:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+    button:disabled { opacity: .65; cursor: not-allowed; }
     .btn-teal { background: linear-gradient(135deg, #0b5d6b, #0f766e); color: #fff; border-color: #0b5d6b; }
     .btn-gold { background: linear-gradient(90deg, var(--gold1), var(--gold2), var(--gold1)); color: #1f1604; border-color: #c6922a; }
     .btn-soft { background: #f1f5f9; color: var(--ink); }
@@ -63,50 +53,43 @@
     .hidden { display: none !important; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 11px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 11px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 11px; }
     .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-items: end; }
-    .field-lbl { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
-    .lbl-ok { color: var(--ok); } .lbl-neg { color: var(--warn); }
-    .inp-ok { border-color: #16a34a; background: #f0fdf4; color: #14532d; font-weight: 700; }
-    .inp-neg { border-color: #dc2626; background: #fef2f2; color: #991b1b; font-weight: 700; }
     .stat { background: linear-gradient(180deg, #ffffff, #f3f8fc); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
     .stat strong { display: block; font-size: 19px; margin-top: 4px; color: #0b5d6b; }
-    .notice-banner { border: 1.5px solid #dc2626; background: #fff1f2; color: #991b1b; border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-weight: 700; }
     .info-banner { border: 1.5px solid #0e7c8f; background: linear-gradient(90deg, #ecfeff, #fefce8); color: #134e4a; border-radius: 14px; padding: 13px 15px; margin-top: 10px; font-weight: 700; }
-    .feature-strip { margin-top: 16px; padding-top: 16px; border-top: 1px dashed #cbd5e1; }
-    .feature-pill { background: linear-gradient(145deg, #f8fafc, #e6f4f7); border: 1px solid #bae0e8; border-radius: 14px; padding: 14px; }
-    .feature-pill .f-ico { font-size: 22px; display: block; margin-bottom: 4px; }
-    .feature-pill strong { display: block; font-size: 14px; color: #0b5d6b; }
-    .feature-pill span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .notice-banner { border: 1.5px solid #dc2626; background: #fff1f2; color: #991b1b; border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-weight: 700; }
     .level-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
     .lvl-btn { padding: 6px 10px; font-size: 12px; border-radius: 999px; }
     .lvl-active { background: #0b5d6b; color: #fff; border-color: #0b5d6b; }
     .hotel { border: 1px solid var(--line); border-radius: 14px; padding: 13px; margin-bottom: 10px; background: #fff; }
     .hotel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .voter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; margin-top: 10px; }
+    .voter-card { border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; background: #f8fafc; }
     .msg { background: #f1f5f9; border-radius: 11px; padding: 9px 12px; margin-bottom: 7px; font-size: 13px; }
     .proof-img { max-width: 240px; max-height: 160px; border-radius: 12px; border: 1px solid var(--line); display: block; margin-top: 8px; }
     table.hist { width: 100%; border-collapse: collapse; font-size: 13px; }
-    table.hist th, table.hist td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: left; }
+    table.hist th, table.hist td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(8px); border-top: 1px solid var(--line);
-      display: grid; grid-template-columns: repeat(6, 1fr); z-index: 999;
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.99);
+      border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(6, 1fr); z-index: 999;
     }
     .bottom-nav button { border: none; border-radius: 0; background: transparent; padding: 8px 4px 12px; font-size: 10.5px; color: var(--muted); }
     .bottom-nav button.active { color: #0b5d6b; background: #e6f4f7; border-top: 3px solid #0b5d6b; }
+    /* Hide injected Netlify floating badge if CSS selector matches */
+    [data-netlify-badge], .netlify-badge, a[href*="netlify.com?utm_campaign=badge"] { display: none !important; opacity: 0 !important; pointer-events: none !important; }
   </style>
 </head>
 <body>
 <div class="wrap">
   <div class="card hero-card topbar">
     <div class="brand-lockup">
-      <svg width="44" height="44" viewBox="0 0 40 40" fill="none">
+      <svg width="42" height="42" viewBox="0 0 40 40" fill="none">
         <rect width="40" height="40" rx="12" fill="#f59e0b"/>
         <path d="M11 30V10h10.5c4 0 6.5 2.1 6.5 5.6 0 2.7-1.5 4.5-3.9 5.2L29 30h-5.3l-4.2-8.4h-3.4V30H11zm5.1-12.1h5c1.6 0 2.5-.8 2.5-2.1 0-1.3-.9-2.1-2.5-2.1h-5v4.2z" fill="#08202b"/>
       </svg>
       <div>
         <div class="brand-title">🏨 Reviewora × GlobalLink</div>
-        <div class="muted">Authentic German Hotel Reviews • Verified PKR Payouts • Demo + Levels 1–20</div>
+        <div class="muted">German Hotel Reviews • Demo + Levels 1–20 (6 Voters Each) • PKR</div>
       </div>
     </div>
     <div class="btn-row">
@@ -117,51 +100,9 @@
     </div>
   </div>
 
-  <div class="hero-showcase">
-    <div>
-      <div class="badge b-open" style="display:inline-block; margin-bottom:8px;">✨ Verified Hospitality Community</div>
-      <h2 style="margin:0 0 8px; font-size:24px; line-height:1.2;">Upload Photos, Rate Stays, Write Reviews &amp; Earn Money</h2>
-      <p style="margin:0; color:#d8ecf2; font-size:14px;">
-        Once a hotel review is submitted, it is permanently locked so ratings cannot be reversed. Earn PKR rewards via Easypaisa, JazzCash &amp; SadaPay.
-      </p>
-    </div>
-    <svg class="hero-art" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Traveler woman in modern hotel lobby">
-      <defs>
-        <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#0ea5a4"/><stop offset="55%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#f59e0b"/>
-        </linearGradient>
-        <linearGradient id="goldCard" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/>
-        </linearGradient>
-      </defs>
-      <rect width="640" height="340" rx="18" fill="url(#skyGrad)"/>
-      <circle cx="520" cy="82" r="52" fill="#fde68a" opacity="0.35"/>
-      <rect x="44" y="54" width="250" height="232" rx="18" fill="#0f172a" opacity="0.38"/>
-      <rect x="64" y="76" width="210" height="118" rx="12" fill="#e0f2fe"/>
-      <path d="M64 166 L132 118 L182 154 L224 128 L274 166 L274 194 L64 194 Z" fill="#0284c7"/>
-      <circle cx="222" cy="108" r="16" fill="#fde047"/>
-      <rect x="64" y="208" width="136" height="14" rx="7" fill="#fde68a"/>
-      <rect x="64" y="232" width="190" height="12" rx="6" fill="#cbd5e1" opacity="0.8"/>
-      <rect x="64" y="254" width="118" height="20" rx="10" fill="url(#goldCard)"/>
-      <ellipse cx="445" cy="308" rx="95" ry="16" fill="#08202b" opacity="0.45"/>
-      <path d="M368 330 C374 248, 405 215, 445 215 C485 215, 516 248, 522 330 Z" fill="#fef3c7"/>
-      <path d="M396 226 L445 318 L494 226 L478 216 L445 268 L412 216 Z" fill="#0b5d6b"/>
-      <rect x="428" y="182" width="34" height="44" rx="16" fill="#f3c6a5"/>
-      <circle cx="445" cy="146" r="46" fill="#f3c6a5"/>
-      <path d="M396 142 C398 92, 492 90, 496 148 C504 184, 496 212, 480 220 C482 182, 474 152, 445 148 C416 152, 408 182, 410 220 C394 210, 390 176, 396 142 Z" fill="#1e293b"/>
-      <circle cx="428" cy="148" r="4.5" fill="#0f172a"/><circle cx="462" cy="148" r="4.5" fill="#0f172a"/>
-      <path d="M428 168 Q445 182 462 168" stroke="#9f1239" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <rect x="336" y="232" width="84" height="58" rx="12" fill="#0f172a" stroke="#fde68a" stroke-width="2.5"/>
-      <circle cx="378" cy="261" r="14" fill="#38bdf8"/>
-    </svg>
-  </div>
-
   <div id="pageAuth" class="card">
     <div class="topbar" style="margin-bottom:14px;">
-      <div>
-        <h2 id="authHeading" style="margin:0; color:#0b5d6b;">🔐 Login / Register</h2>
-        <div class="muted">Sign in to start hotel review tasks and track PKR rewards.</div>
-      </div>
+      <h2 id="authHeading" style="margin:0; color:#0b5d6b;">🔐 Login / Register</h2>
       <div class="btn-row">
         <button id="tabLogin" class="btn-teal btn-sm" onclick="setAuthTab('login')">Login</button>
         <button id="tabRegister" class="btn-soft btn-sm" onclick="setAuthTab('register')">Register</button>
@@ -187,14 +128,6 @@
       <input id="adminPass" type="password" placeholder="Admin Password" />
       <button class="btn-teal" onclick="loginAdmin()">Admin Login</button>
     </div>
-    <div class="feature-strip">
-      <div class="grid-4">
-        <div class="feature-pill"><span class="f-ico">📸</span><strong>Upload Photos</strong><span>Share crisp hotel room, lobby &amp; view shots.</span></div>
-        <div class="feature-pill"><span class="f-ico">⭐</span><strong>Rate &amp; Score</strong><span>Rate cleanliness, comfort &amp; hospitality.</span></div>
-        <div class="feature-pill"><span class="f-ico">✍️</span><strong>Write Reviews</strong><span>Publish clear, honest stay feedback.</span></div>
-        <div class="feature-pill"><span class="f-ico">💰</span><strong>Earn Money</strong><span>Payouts in PKR via Easypaisa, JazzCash &amp; SadaPay.</span></div>
-      </div>
-    </div>
   </div>
 
   <div id="pageUser" class="hidden">
@@ -205,15 +138,15 @@
         <div class="stat"><span class="muted">Account Balance</span><strong id="sBal">PKR 0</strong></div>
         <div class="stat"><span class="muted">Daily Profit</span><strong id="sProf">PKR 0</strong></div>
         <div class="stat"><span class="muted">Negative Amount</span><strong id="sNeg" style="color:var(--warn);">PKR 0</strong></div>
-        <div class="stat"><span class="muted">Free Demo Completed</span><strong id="sDemo">0 / 3</strong></div>
         <div class="stat"><span class="muted">Free Demo Points</span><strong id="sDemoAmt">0</strong></div>
-        <div class="stat"><span class="muted">Locked Reviews</span><strong id="sLockedCount">0</strong></div>
+        <div class="stat"><span class="muted">Locked Voters</span><strong id="sLockedCount">0 / 126</strong></div>
+        <div class="stat"><span class="muted">Active Level</span><strong id="sActiveLvl">Demo</strong></div>
       </div>
     </section>
 
     <section id="secTasks" class="card hidden">
-      <h3 style="margin-top:0;">🏨 2. Task Details (Free Demo + German Hotels Levels 1–20)</h3>
-      <div class="muted" style="margin-bottom:8px;">Ratings are one-way locked after submission — you cannot go back or undo a submitted rating.</div>
+      <h3 style="margin-top:0;">🏨 2. Task Details (Demo + Levels 1–20 • 6 Voters Per Level)</h3>
+      <div class="muted" style="margin-bottom:8px;">Each voter rating is permanently locked after submission (one-way only).</div>
       <div id="levelBar" class="level-bar"></div>
       <div id="levelChartBox"></div>
       <div id="hotelsBox" style="margin-top:12px;"></div>
@@ -224,21 +157,17 @@
       <div class="info-banner" style="margin-bottom:12px;">
         <strong>Method:</strong> <span id="settleMethod">Easypaisa / IBAN</span><br/>
         <strong>Account Holder Name:</strong> <span id="settleName">Admin Settlement</span><br/>
-        <strong>IBAN:</strong> <span id="settleIban">PK00XXXX0000000000000000</span><br/>
-        <span class="muted">Personal phone number is hidden. Send transfer, then upload TID &amp; screenshot for manual admin verification.</span>
+        <strong>IBAN:</strong> <span id="settleIban">PK00XXXX0000000000000000</span>
       </div>
       <div class="grid-2" style="margin-bottom:10px;">
-        <input id="txAmt" type="number" placeholder="Deposit Amount (PKR, e.g. 1000 or 10000)" />
+        <input id="txAmt" type="number" placeholder="Deposit Amount (PKR)" />
         <input id="txRef" placeholder="Transaction / TID Reference (unique)" />
         <input id="txProof" type="file" accept="image/*" />
         <button class="btn-teal" onclick="addDepositManual()">Submit Deposit Proof</button>
       </div>
-      <div id="txError" class="notice-banner hidden" style="margin-bottom:10px;"></div>
-      <div id="txFeedback" class="info-banner hidden" style="margin-bottom:10px;"></div>
-      <table class="hist">
-        <thead><tr><th>Channel</th><th>Amount (PKR)</th><th>Ref</th><th>Proof</th><th>Status</th><th>Date / Time</th></tr></thead>
-        <tbody id="txRows"></tbody>
-      </table>
+      <div id="txError" class="notice-banner hidden"></div>
+      <div id="txFeedback" class="info-banner hidden"></div>
+      <table class="hist"><thead><tr><th>Channel</th><th>Amount</th><th>Ref</th><th>Proof</th><th>Status</th><th>Date</th></tr></thead><tbody id="txRows"></tbody></table>
     </section>
 
     <section id="secSupport" class="card hidden">
@@ -254,15 +183,10 @@
       <h3 style="margin-top:0;">🏦 5. Bind Account (Easypaisa / JazzCash / SadaPay)</h3>
       <div class="grid-2">
         <input id="bName" placeholder="Account Holder Name" />
-        <select id="bBank">
-          <option value="Easypaisa">Easypaisa</option>
-          <option value="JazzCash">JazzCash</option>
-          <option value="SadaPay">SadaPay</option>
-        </select>
+        <select id="bBank"><option value="Easypaisa">Easypaisa</option><option value="JazzCash">JazzCash</option><option value="SadaPay">SadaPay</option></select>
         <input id="bAcc" placeholder="11-Digit Number (03XXXXXXXXX)" />
         <input id="bProof" type="file" accept="image/*" />
       </div>
-      <div class="muted" style="margin-top:6px;">Show only wallet number and holder name in screenshot.</div>
       <button class="btn-teal" style="margin-top:8px;" onclick="bindAcc()">Submit for Manual Verification</button>
       <div id="bError" class="notice-banner hidden"></div>
       <div id="bStatus" class="muted" style="margin-top:8px;">Not Bind</div>
@@ -276,10 +200,7 @@
         <button class="btn-ok" onclick="withdrawReq()">Send Withdrawal Request</button>
       </div>
       <div id="wdFeedback" class="info-banner hidden"></div>
-      <table class="hist" style="margin-top:12px;">
-        <thead><tr><th>Amount (PKR)</th><th>Wallet</th><th>Status</th><th>Date / Time</th></tr></thead>
-        <tbody id="wdRows"></tbody>
-      </table>
+      <table class="hist" style="margin-top:12px;"><thead><tr><th>Amount</th><th>Wallet</th><th>Status</th><th>Date</th></tr></thead><tbody id="wdRows"></tbody></table>
     </section>
 
     <nav class="bottom-nav">
@@ -294,10 +215,7 @@
 
   <div id="pageAdmin" class="hidden">
     <div class="card topbar">
-      <div>
-        <h3 style="margin:0;">🏦 Admin Settlement (Hidden From Customers)</h3>
-        <div id="admDepositSummary" class="muted"></div>
-      </div>
+      <div><h3 style="margin:0;">🏦 Admin Settlement</h3><div id="admDepositSummary" class="muted"></div></div>
       <button class="btn-teal btn-sm" onclick="syncAdminFromCloud()">Refresh Cloud Data</button>
     </div>
     <div id="admPageDeposits" class="card"></div>
@@ -313,33 +231,31 @@ const SUPABASE_URL = "https://ksarndlbznucdoyujuaw.supabase.co";
 const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 const ADMIN_SETTLEMENT = { accountHolderName: "Admin Settlement", method: "Easypaisa / IBAN", iban: "PK00XXXX0000000000000000" };
 const ALLOWED_WALLETS = ["Easypaisa", "JazzCash", "SadaPay"];
-const STORAGE_KEY = "reviewora_easypaisa_iban_v2";
+const STORAGE_KEY = "reviewora_easypaisa_iban_v3";
 const ADMIN_CODE = "ApnaStrongPass@2026";
 const sb = (SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith("PASTE_")) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-const GERMAN_LEVELS = [
-  { level: 0, label: "Demo", minPkr: 0, reward: 150, hotel: "Berlin Mitte Demo Suites", city: "Berlin", rating: "4.8★", note: "Free trial hotel review task" },
-  { level: 1, label: "L1", minPkr: 1000, reward: 120, hotel: "Hotel Adlon Kempinski", city: "Berlin", rating: "4.9★", note: "Brandenburg Gate luxury stay" },
-  { level: 2, label: "L2", minPkr: 2000, reward: 180, hotel: "Bayerischer Hof", city: "Munich", rating: "4.8★", note: "Historic Bavarian hospitality" },
-  { level: 3, label: "L3", minPkr: 3500, reward: 240, hotel: "Atlantic Kempinski", city: "Hamburg", rating: "4.7★", note: "Alster lakefront suites" },
-  { level: 4, label: "L4", minPkr: 5000, reward: 300, hotel: "Excelsior Ernst am Dom", city: "Cologne", rating: "4.8★", note: "Cathedral plaza rooms" },
-  { level: 5, label: "L5", minPkr: 7500, reward: 380, hotel: "Steigenberger Frankfurter Hof", city: "Frankfurt", rating: "4.7★", note: "Financial district comfort" },
-  { level: 6, label: "L6", minPkr: 10000, reward: 460, hotel: "Breidenbacher Hof", city: "Düsseldorf", rating: "4.9★", note: "Königsallee boutique stay" },
-  { level: 7, label: "L7", minPkr: 14000, reward: 560, hotel: "Hotel Taschenbergpalais", city: "Dresden", rating: "4.8★", note: "Baroque palace courtyard" },
-  { level: 8, label: "L8", minPkr: 18000, reward: 680, hotel: "Fürstenhof Leipzig", city: "Leipzig", rating: "4.6★", note: "Classic wellness lounge" },
-  { level: 9, label: "L9", minPkr: 23000, reward: 800, hotel: "Le Méridien Stuttgart", city: "Stuttgart", rating: "4.7★", note: "Modern spa & atrium" },
-  { level: 10, label: "L10", minPkr: 30000, reward: 960, hotel: "Brenner's Park-Hotel", city: "Baden-Baden", rating: "4.9★", note: "Black Forest thermal resort" },
-  { level: 11, label: "L11", minPkr: 38000, reward: 1120, hotel: "Schloss Elmau", city: "Krün", rating: "4.9★", note: "Alpine luxury retreat" },
-  { level: 12, label: "L12", minPkr: 48000, reward: 1320, hotel: "Grand Hotel Heiligendamm", city: "Ostseebad", rating: "4.8★", note: "Baltic Sea promenade" },
-  { level: 13, label: "L13", minPkr: 60000, reward: 1550, hotel: "Colombi Hotel", city: "Freiburg", rating: "4.8★", note: "Garden terrace hospitality" },
-  { level: 14, label: "L14", minPkr: 75000, reward: 1820, hotel: "Hotel Vier Jahreszeiten", city: "Hamburg", rating: "4.9★", note: "Heritage lakeside suites" },
-  { level: 15, label: "L15", minPkr: 90000, reward: 2150, hotel: "Rocco Forte The Charles", city: "Munich", rating: "4.9★", note: "Old Botanical Garden view" },
-  { level: 16, label: "L16", minPkr: 110000, reward: 2500, hotel: "Althoff Grandhotel Schloss Bensberg", city: "Bergisch Gladbach", rating: "4.8★", note: "Hilltop castle estate" },
-  { level: 17, label: "L17", minPkr: 135000, reward: 2950, hotel: "Der Europäische Hof", city: "Heidelberg", rating: "4.8★", note: "Neckar valley elegance" },
-  { level: 18, label: "L18", minPkr: 165000, reward: 3450, hotel: "Severin's Resort & Spa", city: "Sylt", rating: "4.9★", note: "North Sea dune villas" },
-  { level: 19, label: "L19", minPkr: 200000, reward: 4000, hotel: "Hotel de Rome", city: "Berlin", rating: "4.9★", note: "Former bank vault spa" },
-  { level: 20, label: "L20", minPkr: 250000, reward: 5000, hotel: "Schlosshotel Kronberg", city: "Frankfurt", rating: "5.0★", note: "VIP royal estate tier" }
+const HOTEL_NAMES = [
+  "Berlin Mitte Suites", "Hotel Adlon Kempinski", "Bayerischer Hof", "Atlantic Kempinski",
+  "Excelsior Ernst am Dom", "Steigenberger Frankfurter Hof", "Breidenbacher Hof", "Taschenbergpalais",
+  "Fürstenhof Leipzig", "Le Méridien Stuttgart", "Brenner's Park-Hotel", "Schloss Elmau",
+  "Grand Hotel Heiligendamm", "Colombi Hotel", "Vier Jahreszeiten", "Rocco Forte The Charles",
+  "Schloss Bensberg", "Der Europäische Hof", "Severin's Resort & Spa", "Hotel de Rome",
+  "Schlosshotel Kronberg"
 ];
+const CITIES = ["Berlin","Berlin","Munich","Hamburg","Cologne","Frankfurt","Düsseldorf","Dresden","Leipzig","Stuttgart","Baden-Baden","Krün","Ostseebad","Freiburg","Hamburg","Munich","Bergisch Gladbach","Heidelberg","Sylt","Berlin","Frankfurt"];
+
+const GERMAN_LEVELS = Array.from({ length: 21 }, (_, lvl) => {
+  const minPkr = lvl === 0 ? 0 : lvl * 5000;
+  const rewardPerVoter = lvl === 0 ? 25 : 20 + lvl * 10;
+  const voters = Array.from({ length: 6 }, (_, i) => ({
+    id: `L${lvl}_V${i + 1}`,
+    voterName: `Voter #${i + 1}`,
+    roomType: ["Deluxe Room", "Junior Suite", "Executive King", "Spa Loft", "Balcony View", "Penthouse"][i],
+    reward: rewardPerVoter
+  }));
+  return { level: lvl, label: lvl === 0 ? "Demo" : `L${lvl}`, hotel: HOTEL_NAMES[lvl], city: CITIES[lvl], minPkr, voters };
+});
 
 function freshDB() {
   return { session: { role: null, phone: null }, activeSec: "secAccount", activeLevel: 0, adminCollectedTotal: 0, adminDepositEntries: [], users: {} };
@@ -353,10 +269,7 @@ function setCloudBadge(text, cls) { badgeCloud.textContent = text; badgeCloud.cl
 function readFileAsDataUrl(input) {
   return new Promise(resolve => {
     const file = input?.files?.[0]; if (!file) return resolve("");
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result || ""));
-    reader.onerror = () => resolve("");
-    reader.readAsDataURL(file);
+    const reader = new FileReader(); reader.onload = () => resolve(String(reader.result || "")); reader.onerror = () => resolve(""); reader.readAsDataURL(file);
   });
 }
 async function sha256(str) {
@@ -393,27 +306,13 @@ async function syncAdminFromCloud() {
   for (const row of (custs || [])) {
     const prev = db.users[row.phone] || {};
     db.users[row.phone] = {
-      ...prev, name: row.full_name || prev.name || row.phone, phone: row.phone,
-      city: row.city || prev.city || "", passHash: row.password_hash || prev.passHash || null,
-      balance: Number(row.balance_pkr ?? prev.balance ?? 0), profit: Number(row.profit_pkr ?? prev.profit ?? 0),
-      negative: Number(row.negative_pkr ?? prev.negative ?? 0), demoBalance: Number(row.demo_balance ?? prev.demoBalance ?? 0),
-      lockedReviews: prev.lockedReviews || {}, demoDone: prev.demoDone || 0,
-      txs: prev.txs || [], withdrawReqs: prev.withdrawReqs || [], chat: prev.chat || []
+      ...prev, name: row.full_name || prev.name || row.phone, phone: row.phone, city: row.city || prev.city || "",
+      passHash: row.password_hash || prev.passHash || null, balance: Number(row.balance_pkr ?? prev.balance ?? 0),
+      profit: Number(row.profit_pkr ?? prev.profit ?? 0), negative: Number(row.negative_pkr ?? prev.negative ?? 0),
+      demoBalance: Number(row.demo_balance ?? prev.demoBalance ?? 0), lockedVoters: prev.lockedVoters || {},
+      txs: prev.txs || [], withdrawReqs: prev.withdrawReqs || [],
+      chat: prev.chat?.length ? prev.chat : [{ from: "Saman Khan", text: "Hi", at: "Initial" }]
     };
-  }
-  const { data: deps } = await sb.from("deposit_intents").select("*").limit(200);
-  if (Array.isArray(deps) && deps.length) {
-    const map = new Map(db.adminDepositEntries.map(d => [String(d.id), d]));
-    for (const d of deps) {
-      const id = String(d.id); const u = db.users[d.phone];
-      map.set(id, {
-        id: d.id, user: u?.name || d.phone, phone: d.phone, wallet: u?.bound?.bank || "Easypaisa",
-        account: u?.bound?.acc || "-", amt: Number(d.amount_pkr || 0), ref: d.provider_reference || "",
-        proofHash: d.proof_hash || "", proof: d.proof_data || "", channel: d.channel || ADMIN_SETTLEMENT.method,
-        status: d.status || "Pending Manual Verification", at: d.created_at_label || new Date().toLocaleString()
-      });
-    }
-    db.adminDepositEntries = Array.from(map.values()).sort((a, b) => Number(b.id) - Number(a.id));
   }
   saveDB(); renderAdmin();
 }
@@ -422,12 +321,9 @@ function setAuthTab(tab) {
   tabLogin.className = tab === "login" ? "btn-teal btn-sm" : "btn-soft btn-sm";
   tabRegister.className = tab === "register" ? "btn-teal btn-sm" : "btn-soft btn-sm";
   tabAdmin.className = tab === "admin" ? "btn-teal btn-sm" : "btn-soft btn-sm";
-  tabLogin.classList.toggle("hidden", tab === "admin");
-  tabRegister.classList.toggle("hidden", tab === "admin");
+  tabLogin.classList.toggle("hidden", tab === "admin"); tabRegister.classList.toggle("hidden", tab === "admin");
   authHeading.textContent = tab === "admin" ? "🔐 Admin" : "🔐 Login / Register";
-  formLogin.classList.toggle("hidden", tab !== "login");
-  formRegister.classList.toggle("hidden", tab !== "register");
-  formAdmin.classList.toggle("hidden", tab !== "admin");
+  formLogin.classList.toggle("hidden", tab !== "login"); formRegister.classList.toggle("hidden", tab !== "register"); formAdmin.classList.toggle("hidden", tab !== "admin");
 }
 
 async function registerUser() {
@@ -436,12 +332,12 @@ async function registerUser() {
   if (pass !== regPass2.value) return alert("Passwords do not match.");
   if (db.users[phone]) return alert("Already registered.");
   const newUser = {
-    name, city: regCity.value.trim(), age: regAge.value.trim(), ref: regRef.value.trim(),
-    phone, pass, passHash: await sha256(pass), balance: 0, profit: 0, negative: 0, demoBalance: 0, demoDone: 0,
-    lockedReviews: {}, bound: null, txs: [], withdrawReqs: [], lastTxError: "", lastTxMessage: "", lastWdMessage: "", chat: []
+    name, city: regCity.value.trim(), age: regAge.value.trim(), ref: regRef.value.trim(), phone, pass,
+    passHash: await sha256(pass), balance: 0, profit: 0, negative: 0, demoBalance: 0, lockedVoters: {},
+    bound: null, txs: [], withdrawReqs: [], lastTxError: "", lastTxMessage: "", lastWdMessage: "",
+    chat: [{ from: "Saman Khan", text: "Hi", at: new Date().toLocaleString() }]
   };
-  db.users[phone] = newUser; db.session = { role: "user", phone }; saveDB();
-  await syncCustomerToCloud(newUser); render();
+  db.users[phone] = newUser; db.session = { role: "user", phone }; saveDB(); await syncCustomerToCloud(newUser); render();
 }
 
 async function loginUser() {
@@ -451,22 +347,22 @@ async function loginUser() {
     const { data } = await sb.from("customers").select("*").eq("phone", phone).maybeSingle();
     if (data) {
       u = { name: data.full_name, phone: data.phone, city: data.city || "", passHash: data.password_hash,
-        balance: Number(data.balance_pkr || 0), profit: Number(data.profit_pkr || 0),
-        negative: Number(data.negative_pkr || 0), demoBalance: Number(data.demo_balance || 0),
-        demoDone: 0, lockedReviews: {}, bound: null, txs: [], withdrawReqs: [], chat: [] };
+        balance: Number(data.balance_pkr || 0), profit: Number(data.profit_pkr || 0), negative: Number(data.negative_pkr || 0),
+        demoBalance: Number(data.demo_balance || 0), lockedVoters: {}, bound: null, txs: [], withdrawReqs: [],
+        chat: [{ from: "Saman Khan", text: "Hi", at: "Initial" }] };
       db.users[phone] = u;
     }
   }
   const hash = await sha256(pass);
   const ok = u && ((u.pass && u.pass === pass) || (u.passHash && u.passHash === hash));
   if (!ok) return alert("Invalid credentials.");
+  if (!u.chat?.length) u.chat = [{ from: "Saman Khan", text: "Hi", at: "Initial" }];
   db.session = { role: "user", phone: u.phone }; saveDB(); render();
 }
 
 async function loginAdmin() {
   if (adminPass.value !== ADMIN_CODE) return alert("Invalid admin password.");
-  db.session = { role: "admin", phone: "admin" }; saveDB();
-  await syncAdminFromCloud(); render();
+  db.session = { role: "admin", phone: "admin" }; saveDB(); await syncAdminFromCloud(); render();
 }
 
 function logout() { db.session = { role: null, phone: null }; setAuthTab("login"); saveDB(); render(); }
@@ -480,27 +376,20 @@ function showSec(id, btn) {
 }
 function selectLevel(lvl) { db.activeLevel = lvl; saveDB(); renderTasks(); }
 
-async function submitLockedReview(lvl) {
+async function submitVoterLock(lvl, voterId) {
   const u = curUser(); if (!u) return;
-  const item = GERMAN_LEVELS.find(x => x.level === lvl); if (!item) return;
-  u.lockedReviews = u.lockedReviews || {};
-  if (u.lockedReviews[lvl]) return alert("This review is already permanently locked.");
-  if (lvl > 0 && Number(u.balance || 0) < item.minPkr) {
-    return alert(`Level ${lvl} requires at least PKR ${item.minPkr.toLocaleString()} balance.`);
-  }
-  const score = Number(document.getElementById(`rate_${lvl}`)?.value || 5);
-  const note = (document.getElementById(`note_${lvl}`)?.value || "").trim() || "Verified stay review.";
-  u.lockedReviews[lvl] = { score, note, reward: item.reward, at: new Date().toLocaleString() };
-  if (lvl === 0) {
-    u.demoDone = Math.min(3, Number(u.demoDone || 0) + 1);
-    u.demoBalance = Number(u.demoBalance || 0) + item.reward;
-  } else {
-    u.profit = Number(u.profit || 0) + item.reward;
-    u.balance = Number(u.balance || 0) + item.reward;
-  }
-  saveDB();
-  await syncCustomerToCloud(u);
-  renderUser();
+  const lvlObj = GERMAN_LEVELS.find(x => x.level === lvl);
+  const voter = lvlObj?.voters.find(v => v.id === voterId);
+  if (!lvlObj || !voter) return;
+  u.lockedVoters = u.lockedVoters || {};
+  if (u.lockedVoters[voterId]) return alert("This voter rating is already locked.");
+  if (lvl > 0 && Number(u.balance || 0) < lvlObj.minPkr) return alert(`Level ${lvl} requires PKR ${lvlObj.minPkr.toLocaleString()} balance.`);
+  const score = Number(document.getElementById(`sc_${voterId}`)?.value || 5);
+  const note = (document.getElementById(`tx_${voterId}`)?.value || "").trim() || "Verified review.";
+  u.lockedVoters[voterId] = { score, note, reward: voter.reward, at: new Date().toLocaleString() };
+  if (lvl === 0) u.demoBalance = Number(u.demoBalance || 0) + voter.reward;
+  else { u.profit = Number(u.profit || 0) + voter.reward; u.balance = Number(u.balance || 0) + voter.reward; }
+  saveDB(); await syncCustomerToCloud(u); renderUser();
 }
 
 async function addDepositManual() {
@@ -514,16 +403,11 @@ async function addDepositManual() {
     u.lastTxError = "Duplicate deposit/reference blocked."; saveDB(); renderHistory(); return;
   }
   const at = new Date().toLocaleString();
-  const entry = {
-    id: Date.now(), user: u.name, phone: u.phone, wallet: u.bound.bank, account: u.bound.acc,
-    amt, ref, proof, proofHash, channel: `${ADMIN_SETTLEMENT.accountHolderName} (${ADMIN_SETTLEMENT.method})`,
-    status: "Pending Manual Verification", at
-  };
+  const entry = { id: Date.now(), user: u.name, phone: u.phone, wallet: u.bound.bank, account: u.bound.acc, amt, ref, proof, proofHash, channel: `${ADMIN_SETTLEMENT.accountHolderName} (${ADMIN_SETTLEMENT.method})`, status: "Pending Manual Verification", at };
   db.adminDepositEntries.unshift(entry);
   u.txs.unshift({ id: entry.id, channel: entry.channel, amt, ref, proof, status: entry.status, at });
   u.lastTxMessage = `Submitted PKR ${amt.toLocaleString()} to ${ADMIN_SETTLEMENT.accountHolderName} (${ADMIN_SETTLEMENT.iban}).`;
-  txAmt.value = ""; txRef.value = ""; txProof.value = "";
-  saveDB(); await syncDepositToCloud(entry); renderUser();
+  txAmt.value = ""; txRef.value = ""; txProof.value = ""; saveDB(); await syncDepositToCloud(entry); renderUser();
 }
 
 async function adminApproveDeposit(entryId, approve) {
@@ -542,9 +426,7 @@ async function bindAcc() {
   const u = curUser(); if (!u) return;
   const bank = ALLOWED_WALLETS.includes(bBank.value) ? bBank.value : "Easypaisa";
   const holder = bName.value.trim(), acc = bAcc.value.trim().replace(/\s+/g, ""), proof = await readFileAsDataUrl(bProof);
-  if (holder.split(/\s+/).length < 2 || !/^03\d{9}$/.test(acc) || !proof) {
-    bError.textContent = "❌ Not Verified — Enter full name, 03XXXXXXXXX number, and screenshot."; bError.classList.remove("hidden"); return;
-  }
+  if (holder.split(/\s+/).length < 2 || !/^03\d{9}$/.test(acc) || !proof) { bError.textContent = "❌ Not Verified — Enter full name, 03XXXXXXXXX number, and screenshot."; bError.classList.remove("hidden"); return; }
   bError.classList.add("hidden");
   u.bound = { name: holder, bank, acc, proof, verified: false, status: "Pending Manual Verification", at: new Date().toLocaleString() };
   saveDB(); renderBind();
@@ -564,18 +446,15 @@ function withdrawReq() {
 
 function resolveWithdraw(phone, reqId, approve) {
   const u = db.users[phone], req = u?.withdrawReqs?.find(r => r.id === reqId); if (!req) return;
-  req.status = approve ? "Approved" : "Rejected"; if (!approve) u.balance += req.amt;
-  saveDB(); syncCustomerToCloud(u); renderAdmin();
+  req.status = approve ? "Approved" : "Rejected"; if (!approve) u.balance += req.amt; saveDB(); syncCustomerToCloud(u); renderAdmin();
 }
 
-function sendMsg() { const u = curUser(), t = chatTxt.value.trim(); if (!u || !t) return; u.chat.push({ from: u.name, text: t, at: new Date().toLocaleString() }); chatTxt.value = ""; saveDB(); renderSupport(); }
+function sendMsg() { const u = curUser(), t = chatTxt.value.trim(); if (!u || !t) return; u.chat = u.chat || []; u.chat.push({ from: u.name, text: t, at: new Date().toLocaleString() }); chatTxt.value = ""; saveDB(); renderSupport(); }
 
 async function saveUserEdit(phone) {
   const u = db.users[phone]; if (!u) return;
-  u.balance = Number(document.getElementById("eb_" + phone).value || 0);
-  u.demoBalance = Number(document.getElementById("ed_" + phone).value || 0);
-  u.profit = Number(document.getElementById("ep_" + phone).value || 0);
-  u.negative = Number(document.getElementById("en_" + phone).value || 0);
+  u.balance = Number(document.getElementById("eb_" + phone).value || 0); u.demoBalance = Number(document.getElementById("ed_" + phone).value || 0);
+  u.profit = Number(document.getElementById("ep_" + phone).value || 0); u.negative = Number(document.getElementById("en_" + phone).value || 0);
   saveDB(); await syncCustomerToCloud(u); renderAdmin();
 }
 
@@ -594,14 +473,15 @@ function render() {
 
 function renderUser() {
   const u = curUser(); if (!u) return;
-  const lockedCount = Object.keys(u.lockedReviews || {}).length;
+  const lockedCount = Object.keys(u.lockedVoters || {}).length;
+  const curLvl = GERMAN_LEVELS.find(x => x.level === Number(db.activeLevel || 0)) || GERMAN_LEVELS[0];
   userInfo.textContent = `${u.name} • ${u.phone} • ${u.city || "-"}`;
   sBal.textContent = `PKR ${Number(u.balance || 0).toLocaleString()}`;
   sProf.textContent = `PKR ${Number(u.profit || 0).toLocaleString()}`;
   sNeg.textContent = `PKR ${Number(u.negative || 0).toLocaleString()}`;
-  sDemo.textContent = `${Number(u.demoDone || 0)} / 3`;
   sDemoAmt.textContent = `${Number(u.demoBalance || 0)}`;
-  sLockedCount.textContent = `${lockedCount}`;
+  sLockedCount.textContent = `${lockedCount} / 126`;
+  sActiveLvl.textContent = curLvl.label;
   renderTasks(); renderHistory(); renderSupport(); renderBind(); renderWithdrawUser();
 }
 
@@ -609,42 +489,40 @@ function renderTasks() {
   const u = curUser(); if (!u) return;
   const active = Number(db.activeLevel || 0);
   levelBar.innerHTML = GERMAN_LEVELS.map(x => {
-    const isLocked = !!u.lockedReviews?.[x.level];
-    return `<button class="btn-soft lvl-btn ${x.level === active ? "lvl-active" : ""}" onclick="selectLevel(${x.level})">${x.label} ${isLocked ? "🔒" : ""}</button>`;
+    const doneCount = x.voters.filter(v => u.lockedVoters?.[v.id]).length;
+    return `<button class="btn-soft lvl-btn ${x.level === active ? "lvl-active" : ""}" onclick="selectLevel(${x.level})">${x.label} (${doneCount}/6)</button>`;
   }).join("");
 
-  levelChartBox.innerHTML = `<div class="hotel" style="overflow-x:auto;"><strong>German Hotel Levels Chart (Demo + 1–20)</strong><table class="hist" style="margin-top:6px;"><thead><tr><th>Level</th><th>Hotel</th><th>City</th><th>Min Balance</th><th>Reward</th><th>Status</th></tr></thead><tbody>` +
+  levelChartBox.innerHTML = `<div class="hotel" style="overflow-x:auto;"><strong>Levels Chart (Demo + 1–20 • 6 Voters Each)</strong><table class="hist" style="margin-top:6px;"><thead><tr><th>Level</th><th>Hotel</th><th>City</th><th>Min Balance</th><th>Voters Done</th><th>Reward / Voter</th></tr></thead><tbody>` +
     GERMAN_LEVELS.map(x => {
-      const done = !!u.lockedReviews?.[x.level];
-      const unlocked = x.level === 0 || Number(u.balance || 0) >= x.minPkr;
-      return `<tr><td>${x.label}</td><td>${x.hotel} (${x.rating})</td><td>${x.city}</td><td>PKR ${x.minPkr.toLocaleString()}</td><td>+PKR ${x.reward}</td><td><span class="badge ${done ? "b-open" : unlocked ? "b-pend" : "b-lock"}">${done ? "Locked ✓" : unlocked ? "Open" : "Locked"}</span></td></tr>`;
+      const done = x.voters.filter(v => u.lockedVoters?.[v.id]).length;
+      return `<tr><td>${x.label}</td><td>${x.hotel}</td><td>${x.city}</td><td>PKR ${x.minPkr.toLocaleString()}</td><td>${done} / 6</td><td>+PKR ${x.voters[0].reward}</td></tr>`;
     }).join("") + `</tbody></table></div>`;
 
   const cur = GERMAN_LEVELS.find(x => x.level === active) || GERMAN_LEVELS[0];
-  const rec = u.lockedReviews?.[cur.level];
   const canDo = cur.level === 0 || Number(u.balance || 0) >= cur.minPkr;
 
   hotelsBox.innerHTML = `
     <div class="hotel">
       <div class="hotel-head">
-        <div>
-          <strong>${cur.hotel}</strong> <span class="badge b-pend">${cur.rating}</span>
-          <div class="muted">${cur.city} • ${cur.note} • Min Balance: PKR ${cur.minPkr.toLocaleString()} • Reward: +PKR ${cur.reward}</div>
-        </div>
-        <span class="badge ${rec ? "b-open" : "b-lock"}">${rec ? "Submitted & Locked 🔒" : "Editable Once"}</span>
+        <div><strong>${cur.hotel}</strong> <span class="muted">(${cur.city} • Min Balance: PKR ${cur.minPkr.toLocaleString()})</span></div>
+        <span class="badge ${canDo ? "b-open" : "b-lock"}">${canDo ? "Unlocked" : "Min Balance Required"}</span>
       </div>
-      ${rec ? `
-        <div class="info-banner">
-          🔒 Permanent Rating Lock: Rated <strong>${rec.score}/5</strong> — "${rec.note}" (Reward: +PKR ${rec.reward} on ${rec.at}). Cannot be reversed.
-        </div>
-      ` : `
-        <div class="grid-2" style="margin-top:10px;">
-          <select id="rate_${cur.level}"><option value="5">5 ★ — Exceptional</option><option value="4">4 ★ — Very Good</option><option value="3">3 ★ — Average</option></select>
-          <input id="note_${cur.level}" placeholder="Write short German hotel review..." />
-          <input type="file" accept="image/*" />
-          <button class="btn-ok" ${canDo ? "" : "disabled"} onclick="submitLockedReview(${cur.level})">${canDo ? "Submit & Lock Rating" : "Insufficient Balance"}</button>
-        </div>
-      `}
+      <div class="voter-grid">
+        ${cur.voters.map(v => {
+          const rec = u.lockedVoters?.[v.id];
+          return `<div class="voter-card">
+            <div class="hotel-head"><strong>${v.voterName} — ${v.roomType}</strong><span class="badge ${rec ? "b-open" : "b-pend"}">${rec ? "Locked 🔒" : `+PKR ${v.reward}`}</span></div>
+            ${rec ? `<div class="muted" style="margin-top:6px;">Rated <strong>${rec.score}/5</strong> • "${rec.note}" • ${rec.at}</div>` : `
+              <div class="grid-2" style="margin-top:8px;">
+                <select id="sc_${v.id}"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option></select>
+                <input id="tx_${v.id}" placeholder="Short review note" />
+              </div>
+              <button class="btn-ok btn-sm" style="margin-top:8px;" ${canDo ? "" : "disabled"} onclick="submitVoterLock(${cur.level},'${v.id}')">Submit &amp; Lock Voter</button>
+            `}
+          </div>`;
+        }).join("")}
+      </div>
     </div>
   `;
 }
@@ -655,7 +533,11 @@ function renderHistory() {
   txFeedback.textContent = u.lastTxMessage ? `📩 ${u.lastTxMessage}` : ""; txFeedback.classList.toggle("hidden", !u.lastTxMessage);
   txRows.innerHTML = u.txs.map(t => `<tr><td>${t.channel}</td><td>PKR ${Number(t.amt).toLocaleString()}</td><td>${t.ref}</td><td>${t.proof ? `<a href="${t.proof}" target="_blank">View</a>` : "-"}</td><td>${t.status}</td><td>${t.at}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">No deposits yet.</td></tr>`;
 }
-function renderSupport() { const u = curUser(); if (!u) return; chatBox.innerHTML = u.chat.map(m => `<div class="msg"><strong>${m.from}:</strong> ${m.text}</div>`).join(""); }
+function renderSupport() {
+  const u = curUser(); if (!u) return;
+  const msgs = u.chat?.length ? u.chat : [{ from: "Saman Khan", text: "Hi", at: "Initial" }];
+  chatBox.innerHTML = msgs.map(m => `<div class="msg"><strong>${m.from}:</strong> ${m.text}</div>`).join("");
+}
 function renderBind() {
   const u = curUser(); if (!u) return;
   if (!u.bound) { bStatus.textContent = "Not Bind"; bProofPreview.innerHTML = ""; return; }
@@ -669,11 +551,11 @@ function renderWithdrawUser() {
 }
 function renderAdmin() {
   admDepositSummary.innerHTML = `Holder: <strong>${ADMIN_SETTLEMENT.accountHolderName}</strong> • IBAN: <strong>${ADMIN_SETTLEMENT.iban}</strong> • Total Approved: <strong>PKR ${Number(db.adminCollectedTotal || 0).toLocaleString()}</strong>`;
-  admPageDeposits.innerHTML = `<h3 style="margin-top:0;">Manual Deposit Proofs</h3>` + (db.adminDepositEntries.map(d => `<div class="hotel"><div class="hotel-head"><strong>${d.user} (${d.phone}) — PKR ${Number(d.amt).toLocaleString()}</strong><span class="badge ${d.status === "Approved" ? "b-open" : "b-pend"}">${d.status}</span></div><div class="muted">Ref: ${d.ref} • Wallet: ${d.wallet} (${d.account}) • ${d.at}</div>${d.proof ? `<img class="proof-img" src="${d.proof}" alt="Deposit Proof" />` : ""}<div class="btn-row" style="margin-top:8px;"><button class="btn-ok btn-sm" onclick="adminApproveDeposit('${d.id}',true)">Approve & Credit</button><button class="btn-warn btn-sm" onclick="adminApproveDeposit('${d.id}',false)">Reject</button></div></div>`).join("") || `<div class="muted">No deposits yet.</div>`);
+  admPageDeposits.innerHTML = `<h3 style="margin-top:0;">Manual Deposit Proofs</h3>` + (db.adminDepositEntries.map(d => `<div class="hotel"><div class="hotel-head"><strong>${d.user} (${d.phone}) — PKR ${Number(d.amt).toLocaleString()}</strong><span class="badge ${d.status === "Approved" ? "b-open" : "b-pend"}">${d.status}</span></div><div class="muted">Ref: ${d.ref} • Wallet: ${d.wallet} (${d.account}) • ${d.at}</div>${d.proof ? `<img class="proof-img" src="${d.proof}" alt="Deposit Proof" />` : ""}<div class="btn-row" style="margin-top:8px;"><button class="btn-ok btn-sm" onclick="adminApproveDeposit('${d.id}',true)">Approve &amp; Credit</button><button class="btn-warn btn-sm" onclick="adminApproveDeposit('${d.id}',false)">Reject</button></div></div>`).join("") || `<div class="muted">No deposits yet.</div>`);
   const users = Object.values(db.users);
-  admPageReg.innerHTML = `<h3 style="margin-top:0;">Registered Customers & Bind Verification (${users.length})</h3>` + (users.map(u => `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="badge ${u.bound?.verified ? "b-open" : "b-lock"}">${u.bound?.status || "Not Bind"}</span></div><div class="muted">${u.bound ? `${u.bound.bank} • ${u.bound.acc}` : "No bind"}</div>${u.bound?.proof ? `<img class="proof-img" src="${u.bound.proof}" alt="Bind Proof" />` : ""}${u.bound ? `<div class="btn-row" style="margin-top:8px;"><button class="btn-ok btn-sm" onclick="adminVerifyBind('${u.phone}',true)">Verify</button><button class="btn-warn btn-sm" onclick="adminVerifyBind('${u.phone}',false)">Reject</button></div>` : ""}</div>`).join("") || `<div class="muted">No customers yet.</div>`);
+  admPageReg.innerHTML = `<h3 style="margin-top:0;">Registered Customers (${users.length})</h3>` + (users.map(u => `<div class="hotel"><div class="hotel-head"><strong>${u.name} (${u.phone})</strong><span class="badge ${u.bound?.verified ? "b-open" : "b-lock"}">${u.bound?.status || "Not Bind"}</span></div><div class="muted">${u.bound ? `${u.bound.bank} • ${u.bound.acc}` : "No bind"}</div>${u.bound?.proof ? `<img class="proof-img" src="${u.bound.proof}" alt="Bind Proof" />` : ""}${u.bound ? `<div class="btn-row" style="margin-top:8px;"><button class="btn-ok btn-sm" onclick="adminVerifyBind('${u.phone}',true)">Verify</button><button class="btn-warn btn-sm" onclick="adminVerifyBind('${u.phone}',false)">Reject</button></div>` : ""}</div>`).join("") || `<div class="muted">No customers yet.</div>`);
   admPageEdit.innerHTML = `<h3 style="margin-top:0;">Balances</h3>` + (users.map(u => `<div class="hotel"><strong>${u.name} (${u.phone})</strong><div class="grid-5" style="margin-top:8px;"><div><label class="field-lbl lbl-ok">Balance</label><input class="inp-ok" id="eb_${u.phone}" type="number" value="${u.balance}" /></div><div><label class="field-lbl lbl-ok">Demo</label><input class="inp-ok" id="ed_${u.phone}" type="number" value="${u.demoBalance}" /></div><div><label class="field-lbl lbl-ok">Profit</label><input class="inp-ok" id="ep_${u.phone}" type="number" value="${u.profit}" /></div><div><label class="field-lbl lbl-neg">Negative</label><input class="inp-neg" id="en_${u.phone}" type="number" value="${u.negative}" /></div><button class="btn-teal btn-sm" onclick="saveUserEdit('${u.phone}')">Save</button></div></div>`).join("") || `<div class="muted">No customers yet.</div>`);
-  admPageWithdraws.innerHTML = `<h3 style="margin-top:0;">Withdraw Requests</h3>` + (users.map(u => `<div class="hotel"><strong>${u.name} (${u.phone})</strong>${u.withdrawReqs.map(r => `<div class="msg hotel-head"><span>PKR ${r.amt} • ${r.wallet} • ${r.status}</span><div class="btn-row"><button class="btn-ok btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},true)">Approve</button><button class="btn-warn btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},false)">Reject & Refund</button></div></div>`).join("") || `<div class="muted">No requests.</div>`}</div>`).join("") || `<div class="muted">No customers yet.</div>`);
+  admPageWithdraws.innerHTML = `<h3 style="margin-top:0;">Withdraw Requests</h3>` + (users.map(u => `<div class="hotel"><strong>${u.name} (${u.phone})</strong>${u.withdrawReqs.map(r => `<div class="msg hotel-head"><span>PKR ${r.amt} • ${r.wallet} • ${r.status}</span><div class="btn-row"><button class="btn-ok btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},true)">Approve</button><button class="btn-warn btn-sm" onclick="resolveWithdraw('${u.phone}',${r.id},false)">Reject &amp; Refund</button></div></div>`).join("") || `<div class="muted">No requests.</div>`}</div>`).join("") || `<div class="muted">No customers yet.</div>`);
 }
 render();
 </script>
