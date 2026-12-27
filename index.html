@@ -267,15 +267,18 @@
 
     <section id="secHistory" class="card hidden">
       <h3 style="margin-top:0;">📜 3. History Transaction (PKR)</h3>
-      <div id="adminDepositCard" class="info-banner" style="margin-bottom:12px;"></div>
+      <div class="info-banner" style="margin-bottom:12px;">
+        🔒 Direct Deposit Gateway Active: Submitting a deposit deducts the amount from your balance and routes it to the protected Admin settlement account.
+      </div>
       <div class="grid-2" style="margin-bottom:10px;">
         <input id="txAmt" type="number" placeholder="Amount (PKR)" />
         <select id="txType">
-          <option value="buy_in">Buy In (Deposit to Admin Account - PKR)</option>
+          <option value="buy_in">Buy In (Deposit - PKR)</option>
           <option value="sale_out">Sale Out (Withdraw Request - PKR)</option>
         </select>
         <button class="btn-teal" onclick="addTx()">Submit Transaction</button>
       </div>
+      <div id="txFeedback" class="info-banner hidden" style="margin-bottom:10px;"></div>
       <table class="hist">
         <thead><tr><th>Type</th><th>Amount (PKR)</th><th>Status</th><th>Date / Time</th></tr></thead>
         <tbody id="txRows"></tbody>
@@ -300,7 +303,7 @@
     </section>
 
     <section id="secBind" class="card hidden">
-      <h3 style="margin-top:0;">🏦 5. Bind Account (Strict Format + Admin Verification)</h3>
+      <h3 style="margin-top:0;">🏦 5. Bind Account (Auto Verification)</h3>
       <div class="muted" style="margin-bottom:8px;">Enter full name (at least 2 words, letters only) and valid 11-digit mobile wallet (03XXXXXXXXX) or valid IBAN.</div>
       <div class="grid-2">
         <input id="bName" placeholder="Full Account Holder Name (e.g. Saman Fatima)" />
@@ -381,13 +384,8 @@
     </div>
 
     <div class="card">
-      <h3 style="margin-top:0;">🏦 Admin Deposit Account (Where Clients Deposit)</h3>
-      <div class="grid-2">
-        <input id="admDepTitle" placeholder="Account Holder Name (e.g. Saman Fatima)" />
-        <input id="admDepBank" placeholder="Bank / Wallet (e.g. Easypaisa / HBL)" />
-        <input id="admDepAcc" placeholder="Account Number / IBAN" />
-        <button class="btn-teal" onclick="saveAdminDepositAcc()">Save Deposit Account</button>
-      </div>
+      <h3 style="margin-top:0;">🏦 Protected Admin Deposit Ledger</h3>
+      <div id="admDepositSummary" class="muted"></div>
     </div>
 
     <div id="admPageReg" class="card"></div>
@@ -401,8 +399,12 @@
 </div>
 
 <script>
-const STORAGE_KEY = "reviewora_de_pkr_strict_v1";
+const STORAGE_KEY = "reviewora_de_pkr_auto_v1";
 const ADMIN_CODE = "ApnaStrongPass@2026";
+const ADMIN_DEPOSIT_ACCOUNT = {
+  provider: "Easypaisa",
+  phone: "+92 322 8890297"
+};
 const NUM_LEVELS = Array.from({ length: 20 }, (_, i) => String(i + 1));
 const LEVELS = ["demo", ...NUM_LEVELS];
 const SPIN_LEVELS = ["2", "4", "6", "8", "10", "12", "14", "16", "18", "20"];
@@ -458,7 +460,8 @@ function freshDB() {
     activeSec: "secAccount",
     activeLevel: "demo",
     supportLink: "https://t.me/reviewora_support",
-    adminDepositAcc: { title: "Not Configured", bank: "-", acc: "-" },
+    adminCollectedTotal: 0,
+    adminDepositEntries: [],
     hotels: buildHotels(),
     users: {},
     logs: []
@@ -510,7 +513,7 @@ function registerUser() {
   db.users[phone] = {
     name, age: regAge.value.trim(), city: regCity.value.trim(), ref: regRef.value.trim(), phone, pass,
     balance: 0, demoBalance: 0, profit: 0, negative: 0, spinUsd: 0, spinsUsed: {},
-    withdrawNotice: "", lastWdMessage: "",
+    withdrawNotice: "", lastWdMessage: "", lastTxMessage: "",
     unlocked: defaultUnlocked(), reviews: {}, txs: [], withdrawReqs: [],
     chat: [{ from: "System", text: "Welcome! Complete the 6-hotel Demo Task first." }],
     bound: null
@@ -614,8 +617,21 @@ function addTx() {
     withdrawReq();
     return;
   }
-  u.txs.unshift({ id: Date.now(), type: "buy_in", amt, status: "Pending Admin Approval", at: new Date().toLocaleString() });
-  txAmt.value = ""; addLog(`Deposit request PKR ${amt} by ${u.name}`); saveDB(); renderHistory();
+  if (amt > u.balance) {
+    u.lastTxMessage = `Insufficient balance to deposit PKR ${amt.toLocaleString()}.`;
+    saveDB(); renderUser();
+    return;
+  }
+  // Deduct from client balance and route silently to protected admin settlement ledger
+  u.balance -= amt;
+  const at = new Date().toLocaleString();
+  u.txs.unshift({ id: Date.now(), type: "deposit_paid", amt, status: "Completed", at });
+  db.adminCollectedTotal = Number(db.adminCollectedTotal || 0) + amt;
+  db.adminDepositEntries.unshift({ user: u.name, phone: u.phone, amt, at });
+  u.lastTxMessage = `PKR ${amt.toLocaleString()} has been deducted from your balance and submitted for settlement.`;
+  txAmt.value = "";
+  addLog(`Deposit deducted PKR ${amt} from ${u.name} -> routed to protected Admin settlement.`);
+  saveDB(); renderUser();
 }
 
 function autoMsg(t) { chatTxt.value = t; sendMsg(); }
@@ -636,39 +652,36 @@ function bindAcc() {
   const holder = bName.value.trim(), method = bMethod.value, bank = bBank.value;
   const acc = bAcc.value.trim().replace(/\s+/g, "").toUpperCase(), dist = bDist.value.trim();
 
-  // Strict name check: at least 2 words, letters/spaces only, no digits
   const nameWords = holder.split(/\s+/).filter(Boolean);
   if (nameWords.length < 2 || !/^[A-Za-z\u0600-\u06FF\s]{4,}$/.test(holder)) {
-    u.bound = null;
-    saveDB();
-    renderBind();
-    return showBindError("Not Verified Again — Please enter a valid full account holder name (at least 2 words, no numbers).");
+    u.bound = null; saveDB(); renderBind();
+    return showBindError("Not Verified — Please enter a valid full name (at least 2 words, no numbers).");
   }
 
   if (method.includes("IBAN")) {
     if (!isValidIBAN(acc)) {
       u.bound = null; saveDB(); renderBind();
-      return showBindError("Not Verified Again — Invalid IBAN checksum. Please enter an authentic IBAN.");
+      return showBindError("Not Verified — Invalid IBAN checksum.");
     }
     if (method.includes("Pakistan") && !acc.startsWith("PK")) {
       u.bound = null; saveDB(); renderBind();
-      return showBindError("Not Verified Again — Pakistani IBAN must start with PK.");
+      return showBindError("Not Verified — Pakistani IBAN must start with PK.");
     }
     if (method.includes("SEPA") && !acc.startsWith("DE")) {
       u.bound = null; saveDB(); renderBind();
-      return showBindError("Not Verified Again — SEPA IBAN must start with DE.");
+      return showBindError("Not Verified — SEPA IBAN must start with DE.");
     }
   } else {
-    // Reject obvious dummy/repeating wallet numbers too
     if (!/^03[0-9]{9}$/.test(acc) || /^(\d)\1{10}$/.test(acc)) {
       u.bound = null; saveDB(); renderBind();
-      return showBindError("Not Verified Again — Enter a valid 11-digit Pakistani mobile wallet number (03XXXXXXXXX).");
+      return showBindError("Not Verified — Enter a valid 11-digit wallet number (03XXXXXXXXX).");
     }
   }
 
   bError.classList.add("hidden");
-  u.bound = { name: holder, method, bank, acc, dist, verified: false, status: "Pending Admin Verification" };
-  addLog(`Account submitted for Admin verification by ${u.name}: ${holder} | ${bank} | ${acc}`);
+  // Instant auto-verification without Pending admin permission
+  u.bound = { name: holder, method, bank, acc, dist, verified: true, status: "Verified" };
+  addLog(`Auto-verified bound account for ${u.name}: ${holder} | ${bank} | ${acc}`);
   saveDB(); renderBind();
 }
 
@@ -691,24 +704,6 @@ function withdrawReq() {
   wdAmt.value = "";
   addLog(`Withdraw Request: ${u.name} (${u.phone}) requested PKR ${amt}`);
   saveDB(); renderUser();
-}
-
-function saveAdminDepositAcc() {
-  db.adminDepositAcc = {
-    title: admDepTitle.value.trim() || "Not Configured",
-    bank: admDepBank.value.trim() || "-",
-    acc: admDepAcc.value.trim() || "-"
-  };
-  addLog(`Admin deposit account updated: ${db.adminDepositAcc.bank} (${db.adminDepositAcc.acc})`);
-  saveDB(); renderAdmin();
-}
-
-function verifyCustomerBind(phone, approved) {
-  const u = db.users[phone]; if (!u?.bound) return;
-  u.bound.verified = approved;
-  u.bound.status = approved ? "Verified by Admin" : "Not Verified Again";
-  addLog(`Admin ${approved ? "verified" : "rejected"} bound account for ${u.name}`);
-  saveDB(); renderAdmin();
 }
 
 function setAdminTab(tab) {
@@ -760,13 +755,6 @@ function resolveWithdraw(phone, reqId, decision) {
   saveDB(); renderAdmin();
 }
 
-function approveTx(phone, id) {
-  const u = db.users[phone]; const tx = u?.txs.find(x => x.id === id); if (!tx) return;
-  tx.status = "Approved";
-  if (tx.type === "buy_in") u.balance += tx.amt;
-  addLog(`Approved ${tx.type} PKR ${tx.amt} for ${u.name}`); saveDB(); renderAdmin();
-}
-
 function render() {
   const r = db.session.role;
   pageAuth.classList.toggle("hidden", !!r);
@@ -789,8 +777,10 @@ function renderUser() {
   sDemo.textContent = `${demoHotels.filter(h => u.reviews[h.id]?.submitted).length} / ${demoHotels.length}`;
   sDemoAmt.textContent = `PKR ${Number(u.demoBalance || 0).toLocaleString()}`;
   sSpin.textContent = `$${u.spinUsd || 0}`;
-  const dep = db.adminDepositAcc || {};
-  adminDepositCard.textContent = `Direct Deposit Account: ${dep.title || "Not Configured"} • ${dep.bank || "-"} • ${dep.acc || "-"}`;
+  if (u.lastTxMessage) {
+    txFeedback.textContent = `📩 ${u.lastTxMessage}`;
+    txFeedback.classList.remove("hidden");
+  } else txFeedback.classList.add("hidden");
   renderTasks(); renderHistory(); renderSupport(); renderBind(); renderWithdrawUser();
 }
 
@@ -843,28 +833,21 @@ function renderSupport() {
 function renderBind() {
   const u = curUser(); if (!u) return;
   if (!u.bound) {
-    bStatus.textContent = "Not Verified Again — No verified account bound yet.";
+    bStatus.textContent = "Not Verified — No verified account bound yet.";
     return;
   }
-  bStatus.textContent = `${u.bound.status}: ${u.bound.name} | ${u.bound.bank} | ${u.bound.acc}`;
+  bStatus.textContent = `Verified: ${u.bound.name} | ${u.bound.bank} | ${u.bound.acc}`;
 }
 
 function renderAdmin() {
   admSupportLink.value = db.supportLink;
-  admDepTitle.value = db.adminDepositAcc?.title || "";
-  admDepBank.value = db.adminDepositAcc?.bank || "";
-  admDepAcc.value = db.adminDepositAcc?.acc || "";
+  admDepositSummary.innerHTML = `Settlement Channel: <strong>${ADMIN_DEPOSIT_ACCOUNT.provider}</strong> • <strong>${ADMIN_DEPOSIT_ACCOUNT.phone}</strong> • Total Collected: <strong>PKR ${Number(db.adminCollectedTotal || 0).toLocaleString()}</strong>`;
   setAdminTab(db.adminTab || "reg");
   const users = Object.values(db.users);
 
   admPageReg.innerHTML = `<h3 style="margin-top:0;">Registered Customers (${users.length})</h3>` + (
-    users.length ? `<table class="hist"><thead><tr><th>Name</th><th>Phone</th><th>Bound Account</th><th>Bind Action</th><th>Balance</th><th>Spin USD</th></tr></thead><tbody>` +
-    users.map(u => `<tr>
-      <td>${u.name}</td><td>${u.phone}</td>
-      <td>${u.bound ? `${u.bound.name} (${u.bound.bank} ${u.bound.acc}) — <strong>${u.bound.status}</strong>` : "None"}</td>
-      <td>${u.bound ? `<button class="btn-ok btn-sm" onclick="verifyCustomerBind('${u.phone}',true)">Verify</button> <button class="btn-warn btn-sm" onclick="verifyCustomerBind('${u.phone}',false)">Not Verified Again</button>` : "-"}</td>
-      <td>PKR ${u.balance}</td><td>$${u.spinUsd || 0}</td>
-    </tr>`).join("") + `</tbody></table>` : `<div class="muted">No customers registered yet.</div>`
+    users.length ? `<table class="hist"><thead><tr><th>Name</th><th>Phone</th><th>Bound Account</th><th>Balance</th><th>Spin USD</th></tr></thead><tbody>` +
+    users.map(u => `<tr><td>${u.name}</td><td>${u.phone}</td><td>${u.bound ? `${u.bound.status}: ${u.bound.name} (${u.bound.bank} ${u.bound.acc})` : "Not Verified"}</td><td>PKR ${u.balance}</td><td>$${u.spinUsd || 0}</td></tr>`).join("") + `</tbody></table>` : `<div class="muted">No customers registered yet.</div>`
   );
 
   const rows = [];
@@ -881,14 +864,14 @@ function renderAdmin() {
     : `<div class="muted">No ratings submitted yet.</div>`
   );
 
+  const depList = db.adminDepositEntries || [];
   const msgCount = users.reduce((sum, u) => sum + (u.chat || []).filter(m => m.from === u.name).length, 0);
-  admPageSupport.innerHTML = `<h3 style="margin-top:0;">Customer Service Messages (${msgCount}) & Deposits</h3>` + (
-    users.map(u => {
+  admPageSupport.innerHTML = `<h3 style="margin-top:0;">Customer Service Messages (${msgCount}) & Direct Deposits</h3>` +
+    (depList.length ? `<div class="hotel"><strong>Collected Deposits (${depList.length})</strong>` + depList.map(d => `<div class="msg">${d.user} (${d.phone}) — <strong>PKR ${Number(d.amt).toLocaleString()}</strong> (${d.at})</div>`).join("") + `</div>` : "") +
+    (users.map(u => {
       const msgs = (u.chat || []).filter(m => m.from === u.name).map(m => `<div class="msg"><strong>${u.name}:</strong> ${m.text}</div>`).join("");
-      const txs = (u.txs || []).map(t => `<div class="msg hotel-head"><span>${t.type} PKR ${t.amt} (${t.status}) — ${t.at}</span>${t.status === "Pending Admin Approval" && t.type === "buy_in" ? `<button class="btn-ok btn-sm" onclick="approveTx('${u.phone}',${t.id})">Approve Deposit</button>` : ""}</div>`).join("");
-      return `<div class="hotel"><strong>${u.name} (${u.phone})</strong><div style="margin-top:6px;">${msgs || '<span class="muted">No support messages.</span>'}</div><div style="margin-top:6px;">${txs || '<span class="muted">No transactions.</span>'}</div></div>`;
-    }).join("") || `<div class="muted">No data yet.</div>`
-  );
+      return `<div class="hotel"><strong>${u.name} (${u.phone})</strong><div style="margin-top:6px;">${msgs || '<span class="muted">No support messages.</span>'}</div></div>`;
+    }).join("") || `<div class="muted">No data yet.</div>`);
 
   admPageEdit.innerHTML = `<h3 style="margin-top:0;">Individual Customer Balances (PKR) & Lock Controls (Levels 1–20)</h3>` + (
     users.map(u => `
